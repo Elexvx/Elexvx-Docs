@@ -1,0 +1,37 @@
+[
+  {
+    "character": "elexvx-mark",
+    "letters": 15,
+    "scroll": 320,
+    "state": "idle",
+    "width": 320
+  },
+  {
+    "character": "elexvx-mark",
+    "letters": 15,
+    "scroll": 390,
+    "state": "idle",
+    "width": 390
+  },
+  {
+    "character": "elexvx-mark",
+    "letters": 15,
+    "scroll": 768,
+    "state": "idle",
+    "width": 768
+  },
+  {
+    "character": "elexvx-mark",
+    "letters": 15,
+    "scroll": 1280,
+    "state": "idle",
+    "width": 1280
+  },
+  {
+    "character": "elexvx-mark",
+    "letters": 15,
+    "scroll": 1920,
+    "state": "idle",
+    "width": 1920
+  }
+]

@@ -1,0 +1,1224 @@
+[
+  {
+    "path": "/api/docs",
+    "key": "api-docs-desktop",
+    "h1": "API Platform",
+    "title": "OpenAI API Platform Documentation",
+    "url": "https://developers.openai.com/api/docs",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1933,
+      "top": 1032.5,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 75
+  },
+  {
+    "path": "/api/docs/models",
+    "key": "models-desktop",
+    "h1": "Models",
+    "title": "Models | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/models",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-desktop/3.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 2766,
+      "top": 1866,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 108
+  },
+  {
+    "path": "/api/docs/guides/agents",
+    "key": "agents-desktop",
+    "h1": " Agents ",
+    "title": "Agents | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/agents",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1791,
+      "top": 891,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 34
+  },
+  {
+    "path": "/api/docs/guides/tools",
+    "key": "tools-desktop",
+    "h1": " Using tools ",
+    "title": "Using tools | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/tools",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-desktop/4.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 3294,
+      "top": 2394,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 68
+  },
+  {
+    "path": "/api/docs/guides/audio",
+    "key": "audio-desktop",
+    "h1": " Audio and voice ",
+    "title": "Audio and voice | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/audio",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-desktop/1.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1561,
+      "top": 661,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 34
+  },
+  {
+    "path": "/api/docs/guides/production-best-practices",
+    "key": "production-desktop",
+    "h1": " Production best practices ",
+    "title": "Production best practices | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/production-best-practices",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/9.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-desktop/10.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 7590,
+      "top": 6690,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 49
+  },
+  {
+    "path": "/api/reference/overview",
+    "key": "reference-desktop",
+    "h1": "API Overview",
+    "title": "API Overview | OpenAI API Reference",
+    "url": "https://developers.openai.com/api/reference/overview",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-desktop/4.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 3651,
+      "top": 2751.5,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 64
+  },
+  {
+    "path": "/api/docs/quickstart",
+    "key": "quickstart-desktop",
+    "h1": " Developer quickstart ",
+    "title": "Developer quickstart | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/quickstart",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-desktop/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-desktop/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-desktop/6.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 5162,
+      "top": 4262,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 73
+  },
+  {
+    "path": "/api/docs/guides/latest-model",
+    "key": "latest-model-desktop",
+    "h1": " Using GPT-6 ",
+    "title": "Using GPT-6 | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/latest-model",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/9.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/10.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/11.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/12.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/13.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/14.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/15.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/16.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/17.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/18.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-desktop/19.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 14554,
+      "top": 13653.5,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 62
+  },
+  {
+    "path": "/plugins",
+    "key": "plugins-desktop",
+    "h1": " Plugins ",
+    "title": "Plugin development for ChatGPT and Codex | OpenAI Developers",
+    "url": "https://developers.openai.com/plugins",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 2012,
+      "top": 1112.5,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 37
+  },
+  {
+    "path": "/chatgpt",
+    "key": "chatgpt-desktop",
+    "h1": " Build for ChatGPT ",
+    "title": "ChatGPT | OpenAI Developers",
+    "url": "https://developers.openai.com/chatgpt",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-desktop/1.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1487,
+      "top": 587,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 35
+  },
+  {
+    "path": "/learn",
+    "key": "learn-desktop",
+    "h1": "Get inspired and build",
+    "title": "Learn | OpenAI Developers",
+    "url": "https://developers.openai.com/learn",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1664,
+      "top": 764,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 54
+  },
+  {
+    "path": "/api/docs",
+    "key": "api-docs-mobile",
+    "h1": "API Platform",
+    "title": "OpenAI API Platform Documentation",
+    "url": "https://developers.openai.com/api/docs",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-mobile/5.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 4074,
+      "top": 3229.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 79
+  },
+  {
+    "path": "/api/docs/models",
+    "key": "models-mobile",
+    "h1": "Models",
+    "title": "Models | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/models",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-mobile/7.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 5468,
+      "top": 4624,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 111
+  },
+  {
+    "path": "/api/docs/guides/agents",
+    "key": "agents-mobile",
+    "h1": " Agents ",
+    "title": "Agents | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/agents",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-mobile/4.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 2914,
+      "top": 2069.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 49
+  },
+  {
+    "path": "/api/docs/guides/tools",
+    "key": "tools-mobile",
+    "h1": " Using tools ",
+    "title": "Using tools | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/tools",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-mobile/6.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 4605,
+      "top": 3760.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 68
+  },
+  {
+    "path": "/api/docs/guides/audio",
+    "key": "audio-mobile",
+    "h1": " Audio and voice ",
+    "title": "Audio and voice | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/audio",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-mobile/3.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 2594,
+      "top": 1750.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 49
+  },
+  {
+    "path": "/api/docs/guides/production-best-practices",
+    "key": "production-mobile",
+    "h1": " Production best practices ",
+    "title": "Production best practices | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/production-best-practices",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/9.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/10.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/11.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/12.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/13.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/14.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/15.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/16.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/17.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/18.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-mobile/19.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 13531,
+      "top": 12687,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 59
+  },
+  {
+    "path": "/api/reference/overview",
+    "key": "reference-mobile",
+    "h1": "API Overview",
+    "title": "API Overview | OpenAI API Reference",
+    "url": "https://developers.openai.com/api/reference/overview",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-mobile/8.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 5947,
+      "top": 5103.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 63
+  },
+  {
+    "path": "/api/docs/quickstart",
+    "key": "quickstart-mobile",
+    "h1": " Developer quickstart ",
+    "title": "Developer quickstart | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/quickstart",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-mobile/9.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 6422,
+      "top": 5578.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 74
+  },
+  {
+    "path": "/api/docs/guides/latest-model",
+    "key": "latest-model-mobile",
+    "h1": " Using GPT-6 ",
+    "title": "Using GPT-6 | OpenAI API",
+    "url": "https://developers.openai.com/api/docs/guides/latest-model",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/9.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/10.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/11.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/12.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/13.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/14.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/15.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/16.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/17.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/18.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/19.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/20.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/21.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/22.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/23.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/24.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/25.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/26.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/27.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/28.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/29.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/30.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/31.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/32.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/33.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/34.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/35.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/36.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/37.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/38.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/39.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/40.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-mobile/41.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 28124,
+      "top": 27280,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 70
+  },
+  {
+    "path": "/plugins",
+    "key": "plugins-mobile",
+    "h1": " Plugins ",
+    "title": "Plugin development for ChatGPT and Codex | OpenAI Developers",
+    "url": "https://developers.openai.com/plugins",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-mobile/5.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 3966,
+      "top": 3121.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 57
+  },
+  {
+    "path": "/chatgpt",
+    "key": "chatgpt-mobile",
+    "h1": " Build for ChatGPT ",
+    "title": "ChatGPT | OpenAI Developers",
+    "url": "https://developers.openai.com/chatgpt",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-mobile/3.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 2333,
+      "top": 1489,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 58
+  },
+  {
+    "path": "/learn",
+    "key": "learn-mobile",
+    "h1": "Get inspired and build",
+    "title": "Learn | OpenAI Developers",
+    "url": "https://developers.openai.com/learn",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-mobile/3.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 2496,
+      "top": 1652,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 70
+  },
+  {
+    "path": "/api/docs",
+    "key": "api-docs-local-desktop",
+    "h1": "API Platform",
+    "title": "OpenAI API Platform Documentation",
+    "url": "http://127.0.0.1:4175/api/docs",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1933,
+      "top": 1032.5,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 65
+  },
+  {
+    "path": "/api/docs/models",
+    "key": "models-local-desktop",
+    "h1": "Models",
+    "title": "Models | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/models",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-desktop/3.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 2766,
+      "top": 1866,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 97
+  },
+  {
+    "path": "/api/docs/guides/agents",
+    "key": "agents-local-desktop",
+    "h1": " Agents ",
+    "title": "Agents | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/agents",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-local-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1791,
+      "top": 891,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 24
+  },
+  {
+    "path": "/api/docs/guides/tools",
+    "key": "tools-local-desktop",
+    "h1": " Using tools ",
+    "title": "Using tools | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/tools",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-desktop/4.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 3294,
+      "top": 2394,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 57
+  },
+  {
+    "path": "/api/docs/guides/audio",
+    "key": "audio-local-desktop",
+    "h1": " Audio and voice ",
+    "title": "Audio and voice | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/audio",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-local-desktop/1.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1561,
+      "top": 661,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 24
+  },
+  {
+    "path": "/api/docs/guides/production-best-practices",
+    "key": "production-local-desktop",
+    "h1": " Production best practices ",
+    "title": "Production best practices | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/production-best-practices",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/9.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-desktop/10.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 7590,
+      "top": 6690,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 39
+  },
+  {
+    "path": "/api/reference/overview",
+    "key": "reference-local-desktop",
+    "h1": "API Overview",
+    "title": "API Overview | OpenAI API Reference",
+    "url": "http://127.0.0.1:4175/api/reference/overview",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-desktop/4.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 3651,
+      "top": 2751.5,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 59
+  },
+  {
+    "path": "/api/docs/quickstart",
+    "key": "quickstart-local-desktop",
+    "h1": " Developer quickstart ",
+    "title": "Developer quickstart | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/quickstart",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-desktop/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-desktop/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-desktop/6.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 5162,
+      "top": 4262,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 62
+  },
+  {
+    "path": "/api/docs/guides/latest-model",
+    "key": "latest-model-local-desktop",
+    "h1": " Using GPT-6 ",
+    "title": "Using GPT-6 | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/latest-model",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/9.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/10.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/11.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/12.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/13.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/14.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/15.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/16.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/17.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/18.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-desktop/19.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 14554,
+      "top": 13653.5,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 49
+  },
+  {
+    "path": "/plugins",
+    "key": "plugins-local-desktop",
+    "h1": " Plugins ",
+    "title": "Plugin development for ChatGPT and Codex | OpenAI Developers",
+    "url": "http://127.0.0.1:4175/plugins",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 2012,
+      "top": 1112.5,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 27
+  },
+  {
+    "path": "/chatgpt",
+    "key": "chatgpt-local-desktop",
+    "h1": " Build for ChatGPT ",
+    "title": "ChatGPT | OpenAI Developers",
+    "url": "http://127.0.0.1:4175/chatgpt",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-local-desktop/1.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1487,
+      "top": 587,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 27
+  },
+  {
+    "path": "/learn",
+    "key": "learn-local-desktop",
+    "h1": "Get inspired and build",
+    "title": "Learn | OpenAI Developers",
+    "url": "http://127.0.0.1:4175/learn",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-local-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-local-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-local-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1664,
+      "top": 764,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 48
+  },
+  {
+    "path": "/api/docs",
+    "key": "api-docs-local-mobile",
+    "h1": "API Platform",
+    "title": "OpenAI API Platform Documentation",
+    "url": "http://127.0.0.1:4175/api/docs",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/api-docs-local-mobile/5.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 4074,
+      "top": 3229.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 66
+  },
+  {
+    "path": "/api/docs/models",
+    "key": "models-local-mobile",
+    "h1": "Models",
+    "title": "Models | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/models",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/models-local-mobile/7.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 5468,
+      "top": 4624,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 98
+  },
+  {
+    "path": "/api/docs/guides/agents",
+    "key": "agents-local-mobile",
+    "h1": " Agents ",
+    "title": "Agents | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/agents",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/agents-local-mobile/4.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 2914,
+      "top": 2069.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 39
+  },
+  {
+    "path": "/api/docs/guides/tools",
+    "key": "tools-local-mobile",
+    "h1": " Using tools ",
+    "title": "Using tools | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/tools",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/tools-local-mobile/6.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 4605,
+      "top": 3760.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 57
+  },
+  {
+    "path": "/api/docs/guides/audio",
+    "key": "audio-local-mobile",
+    "h1": " Audio and voice ",
+    "title": "Audio and voice | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/audio",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/audio-local-mobile/3.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 2594,
+      "top": 1750.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 39
+  },
+  {
+    "path": "/api/docs/guides/production-best-practices",
+    "key": "production-local-mobile",
+    "h1": " Production best practices ",
+    "title": "Production best practices | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/production-best-practices",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/9.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/10.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/11.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/12.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/13.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/14.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/15.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/16.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/17.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/18.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/production-local-mobile/19.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 13531,
+      "top": 12687,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 49
+  },
+  {
+    "path": "/api/reference/overview",
+    "key": "reference-local-mobile",
+    "h1": "API Overview",
+    "title": "API Overview | OpenAI API Reference",
+    "url": "http://127.0.0.1:4175/api/reference/overview",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/reference-local-mobile/8.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 5947,
+      "top": 5103.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 58
+  },
+  {
+    "path": "/api/docs/quickstart",
+    "key": "quickstart-local-mobile",
+    "h1": " Developer quickstart ",
+    "title": "Developer quickstart | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/quickstart",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/quickstart-local-mobile/9.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 6422,
+      "top": 5578.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 62
+  },
+  {
+    "path": "/api/docs/guides/latest-model",
+    "key": "latest-model-local-mobile",
+    "h1": " Using GPT-6 ",
+    "title": "Using GPT-6 | OpenAI API",
+    "url": "http://127.0.0.1:4175/api/docs/guides/latest-model",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/5.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/6.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/7.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/8.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/9.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/10.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/11.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/12.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/13.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/14.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/15.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/16.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/17.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/18.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/19.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/20.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/21.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/22.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/23.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/24.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/25.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/26.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/27.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/28.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/29.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/30.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/31.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/32.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/33.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/34.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/35.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/36.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/37.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/38.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/39.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/40.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/latest-model-local-mobile/41.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 28124,
+      "top": 27280,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 56
+  },
+  {
+    "path": "/plugins",
+    "key": "plugins-local-mobile",
+    "h1": " Plugins ",
+    "title": "Plugin development for ChatGPT and Codex | OpenAI Developers",
+    "url": "http://127.0.0.1:4175/plugins",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-mobile/3.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-mobile/4.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/plugins-local-mobile/5.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 3966,
+      "top": 3121.5,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 43
+  },
+  {
+    "path": "/chatgpt",
+    "key": "chatgpt-local-mobile",
+    "h1": " Build for ChatGPT ",
+    "title": "ChatGPT | OpenAI Developers",
+    "url": "http://127.0.0.1:4175/chatgpt",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/chatgpt-local-mobile/3.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 2333,
+      "top": 1489,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 43
+  },
+  {
+    "path": "/learn",
+    "key": "learn-local-mobile",
+    "h1": "Get inspired and build",
+    "title": "Learn | OpenAI Developers",
+    "url": "http://127.0.0.1:4175/learn",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-local-mobile/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-local-mobile/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-local-mobile/2.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-local-mobile/3.jpg"
+    ],
+    "metrics": {
+      "client": 844,
+      "height": 2496,
+      "top": 1652,
+      "viewportHeight": 844,
+      "width": 390
+    },
+    "assetCount": 59
+  },
+  {
+    "path": "/learn",
+    "key": "learn-desktop",
+    "h1": "Get inspired and build",
+    "title": "Learn | OpenAI Developers",
+    "url": "https://developers.openai.com/learn",
+    "files": [
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-desktop/0.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-desktop/1.jpg",
+      "/Users/johntao/Documents/ChatGPT/doc/replica/qa/expansion/learn-desktop/2.jpg"
+    ],
+    "metrics": {
+      "client": 900,
+      "height": 1664,
+      "top": 764,
+      "viewportHeight": 900,
+      "width": 1320
+    },
+    "assetCount": 58
+  }
+]

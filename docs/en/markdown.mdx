@@ -1,0 +1,287 @@
+---
+title: Markdown Authoring Guide
+description: Supported Markdown formats and MDX components, with source examples, rendered previews, and current limitations.
+---
+
+import { Tabs, Tab, Steps, Badge, Card, CardGrid } from '@rspress/core/theme';
+
+# Markdown Authoring Guide
+
+Use this page as a working reference for Elexvx documentation. Examples demonstrate formatting, not new product features. The [Chinese guide](/markdown) includes expanded explanations.
+
+## Supported formats
+
+| Format | Syntax | Status |
+| --- | --- | --- |
+| Headings, paragraphs, emphasis, strikethrough | Markdown | Supported |
+| Ordered, unordered, nested lists and task lists | Markdown / GFM | Supported; tasks are display-only |
+| Links, images, rules and quotations | Markdown | Supported |
+| Tables and column alignment | GFM | Supported; wide tables scroll inside their rounded frame |
+| Highlighted code, copy and wrap controls | Fenced code | Supported |
+| Filenames, line numbers and highlighted lines | Code fence metadata | Supported |
+| Information, tips, warnings and danger notices | Container directives | Supported |
+| Collapsible content and keyboard keys | HTML / JSX | Supported |
+| Content tabs, steps, badges and link cards | Imported MDX components | Supported |
+| Math formulas and Mermaid diagrams | Additional plugins | Not integrated |
+| Executable code and interactive API requests | Additional components and services | Not integrated |
+
+Use `.md` for ordinary documentation and `.mdx` when importing components. Components from another documentation website cannot be pasted here without an implementation.
+
+## Page structure
+
+```md title="docs/en/humite/example.md"
+---
+title: Page title
+description: Explain what this page helps readers do.
+---
+
+# Page title
+
+Explain the scope before listing instructions.
+
+## Main section
+
+### Subsection
+```
+
+Use one H1 per page. H2 and H3 appear in the page outline; H4–H6 render without appearing there. Add project pages to their directory's `_meta.json`. Keep Chinese and English paths paired. Independent root pages also need registration in `scripts/prepare-docs.mjs`.
+
+## Text and lists
+
+```md
+**Important**, *additional context*, ~~obsolete~~, and `HUMITE_LIBRARY_MAIN`.
+
+- Prepare configuration
+- Start the service
+  - Check dependencies
+
+1. Read the guide
+2. Configure the environment
+
+- [x] Completed check
+- [ ] Pending check
+```
+
+**Important**, *additional context*, ~~obsolete~~, and `HUMITE_LIBRARY_MAIN`.
+
+- Prepare configuration
+- Start the service
+  - Check dependencies
+
+1. Read the guide
+2. Configure the environment
+
+- [x] Completed check
+- [ ] Pending check
+
+Task lists do not persist reader progress.
+
+## Links and images
+
+```md
+[Humite documentation](/en/humite/)
+[Page structure](#page-structure)
+![Elexvx logo](/brand/elexvx-logo-black.webp)
+
+---
+```
+
+[Humite documentation](/en/humite/) · [Page structure](#page-structure)
+
+<figure className="md-image-example">
+<img src="/brand/elexvx-logo-black.webp" alt="Elexvx logo" width="180" />
+<figcaption>Local images live in docs/public and use root-relative URLs.</figcaption>
+</figure>
+
+---
+
+Use meaningful image alt text and real documentation routes. English links use the `/en/` prefix.
+
+## Tables
+
+```md
+| Setting | Description | Example |
+| :--- | :---: | ---: |
+| HTTP port | Public entry | 8080 |
+| Pool size | Database connections | 16 |
+```
+
+| Setting | Description | Example |
+| :--- | :---: | ---: |
+| HTTP port | Public entry | 8080 |
+| Pool size | Database connections | 16 |
+
+## Code blocks
+
+````md
+```ts title="site-example.ts" lineNumbers {2}
+const project = 'Humite';
+const docsPath = '/en/humite/';
+console.log(project, docsPath);
+```
+````
+
+```ts title="site-example.ts" lineNumbers {2}
+const project = 'Humite';
+const docsPath = '/en/humite/';
+console.log(project, docsPath);
+```
+
+The language identifier enables syntax highlighting. `title` adds a filename, `lineNumbers` adds line numbers, and `{2}` highlights line 2. Copy controls copy only the code. Long lines scroll horizontally or can be wrapped using the toolbar button.
+
+## Quotes and callouts
+
+```md
+> Examples demonstrate documentation syntax.
+
+::: info
+Background information.
+:::
+```
+
+> Examples demonstrate documentation syntax.
+
+::: info
+Background information.
+:::
+
+::: tip
+Prefer small, copyable examples.
+:::
+
+::: warning
+Confirm the target environment before changing configuration.
+:::
+
+::: danger
+Never publish credentials or real passwords.
+:::
+
+Also supported: `note`, `important`, and `caution`. Use titles and icons to communicate meaning, not color alone.
+
+## Details and keyboard keys
+
+```mdx
+<details>
+<summary>Additional context</summary>
+
+Include **Markdown** with blank lines around the content.
+
+</details>
+
+Press <kbd>Ctrl</kbd> + <kbd>K</kbd>.
+```
+
+<details>
+<summary>Additional context</summary>
+
+Include **Markdown** with blank lines around the content.
+
+</details>
+
+Press <kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>⌘</kbd> + <kbd>K</kbd> on macOS.
+
+## Content tabs
+
+```mdx
+import { Tabs, Tab } from '@rspress/core/theme';
+
+<Tabs label="Reading path" defaultValue="reader">
+<Tab value="reader" label="Reader">
+
+Start with the usage guide.
+
+</Tab>
+<Tab value="developer" label="Developer">
+
+Start with architecture and development.
+
+</Tab>
+</Tabs>
+```
+
+<Tabs label="Reading path" defaultValue="reader">
+<Tab value="reader" label="Reader">
+
+Start with the [user guide](/en/humite/user-guide).
+
+</Tab>
+<Tab value="developer" label="Developer">
+
+Start with [architecture](/en/humite/architecture).
+
+</Tab>
+</Tabs>
+
+Each tab needs a unique `value`. The parent `label` names the group for assistive technology. Use arrow keys, Home, and End while focusing a tab. Separate groups operate independently.
+
+## Numbered steps
+
+```mdx
+import { Steps } from '@rspress/core/theme';
+
+<Steps>
+
+### Prepare
+
+Read the project documentation.
+
+### Configure
+
+Set your environment values.
+
+### Verify
+
+Check the preview and build.
+
+</Steps>
+```
+
+<Steps>
+
+### Prepare
+
+Read the project documentation.
+
+### Configure
+
+Set your environment values.
+
+### Verify
+
+Check the preview and build.
+
+</Steps>
+
+## Badges and cards
+
+```mdx
+import { Badge, Card, CardGrid } from '@rspress/core/theme';
+
+<Badge type="info">Example</Badge>
+<Badge type="warning" outline>Pending verification</Badge>
+
+<CardGrid>
+<Card title="Getting started" href="/en/humite/getting-started">Prepare your environment.</Card>
+<Card title="Configuration" href="/en/humite/configuration">Review configuration options.</Card>
+</CardGrid>
+```
+
+<Badge type="info">Example</Badge> <Badge type="warning" outline>Pending verification</Badge>
+
+<CardGrid>
+<Card title="Getting started" href="/en/humite/getting-started">Prepare your environment.</Card>
+<Card title="Configuration" href="/en/humite/configuration">Review configuration options.</Card>
+</CardGrid>
+
+Badges support `tip`, `info`, `warning`, `danger`, and the `outline` option. Cards use two columns on desktop and one on mobile. Do not nest links or buttons inside a card.
+
+## Authoring checks
+
+- Close JSX tags, use `className`, and leave blank lines around Markdown inside components.
+- Braces are expressions in MDX; put code examples inside fenced blocks.
+- Keep product names and API details grounded in the real project.
+- Restart root `pnpm dev` after adding pages to refresh the catalog and search index. Use only `http://127.0.0.1:4173/`.
+- Run `pnpm build` and `pnpm check`; review both themes, mobile layout, and keyboard controls.
+- Copy-page and Markdown exports preserve MDX source, including imports and component tags. Ordinary Markdown readers do not render these as interactive components.
+- Integrate and verify additional plugins before claiming support for math, diagrams, or executable examples.

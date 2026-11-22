@@ -1,0 +1,15 @@
+{
+  "/": "index.html",
+  "/api/docs": "routes/api-docs.html",
+  "/api/docs/models": "routes/models.html",
+  "/api/docs/guides/agents": "routes/agents.html",
+  "/api/docs/guides/tools": "routes/tools.html",
+  "/api/docs/guides/audio": "routes/audio.html",
+  "/api/docs/guides/production-best-practices": "routes/production.html",
+  "/api/reference/overview": "routes/reference.html",
+  "/api/docs/quickstart": "routes/quickstart.html",
+  "/api/docs/guides/latest-model": "routes/latest-model.html",
+  "/plugins": "routes/plugins.html",
+  "/chatgpt": "routes/chatgpt.html",
+  "/learn": "routes/learn.html"
+}

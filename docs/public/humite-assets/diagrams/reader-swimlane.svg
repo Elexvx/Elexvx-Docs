@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 1500 960">
+  <rect width="1500" height="960" fill="#ffffff"/>
+  <text x="750.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 5-7  Humite（书林）双引擎阅读器（EPUB / PDF / 文钞）与个人隔离批注泳道活动图</text>
+  <text x="750.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">UML 2.5 Activity Diagram · 公开只读分流、CFI/PDF 双栏定位、本地容错草稿同步与严格账号隔离</text>
+  <rect x="30" y="88" width="480" height="840" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<rect x="30" y="88" width="480" height="44" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="270.0" y="116" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#2563eb">泳道 1：访客 / 登录读者交互层（ReaderPage / ArticleReaderPage）</text>
+<rect x="510" y="88" width="480" height="840" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<rect x="510" y="88" width="480" height="44" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="750.0" y="116" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#059669">泳道 2：双引擎排版与选区渲染层（EPUB.js / PDF.js / Markdown）</text>
+<rect x="990" y="88" width="480" height="840" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="990" y="88" width="480" height="44" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1230.0" y="116" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#7c3aed">泳道 3：阅读状态、批注隔离与同步服务层（Spring Boot API）</text>
+<rect x="75" y="160" width="390" height="48" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="270.0" y="189.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">1. 打开 /reader/:bookId 或 /articles/:articleId</text>
+<rect x="65" y="240" width="190" height="48" rx="18" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="160.0" y="269.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">未登录访客：公开只读模式</text>
+<rect x="275" y="240" width="200" height="48" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="375.0" y="269.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">登录用户：校验 reader.read</text>
+<line x1="160" y1="208" x2="160" y2="230" stroke="#64748b" stroke-width="2"/>
+<polygon points="160,240 155,230 165,230" fill="#64748b"/>
+<text x="168" y="228.0" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#64748b">匿名</text>
+<line x1="375" y1="208" x2="375" y2="230" stroke="#2563eb" stroke-width="2"/>
+<polygon points="375,240 370,230 380,230" fill="#2563eb"/>
+<text x="383" y="228.0" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">已认证</text>
+<rect x="1030" y="165" width="400" height="48" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="1230.0" y="194.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">GET /api/v1/display-books/{bookId}/content（仅公开书）</text>
+<rect x="1030" y="240" width="400" height="48" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><text x="1230.0" y="269.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">GET /books/{bookId}/content (Range 206) + position + annotations</text>
+<line x1="255" y1="255" x2="1020" y2="255" stroke="#64748b" stroke-width="2" stroke-dasharray="6,5"/>
+<polygon points="1030,255 1020,250 1020,260" fill="#64748b"/>
+<line x1="475" y1="268" x2="1020" y2="268" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="1030,268 1020,263 1020,273" fill="#7c3aed"/>
+<text x="752.5" y="260" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">拉取流与个人记录</text>
+<rect x="545" y="335" width="200" height="52" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="645.0" y="366.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">EPUB 引擎：解析 OPF 与 CFI</text>
+<rect x="760" y="335" width="205" height="52" rx="18" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/><text x="862.5" y="366.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">PDF 引擎：按需分页与跨页画布</text>
+<rect x="545" y="418" width="420" height="52" rx="18" fill="#ffffff" stroke="#059669" stroke-width="2"/><text x="755.0" y="449.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">应用本地容错阅读偏好（纸感/明亮/夜间、字号、自定义字体、双栏）</text>
+<rect x="545" y="498" width="420" height="52" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="755.0" y="529.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">叠加渲染当前账号专属书签、多色高亮划线与批注锚点</text>
+<line x1="750" y1="387" x2="750" y2="408" stroke="#059669" stroke-width="2"/>
+<polygon points="750,418 745,408 755,408" fill="#059669"/>
+<line x1="750" y1="470" x2="750" y2="488" stroke="#059669" stroke-width="2"/>
+<polygon points="750,498 745,488 755,488" fill="#059669"/>
+<rect x="75" y="498" width="390" height="52" rx="18" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><text x="270.0" y="529.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">沉浸翻页阅读、章节目录跳转与文内搜索</text>
+<line x1="545" y1="524" x2="475" y2="524" stroke="#059669" stroke-width="2"/>
+<polygon points="465,524 475,519 475,529" fill="#059669"/>
+<text x="505.0" y="516" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">呈现视图</text>
+<rect x="75" y="590" width="390" height="52" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="270.0" y="621.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">划选正文弹出工具栏（多色高亮 / 写批注 / 加书签）</text>
+<line x1="270" y1="550" x2="270" y2="580" stroke="#2563eb" stroke-width="2"/>
+<polygon points="270,590 265,580 275,580" fill="#2563eb"/>
+<text x="278" y="574.0" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">登录且具 annotate 权限</text>
+<rect x="545" y="590" width="420" height="52" rx="18" fill="#ffffff" stroke="#059669" stroke-width="2"/><text x="755.0" y="621.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">计算精确 CFI / 页偏移；reader-note-draft 本地草稿防丢校验</text>
+<line x1="465" y1="616" x2="535" y2="616" stroke="#2563eb" stroke-width="2"/>
+<polygon points="545,616 535,611 535,621" fill="#2563eb"/>
+<text x="505.0" y="608" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">定位选区</text>
+<rect x="1030" y="590" width="400" height="52" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><text x="1230.0" y="621.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">POST / DELETE /api/v1/annotations（强绑定当前 user_id）</text>
+<line x1="965" y1="616" x2="1020" y2="616" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="1030,616 1020,611 1020,621" fill="#7c3aed"/>
+<text x="997.5" y="608" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">持久化批注</text>
+<rect x="75" y="690" width="390" height="52" rx="18" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><text x="270.0" y="721.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">翻页 / 切换章节 / 离开页面触发阅读进度与时长上报</text>
+<rect x="545" y="690" width="420" height="52" rx="18" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/><text x="755.0" y="721.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">session-save 本地待同步进度队列（过滤损坏记录、按用户串行重放）</text>
+<rect x="1030" y="690" width="400" height="52" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><text x="1230.0" y="721.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">PUT /books/{bookId}/position (revision) + POST /reading-time</text>
+<line x1="465" y1="716" x2="535" y2="716" stroke="#0d9488" stroke-width="2"/>
+<polygon points="545,716 535,711 535,721" fill="#0d9488"/>
+<text x="505.0" y="708" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">节流快照</text>
+<line x1="965" y1="716" x2="1020" y2="716" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="1030,716 1020,711 1020,721" fill="#7c3aed"/>
+<text x="997.5" y="708" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">同步入库</text>
+<rect x="75" y="795" width="390" height="54" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="270.0" y="827.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">汇入 /annotations 读书录检索，或单书导出批注（DOCX/XLSX）</text>
+<rect x="545" y="795" width="420" height="54" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="755.0" y="827.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">注：书籍 AI 助读已停用（POST /ai/assistance 对 BOOK 返 410）</text>
+<rect x="1030" y="795" width="400" height="54" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="1230.0" y="827.0" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">GET /annotations/books/{bookId}/export/{format} 导出个人札记</text>
+</svg>

@@ -1,0 +1,166 @@
+/* Reading typography stays inside the article; navigation keeps its compact scale. */
+.reference-layout .doc-article {
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --rp-font-family-mono: var(--mono);
+  line-height: 1.8;
+}
+.reference-layout .doc-article :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ink);
+  font-weight: 600;
+  text-wrap: pretty;
+}
+.reference-layout .doc-article h1 { line-height: 1.4; margin-bottom: 16px; }
+.reference-layout .doc-article h2 {
+  margin: 36px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--doc-soft-rule);
+  font-size: 21px;
+  line-height: 1.5;
+}
+.reference-layout .doc-article h3 { margin: 28px 0 12px; font-size: 18px; line-height: 1.55; }
+.reference-layout .doc-article :is(h4, h5, h6) { margin: 24px 0 10px; font-size: 16px; line-height: 1.6; }
+.reference-layout .doc-article p { margin: 14px 0; line-height: 1.8; }
+.reference-layout .doc-article > h1 + p { margin-bottom: 24px; color: var(--muted); }
+.reference-layout .doc-article :is(h2, h3, h4) + :is(p, ul, ol) { margin-top: 0; }
+.reference-layout .doc-article :is(ul, ol) { margin: 16px 0; padding-left: 25px; }
+.reference-layout .doc-article li { margin: 7px 0; padding-left: 5px; line-height: 1.8; }
+.reference-layout .doc-article li::marker { color: var(--muted); }
+.reference-layout .doc-article ol > li::marker { font-family: var(--mono); font-size: .85em; font-weight: 600; }
+.reference-layout .doc-article li > :is(ul, ol) { margin: 6px 0 10px; }
+.reference-layout .doc-article li > p { margin: 6px 0; }
+.reference-layout .doc-article .task-list-item { list-style: none; }
+.reference-layout .doc-article input[type='checkbox'] { accent-color: var(--ink); margin: 0 8px 0 -22px; vertical-align: middle; }
+
+.reference-layout .doc-article :is(p, li, td, th, blockquote) a:not(.rp-header-anchor) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--muted) 55%, transparent);
+  text-underline-offset: .22em;
+  text-decoration-skip-ink: auto;
+}
+.reference-layout .doc-article a:hover { text-decoration-color: var(--ink); }
+.reference-layout .doc-article a:focus-visible { border-radius: 3px; outline-offset: 3px; }
+.reference-layout .doc-article :is(h2, h3, h4, h5, h6):focus-within .rp-header-anchor { opacity: 1; }
+
+.reference-layout .doc-article :not(pre) > code {
+  font-family: var(--mono);
+  font-size: .85em;
+  padding: .13em .38em;
+  border-color: var(--doc-soft-rule);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.reference-layout .doc-article .rp-codeblock {
+  margin: 20px 0;
+}
+.reference-layout .doc-article .rp-codeblock__content {
+  background: linear-gradient(var(--tint) 40px, var(--paper) 40px);
+}
+.reference-layout .doc-article .rp-codeblock__title + .rp-codeblock__content {
+  background: var(--paper);
+}
+.reference-layout .doc-article .rp-codeblock pre {
+  background: transparent !important;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+  tab-size: 2;
+}
+.reference-layout .doc-article .rp-codeblock pre code { font-family: var(--mono); line-height: inherit; padding: 0; }
+.reference-layout .doc-article .rp-codeblock pre.shiki > code {
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  width: max-content;
+}
+.reference-layout .doc-article .rp-codeblock .shiki span.line {
+  display: inline-block;
+  width: 100%;
+  min-height: 1.8em;
+  padding: 0 16px;
+}
+.reference-layout .doc-article pre::before { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+.reference-layout .doc-article .rp-codeblock__content::before { background: var(--doc-soft-rule); }
+.reference-layout .doc-article pre:focus-visible { outline: 2px solid var(--muted); outline-offset: -3px; }
+.reference-layout .doc-article pre .line.highlighted {
+  background: var(--tint);
+  box-shadow: inset 2px 0 var(--muted);
+}
+
+.reference-layout .doc-article blockquote { margin: 22px 0; padding: 14px 18px; font-size: 15px; color: var(--muted); }
+.reference-layout .doc-article blockquote > :first-child { margin-top: 0; }
+.reference-layout .doc-article blockquote > :last-child { margin-bottom: 0; }
+.reference-layout .doc-article blockquote blockquote { margin: 12px 0; }
+.reference-layout .doc-article :is(th, td) { padding: 12px 14px; line-height: 1.7; }
+.reference-layout .doc-article :is(th, td) > :first-child { margin-top: 0; }
+.reference-layout .doc-article :is(th, td) > :last-child { margin-bottom: 0; }
+.reference-layout .doc-article hr { margin: 32px 0; border-color: var(--doc-soft-rule); }
+.reference-layout .doc-article kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: var(--doc-radius-small);
+  background: var(--tint);
+  font: .8em/1.6 var(--mono);
+}
+.reference-layout .doc-article details { margin: 20px 0; padding: 14px 18px; border: 1px solid var(--doc-soft-rule); border-radius: var(--doc-radius-panel); }
+.reference-layout .doc-article summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+.reference-layout .doc-article details[open] > summary { margin-bottom: 12px; }
+.reference-layout .doc-article figure { margin: 24px 0; }
+.reference-layout .doc-article figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 767px) {
+  .reference-layout .doc-article h2 { font-size: 19px; margin-top: 30px; }
+  .reference-layout .doc-article h3 { font-size: 17px; }
+  .reference-layout .doc-article :is(th, td) { padding: 10px 12px; }
+  .reference-layout .doc-article blockquote { padding: 12px 14px; }
+}
+
+/* MDX component surfaces share the document palette and spacing. */
+.reference-layout .doc-article [align='left'] { text-align: left; }
+.reference-layout .doc-article [align='center'] { text-align: center; }
+.reference-layout .doc-article [align='right'] { text-align: right; }
+.reference-layout .doc-article .md-tabs { margin: 22px 0; border: 1px solid var(--doc-soft-rule); border-radius: var(--doc-radius-panel); overflow: hidden; }
+.reference-layout .doc-article .md-tabs-list { display: flex; gap: 4px; padding: 6px; overflow-x: auto; background: var(--tint); border-bottom: 1px solid var(--doc-soft-rule); }
+.reference-layout .doc-article .md-tabs-list button { flex-shrink: 0; padding: 7px 12px; border-radius: var(--doc-radius-control); font-size: 14px; line-height: 22px; color: var(--muted); }
+.reference-layout .doc-article .md-tabs-list button[data-state='active'] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px #00000012; }
+.reference-layout .doc-article .md-tabs-list button:focus-visible { outline-offset: -2px; }
+.reference-layout .doc-article .md-tab-panel { padding: 16px 20px; }
+.reference-layout .doc-article .md-tab-panel[data-state='inactive'] { display: none; }
+.reference-layout .doc-article .md-tab-panel > :first-child { margin-top: 0; }
+.reference-layout .doc-article .md-tab-panel > :last-child { margin-bottom: 0; }
+.reference-layout .doc-article .md-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+.reference-layout .doc-article .md-card-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reference-layout .doc-article .md-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--doc-soft-rule); border-radius: var(--doc-radius-panel); text-decoration: none; }
+.reference-layout .doc-article .md-card-eyebrow { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.reference-layout .doc-article .md-card:hover { background: var(--tint); border-color: var(--muted); }
+.reference-layout .doc-article .md-card-title { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 15px; }
+.reference-layout .doc-article .md-card-title > span { color: var(--muted); }
+.reference-layout .doc-article .md-card-description { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.reference-layout .doc-article .md-card-description > :first-child { margin-top: 0; }
+.reference-layout .doc-article .md-card-description > :last-child { margin-bottom: 0; }
+.reference-layout .doc-article .md-card-description ul { padding-left: 16px; }
+.reference-layout .doc-article .md-card-description li { margin: 8px 0; padding-left: 0; line-height: 1.7; overflow-wrap: anywhere; }
+.reference-layout .doc-article .rp-steps { margin-top: 24px; border-left-color: var(--doc-soft-rule); }
+.reference-layout .doc-article .rp-steps > :is(h2, h3, h4)::before { font-family: var(--mono); font-size: 13px; border-color: var(--rule); }
+.reference-layout .doc-article .rp-callout { margin: 20px 0; padding: 14px 18px; color: var(--text); }
+.reference-layout .doc-article .rp-callout--tip { border-left-color: #10b981; }
+.reference-layout .doc-article :is(.rp-callout--warning, .rp-callout--caution) { border-left-color: #d97706; }
+.reference-layout .doc-article :is(.rp-callout--danger, .rp-callout--important) { border-left-color: #dc2626; }
+.reference-layout .doc-article .rp-callout .rp-callout__title { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.reference-layout .doc-article .rp-callout .rp-callout__title::before { display: none; content: none; }
+.reference-layout .doc-article .rp-callout :not(pre) > code { color: var(--ink); background: var(--paper); border-color: var(--doc-soft-rule); }
+.reference-layout .doc-article .rp-callout a { color: var(--ink); }
+.reference-layout .doc-article .rp-callout__content > :first-child { margin-top: 6px; }
+.reference-layout .doc-article .rp-callout__content > :last-child { margin-bottom: 0; }
+.reference-layout .doc-article .md-image-example { padding: 24px; border: 1px solid var(--doc-soft-rule); border-radius: var(--doc-radius-panel); background: #fff; }
+.reference-layout .doc-article .md-image-example img { margin: 0 auto; display: block; }
+.reference-layout .doc-article .md-image-example figcaption { color: #606067; }
+@media (max-width: 767px) {
+  .reference-layout .doc-article .md-card-grid { grid-template-columns: 1fr; }
+  .reference-layout .doc-article .md-tab-panel { padding: 14px 16px; }
+}
+.doc-wide-reference .rp-table-scroll-container table { min-width: 640px; }
+.doc-wide-reference table code { white-space: nowrap; }
+

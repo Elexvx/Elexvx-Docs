@@ -1,0 +1,1 @@
+var e=`https://help.openai.com`,t=new class{dashboardEvent({name:e,data:t}){}onboardingEvent(e,t){}publicDashboardEvent({name:e,data:t}){}publicAuthEvent(e,t){}pageview(e,t){}publicCesPageview(e,t){}setUserMetadata(e){}setAuth0User(e){}setUserInfo(e){}addGlobalContext(e){}async setBackendUser(e){}};export{e as n,t};

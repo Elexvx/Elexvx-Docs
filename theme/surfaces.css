@@ -1,0 +1,112 @@
+/* One radius scale for content, controls, and floating surfaces. */
+:root {
+  --doc-radius-small: 6px;
+  --doc-radius-control: 8px;
+  --doc-radius-panel: 12px;
+  --doc-radius-overlay: 16px;
+  --doc-soft-rule: color-mix(in srgb, var(--rule) 75%, var(--paper));
+}
+
+/* Put the outer border on the scrolling frame so all four corners stay
+   rounded even when a wide table is scrolled on a phone. */
+.reference-layout .doc-article .rp-table-scroll-container {
+  margin: 24px 0;
+  border: 1px solid var(--doc-soft-rule);
+  border-radius: var(--doc-radius-panel);
+  overflow: auto;
+  background: var(--paper);
+  overscroll-behavior-x: contain;
+}
+.reference-layout .doc-article table {
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: inherit;
+}
+.reference-layout .doc-article :is(th, td) {
+  border: 0;
+  border-right: 1px solid var(--doc-soft-rule);
+  border-bottom: 1px solid var(--doc-soft-rule);
+}
+.reference-layout .doc-article tr > :last-child { border-right: 0; }
+.reference-layout .doc-article tbody:last-child > tr:last-child > td { border-bottom: 0; }
+.reference-layout .doc-article th { background: var(--tint); font-weight: 600; }
+.reference-layout .doc-article tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--tint) 35%, var(--paper));
+}
+
+.reference-layout .doc-article .rp-codeblock {
+  border-radius: var(--doc-radius-panel);
+  border-color: var(--doc-soft-rule);
+}
+.reference-layout .doc-article :not(pre) > code { border-radius: var(--doc-radius-small); }
+.reference-layout .doc-article :is(blockquote, .rp-callout) {
+  border: 1px solid var(--doc-soft-rule);
+  border-left: 3px solid var(--muted);
+  border-radius: var(--doc-radius-panel);
+  background: color-mix(in srgb, var(--tint) 65%, var(--paper));
+}
+.reference-layout .doc-article img { border-radius: var(--doc-radius-panel); }
+.reference-layout .doc-article :is(p > img, > img) {
+  display: block;
+  max-width: 100%;
+  max-height: 500px;
+  width: auto;
+  height: auto;
+  margin: 24px auto;
+  border: 1px solid var(--doc-soft-rule);
+  background: var(--surface);
+}
+.reference-layout :is(.icon-button, .copy-page, .sidebar-overview, .sidebar-nav a, .reference-trigger),
+.reference-layout .top-nav > a,
+.reference-layout .nav-menu-trigger,
+.language-switcher select,
+.search-scopes [data-slot='button'],
+.nav-menu-content [data-slot='dropdown-menu-item'] {
+  border-radius: var(--doc-radius-control);
+}
+.reference-layout .doc-article .rp-code-button-group__button,
+.search-dialog-foot kbd { border-radius: var(--doc-radius-small); }
+.reference-layout .landing-project { border-radius: var(--doc-radius-overlay); }
+
+.reference-layout .prev-next a {
+  padding: 16px;
+  border: 1px solid var(--doc-soft-rule);
+  border-radius: var(--doc-radius-panel);
+  background: color-mix(in srgb, var(--tint) 30%, var(--paper));
+}
+.reference-layout .prev-next strong { font-size: 15px; line-height: 1.6; }
+.reference-layout .prev-next a:hover strong { text-decoration: none; }
+.reference-layout .page-outline nav > a {
+  border-radius: var(--doc-radius-small);
+  padding-right: 6px;
+}
+.reference-layout .page-outline nav > a.active::before { border-radius: 999px; }
+.nav-menu-content { border-radius: var(--doc-radius-panel); }
+.search-dialog[data-slot='dialog-content'] { border-radius: var(--doc-radius-overlay); }
+.search-results [data-slot='command-item'] {
+  margin: 4px 0;
+  border: 1px solid transparent;
+  border-radius: var(--doc-radius-control);
+}
+.search-results [data-selected='true'] { border-color: var(--doc-soft-rule); }
+.mobile-drawer[data-slot='sheet-content'] {
+  border-radius: var(--doc-radius-overlay) 0 0 var(--doc-radius-overlay);
+}
+
+@media (hover: hover) {
+  .reference-layout .doc-article tbody tr:hover { background: var(--tint); }
+  .reference-layout .prev-next a:hover { background: var(--tint); border-color: var(--muted); }
+  .reference-layout .sidebar-overview:hover,
+  .reference-layout .page-outline nav > a:hover { background: var(--tint); color: var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reference-layout .doc-article tbody tr,
+  .reference-layout .prev-next a,
+  .reference-layout :is(.sidebar-overview, .sidebar-nav a),
+  .reference-layout .page-outline nav > a,
+  .reference-layout .module-tabs a {
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+}

@@ -1,0 +1,1 @@
+import{n as e}from"./dist.B4OA_VF-.js";var t=(t,n)=>{e(t,n)};export{t};

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="880" viewBox="0 0 1480 880">
+  <rect width="1480" height="880" fill="#ffffff"/>
+  <text x="740.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 1-1  Humite（书林）全量 48 控制层组件 / 184 业务 HTTP 端点全景图</text>
+  <text x="740.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">46 个业务 Controller（184 条 HTTP 路由）+ SpaForwardController（32 条 SPA 路由）+ ApiExceptionHandler（基线 f23284c）</text>
+  <rect x="24" y="88" width="346" height="240" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="24" y="88" width="346" height="52" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="24" y1="140" x2="370" y2="140" stroke="#2563eb" stroke-width="1.6"/>
+<text x="38" y="109" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Auth · Registration · Recovery · Session · 2FA</text>
+<text x="38" y="130" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a8a">D1 认证、初始化、注册与会话（35）</text>
+<text x="38" y="164" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /auth/setup, /setup-status, /csrf</text>
+<text x="38" y="186" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /auth/login, /logout, GET /auth/session</text>
+<text x="38" y="208" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /auth/register, /registration-status</text>
+<text x="38" y="230" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PUT /auth/profile, PUT /auth/password</text>
+<text x="38" y="252" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /auth/recovery-email, /recovery/*</text>
+<text x="38" y="274" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /auth/session-status, PUT /users/session-policy</text>
+<text x="38" y="296" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /auth/two-factor/enrollment, /confirm, /verify, /lock</text>
+<rect x="386" y="88" width="346" height="240" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+<rect x="386" y="88" width="346" height="52" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="386" y1="140" x2="732" y2="140" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="400" y="109" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">User · UserRole · RolePermission · LoginLog</text>
+<text x="400" y="130" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#4c1d95">D2 用户治理、RBAC 权限与审计（10）</text>
+<text x="400" y="164" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /users（创建成员或管理员账号）</text>
+<text x="400" y="186" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PATCH /users/{id}/status（启用/停用账户）</text>
+<text x="400" y="208" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PATCH /users/{id}/role（OWNER 调整角色）</text>
+<text x="400" y="230" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /users/{id}/temporary-password（临时密码）</text>
+<text x="400" y="252" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /users/active-sessions, /{id}/sessions/revoke</text>
+<text x="400" y="274" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /role-permissions, GET /auth/permissions</text>
+<text x="400" y="296" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /users/login-logs（分页登录安全审计）</text>
+<rect x="748" y="88" width="346" height="240" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>
+<rect x="748" y="88" width="346" height="52" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+<line x1="748" y1="140" x2="1094" y2="140" stroke="#059669" stroke-width="1.6"/>
+<text x="762" y="109" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Book · DisplayCatalog · Category</text>
+<text x="762" y="130" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#065f46">D3 藏书楼目录、公开陈列与分类（19）</text>
+<text x="762" y="164" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /books, /books/revision, /books/{id}</text>
+<text x="762" y="186" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST/DELETE /display-books, PUT /order</text>
+<text x="762" y="208" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /display-books/{id}/metadata, /cover, /content</text>
+<text x="762" y="230" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /categories, PATCH/DELETE /categories/{id}</text>
+<text x="762" y="252" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PUT /categories/order, GET /categories/{id}/books</text>
+<text x="762" y="274" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /books/{bookId}/categories</text>
+<rect x="1110" y="88" width="346" height="240" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>
+<rect x="1110" y="88" width="346" height="52" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/>
+<line x1="1110" y1="140" x2="1456" y2="140" stroke="#0d9488" stroke-width="1.6"/>
+<text x="1124" y="109" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">UploadPrecheck · BookUpload · Metadata · Terms</text>
+<text x="1124" y="130" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#115e59">D4 流式上传、书目编目与外部书源（26）</text>
+<text x="1124" y="164" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /book-uploads/precheck（SHA-256 去重预检）</text>
+<text x="1124" y="186" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /book-uploads, PUT /{id}/content</text>
+<text x="1124" y="208" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PATCH /book-uploads/{id}/metadata, PUT /{id}/cover</text>
+<text x="1124" y="230" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /{id}/match, /enrich, /ai-match, /commit</text>
+<text x="1124" y="252" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PATCH /books/{id}/metadata, PUT/DELETE /cover</text>
+<text x="1124" y="274" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /metadata-providers, GET/POST /metadata-terms</text>
+<rect x="24" y="344" width="346" height="240" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="2.2"/>
+<rect x="24" y="344" width="346" height="52" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2.2"/>
+<line x1="24" y1="396" x2="370" y2="396" stroke="#0891b2" stroke-width="1.6"/>
+<text x="38" y="365" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Reading · PublicReading · Stats · ReaderFont</text>
+<text x="38" y="386" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#155e75">D5 双引擎阅读、进度时长与字体（13）</text>
+<text x="38" y="420" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /books/{bookId}/content（支持 HTTP Range）</text>
+<text x="38" y="442" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /books/{id}/download（原书文件下载）</text>
+<text x="38" y="464" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /books/{bookId}/position（revision 并发锁）</text>
+<text x="38" y="486" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /books/{bookId}/reading-time（活跃秒数上报）</text>
+<text x="38" y="508" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /reading-overview, GET /reading-stats/weekly</text>
+<text x="38" y="530" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST/PATCH /reader-fonts, PUT/GET /{id}/content</text>
+<rect x="386" y="344" width="346" height="240" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
+<rect x="386" y="344" width="346" height="52" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+<line x1="386" y1="396" x2="732" y2="396" stroke="#d97706" stroke-width="1.6"/>
+<text x="400" y="365" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Annotation · ArticleNotes · BookReview · Posts</text>
+<text x="400" y="386" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#92400e">D6 读书录、书内批注、导出与随笔（13）</text>
+<text x="400" y="420" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /annotations, DELETE /annotations/{id}</text>
+<text x="400" y="442" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /annotations/books（按书聚合批注概览）</text>
+<text x="400" y="464" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /annotations/books/{bookId}/export/{format}</text>
+<text x="400" y="486" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /articles/notes（阅文札记聚合）</text>
+<text x="400" y="508" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /books/{bookId}/reviews, PUT /book-reviews/{id}</text>
+<text x="400" y="530" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /reading-posts, GET/PUT /reading-posts/{k}/{id}</text>
+<rect x="748" y="344" width="346" height="240" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.2"/>
+<rect x="748" y="344" width="346" height="52" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+<line x1="748" y1="396" x2="1094" y2="396" stroke="#0284c7" stroke-width="1.6"/>
+<text x="762" y="365" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Booklist · Knowledge · KnowledgeBookDraft</text>
+<text x="762" y="386" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#0c4a6e">D7 主题书目、学脉图与三维书楼（12）</text>
+<text x="762" y="420" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /booklists, GET/PATCH/DELETE /booklists/{id}</text>
+<text x="762" y="442" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /booklists/{id}/books, PUT /order</text>
+<text x="762" y="464" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• DELETE /booklists/{id}/books/{bookId}</text>
+<text x="762" y="486" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /knowledge（全馆学脉知识图谱节点与关联边）</text>
+<text x="762" y="508" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /knowledge/books/{bookId}</text>
+<text x="762" y="530" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /knowledge/books/{bookId}/generate（草稿审校）</text>
+<rect x="1110" y="344" width="346" height="240" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>
+<rect x="1110" y="344" width="346" height="52" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+<line x1="1110" y1="396" x2="1456" y2="396" stroke="#059669" stroke-width="1.6"/>
+<text x="1124" y="365" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Article · ArticleCollection</text>
+<text x="1124" y="386" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#065f46">D8 文钞馆采集、离线资产与选集（20）</text>
+<text x="1124" y="420" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /articles, GET/PUT/DELETE /articles/{id}</text>
+<text x="1124" y="442" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /articles/fetch, POST /articles/prepare（防 SSRF）</text>
+<text x="1124" y="464" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /articles/assets/{assetId}, PUT /{id}/cover</text>
+<text x="1124" y="486" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /articles/{id}/reading（阅读位置与划线批注）</text>
+<text x="1124" y="508" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /articles/knowledge, /{id}/knowledge</text>
+<text x="1124" y="530" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST/PUT/DELETE /article-collections/*</text>
+<rect x="24" y="600" width="346" height="240" rx="12" fill="#ffffff" stroke="#6d28d9" stroke-width="2.2"/>
+<rect x="24" y="600" width="346" height="52" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.2"/>
+<line x1="24" y1="652" x2="370" y2="652" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="38" y="621" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">VaultController (/api/v1/vault/*)</text>
+<text x="38" y="642" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#4c1d95">D9 秘阁信封密钥与分块密文存取（10）</text>
+<text x="38" y="676" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /vault/key/open（2FA 窗口内解封 32B 主密钥）</text>
+<text x="38" y="698" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /vault/key/migrate（v1/v2 浏览器旧密钥迁移）</text>
+<text x="38" y="720" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /vault/config（信封元数据与 revision）</text>
+<text x="38" y="742" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /vault/objects, POST /vault/objects/{id}</text>
+<text x="38" y="764" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PUT/GET /vault/objects/{id}/chunks/{index}（1 MiB/块）</text>
+<text x="38" y="786" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PUT /vault/objects/{id}/state, DELETE /vault/objects/{id}</text>
+<rect x="386" y="600" width="346" height="240" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2.2"/>
+<rect x="386" y="600" width="346" height="52" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.2"/>
+<line x1="386" y1="652" x2="732" y2="652" stroke="#e11d48" stroke-width="1.6"/>
+<text x="400" y="621" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">LibraryRoot · FileOperation · History · Recycle</text>
+<text x="400" y="642" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#881337">D10 书库巡检、受控文件事务与回收站（13）</text>
+<text x="400" y="676" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /library-roots, /content-storage, POST /scan</text>
+<text x="400" y="698" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /file-operations/preview（5m TTL 指纹快照）</text>
+<text x="400" y="720" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /file-operations, GET /file-operations/{id}</text>
+<text x="400" y="742" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /file-operations/book-files/{id}/versions</text>
+<text x="400" y="764" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /file-operations/versions/{versionId}/restore*</text>
+<text x="400" y="786" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /file-task-history, GET/POST/DELETE /recycle-bin*</text>
+<rect x="748" y="600" width="346" height="240" rx="12" fill="#ffffff" stroke="#ca8a04" stroke-width="2.2"/>
+<rect x="748" y="600" width="346" height="52" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2"/>
+<line x1="748" y1="652" x2="1094" y2="652" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="762" y="621" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Ai · Availability · Classification · Knowledge</text>
+<text x="762" y="642" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#854d0e">D11 AI 多平台配置与智能编目辅助（9）</text>
+<text x="762" y="676" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /ai/status（登录态轻量可用性探测）</text>
+<text x="762" y="698" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /ai/providers, GET/PUT /ai/settings, POST /ai/test</text>
+<text x="762" y="720" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /ai/book-classification（Thema 1.6 采样分类）</text>
+<text x="762" y="742" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /ai/book-knowledge（抽取带原文引证知识点）</text>
+<text x="762" y="764" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /ai/metadata-terms（词条建议）</text>
+<text x="762" y="786" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /ai/assistance（BOOK 已停用返 410 GONE）</text>
+<rect x="1110" y="600" width="346" height="240" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2.2"/>
+<rect x="1110" y="600" width="346" height="52" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2.2"/>
+<line x1="1110" y1="652" x2="1456" y2="652" stroke="#475569" stroke-width="1.6"/>
+<text x="1124" y="621" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">SiteSettings · Mail · SpaForward · Actuator</text>
+<text x="1124" y="642" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">D12 站点设置、SMTP 邮件与前端壳层（4+SPA）</text>
+<text x="1124" y="676" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /site-settings（站名/备案/三维书楼/收录开关）</text>
+<text x="1124" y="698" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /robots.txt &amp; GET /api/v1/site-settings/robots.txt</text>
+<text x="1124" y="720" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /mail/settings, POST /mail/test</text>
+<text x="1124" y="742" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• SpaForwardController：32 条前端 SPA GET 路由转发</text>
+<text x="1124" y="764" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• Actuator：GET /actuator/health/readiness 容器探针</text>
+<text x="1124" y="786" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• ApiExceptionHandler：RFC 9457 urn:humite:error:*</text>
+</svg>

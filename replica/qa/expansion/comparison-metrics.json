@@ -1,0 +1,411 @@
+[
+  {
+    "key": "api-docs-desktop",
+    "sourceHeight": 1933,
+    "localHeight": 1933,
+    "sourceFrames": 3,
+    "localFrames": 3,
+    "diffs": [
+      0.0128,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "models-desktop",
+    "sourceHeight": 2766,
+    "localHeight": 2766,
+    "sourceFrames": 4,
+    "localFrames": 4,
+    "diffs": [
+      0.0286,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "agents-desktop",
+    "sourceHeight": 1791,
+    "localHeight": 1791,
+    "sourceFrames": 3,
+    "localFrames": 3,
+    "diffs": [
+      0.0044,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "tools-desktop",
+    "sourceHeight": 3294,
+    "localHeight": 3294,
+    "sourceFrames": 5,
+    "localFrames": 5,
+    "diffs": [
+      0.0727,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "audio-desktop",
+    "sourceHeight": 1561,
+    "localHeight": 1561,
+    "sourceFrames": 2,
+    "localFrames": 2,
+    "diffs": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "production-desktop",
+    "sourceHeight": 7590,
+    "localHeight": 7590,
+    "sourceFrames": 11,
+    "localFrames": 11,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      7.0688,
+      9.2365
+    ]
+  },
+  {
+    "key": "reference-desktop",
+    "sourceHeight": 3651,
+    "localHeight": 3651,
+    "sourceFrames": 5,
+    "localFrames": 5,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "quickstart-desktop",
+    "sourceHeight": 5162,
+    "localHeight": 5162,
+    "sourceFrames": 7,
+    "localFrames": 7,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "latest-model-desktop",
+    "sourceHeight": 14554,
+    "localHeight": 14554,
+    "sourceFrames": 20,
+    "localFrames": 20,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "plugins-desktop",
+    "sourceHeight": 2012,
+    "localHeight": 2012,
+    "sourceFrames": 3,
+    "localFrames": 3,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "chatgpt-desktop",
+    "sourceHeight": 1487,
+    "localHeight": 1487,
+    "sourceFrames": 2,
+    "localFrames": 2,
+    "diffs": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "learn-desktop",
+    "sourceHeight": 1664,
+    "localHeight": 1664,
+    "sourceFrames": 3,
+    "localFrames": 3,
+    "diffs": [
+      0.1635,
+      0.0308,
+      0.0314
+    ]
+  },
+  {
+    "key": "api-docs-mobile",
+    "sourceHeight": 4074,
+    "localHeight": 4074,
+    "sourceFrames": 6,
+    "localFrames": 6,
+    "diffs": [
+      0.0,
+      0.129,
+      0.3378,
+      0.116,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "models-mobile",
+    "sourceHeight": 5468,
+    "localHeight": 5468,
+    "sourceFrames": 8,
+    "localFrames": 8,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0002,
+      0.0347,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "agents-mobile",
+    "sourceHeight": 2914,
+    "localHeight": 2914,
+    "sourceFrames": 5,
+    "localFrames": 5,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "tools-mobile",
+    "sourceHeight": 4605,
+    "localHeight": 4605,
+    "sourceFrames": 7,
+    "localFrames": 7,
+    "diffs": [
+      0.2635,
+      0.2353,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "audio-mobile",
+    "sourceHeight": 2594,
+    "localHeight": 2594,
+    "sourceFrames": 4,
+    "localFrames": 4,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "production-mobile",
+    "sourceHeight": 13531,
+    "localHeight": 13531,
+    "sourceFrames": 20,
+    "localFrames": 20,
+    "diffs": [
+      7.2402,
+      15.9372,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "reference-mobile",
+    "sourceHeight": 5947,
+    "localHeight": 5947,
+    "sourceFrames": 9,
+    "localFrames": 9,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "quickstart-mobile",
+    "sourceHeight": 6422,
+    "localHeight": 6422,
+    "sourceFrames": 10,
+    "localFrames": 10,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "latest-model-mobile",
+    "sourceHeight": 28124,
+    "localHeight": 28124,
+    "sourceFrames": 42,
+    "localFrames": 42,
+    "diffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "plugins-mobile",
+    "sourceHeight": 3966,
+    "localHeight": 3966,
+    "sourceFrames": 6,
+    "localFrames": 6,
+    "diffs": [
+      0.3736,
+      0.002,
+      0.2487,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "chatgpt-mobile",
+    "sourceHeight": 2333,
+    "localHeight": 2333,
+    "sourceFrames": 4,
+    "localFrames": 4,
+    "diffs": [
+      0.0,
+      21.5694,
+      1.9272,
+      0.0
+    ]
+  },
+  {
+    "key": "learn-mobile",
+    "sourceHeight": 2496,
+    "localHeight": 2496,
+    "sourceFrames": 4,
+    "localFrames": 4,
+    "diffs": [
+      0.0,
+      0.0,
+      0.021,
+      0.0219
+    ]
+  }
+]
