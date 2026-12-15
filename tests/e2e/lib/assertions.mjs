@@ -192,13 +192,17 @@ export async function runTestSuite(tests, context, options = {}) {
 
 const THEME_OPTION_INDEX = Object.freeze({ auto: 0, light: 1, dark: 2 });
 
-/** Open the header theme popover and select an explicit mode ('auto' | 'light' | 'dark'). */
-export async function selectThemeMode(page, mode) {
+/** Open a theme popover and select an explicit mode ('auto' | 'light' | 'dark'). */
+export async function selectThemeMode(
+  page,
+  mode,
+  triggerSelector = '.header-theme-toggle',
+) {
   const optionIdx = THEME_OPTION_INDEX[mode];
   if (optionIdx === undefined) {
     throw new Error(`Unsupported theme mode: ${mode}`);
   }
-  await page.click('.header-theme-toggle');
+  await page.click(triggerSelector);
   await page.waitForSelector('.theme-menu button', { visible: true, timeout: 5000 });
   await page.evaluate(idx => {
     const buttons = document.querySelectorAll('.theme-menu button');

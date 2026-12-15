@@ -242,16 +242,21 @@ html[data-theme='light'] [data-radix-popper-content-wrapper] > * {
 .theme-switcher,
 .language-switcher { display: inline-flex; align-items: center; flex-shrink: 0; }
 .theme-menu { min-width: 168px; }
-.language-trigger { height: 36px; min-width: 118px; padding: 8px 10px; gap: 6px; border-radius: var(--corner-radius-control); color: var(--muted); font-size: 14px; font-weight: 400; line-height: 20px; }
-.language-trigger:not(.is-compact) > svg:last-child { margin-left: auto; transform: rotate(90deg); }
+.theme-trigger,
+.language-trigger { display: inline-flex; align-items: center; height: 36px; padding: 8px 10px; gap: 6px; border-radius: var(--corner-radius-control); color: var(--muted); font-size: 14px; font-weight: 400; line-height: 20px; transition: color 150ms, background-color 150ms; }
+.theme-trigger:is([data-state='open'], :hover, :focus-visible),
 .language-trigger:is([data-state='open'], :hover, :focus-visible) { color: var(--ink); background: var(--tint); }
 /* Use one focus indicator; shared Button rings otherwise stack with the site outline. */
 .reference-layout .header-theme-toggle,
+.reference-layout .footer-theme-toggle,
 .reference-layout .language-trigger { box-shadow: none; outline: none; transition: color 150ms, background-color 150ms; }
 .reference-layout .header-theme-toggle:focus-visible,
+.reference-layout .footer-theme-toggle:focus-visible,
 .reference-layout .language-trigger:focus-visible { outline: 1px solid var(--muted); outline-offset: 2px; }
 .reference-layout .header-theme-toggle[data-state='open'],
+.reference-layout .footer-theme-toggle[data-state='open'],
 .reference-layout .language-trigger[data-state='open'] { outline: none; }
+.theme-current,
 .language-current { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (max-width: 639px) {

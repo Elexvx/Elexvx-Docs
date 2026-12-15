@@ -66,7 +66,7 @@ export function SiteShell({
       />
       {children}
       <div className="footer-frame">
-        <Footer light={light} onTheme={toggleTheme} />
+        <Footer />
       </div>
     </div>
   );

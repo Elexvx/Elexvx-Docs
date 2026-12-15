@@ -408,8 +408,8 @@ export const tier4Tests = [
 
       const initialFooterTheme = await page.evaluate(() => document.documentElement.dataset.theme);
       const expectedFooterNext = initialFooterTheme === 'dark' ? 'light' : 'dark';
-      await page.waitForSelector('#site-footer .footer-theme-toggle, footer [role="switch"]', { visible: true, timeout: 6000 });
-      await page.click('#site-footer .footer-theme-toggle, footer [role="switch"]');
+      await page.waitForSelector('#site-footer .footer-theme-toggle', { visible: true, timeout: 6000 });
+      await selectThemeMode(page, expectedFooterNext, '#site-footer .footer-theme-toggle');
       await page.waitForFunction(
         expected => document.documentElement.dataset.theme === expected,
         { timeout: 5000 },

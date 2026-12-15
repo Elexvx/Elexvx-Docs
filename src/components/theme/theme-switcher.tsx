@@ -11,15 +11,30 @@ import { Icon, type IconName } from '@/components/ui/icon';
 import type { ThemeMode } from '@/lib/solar-theme';
 import { cn } from '@/lib/utils';
 
-export function ThemeSwitcher() {
+export function ThemeSwitcher({
+  variant = 'compact',
+}: {
+  variant?: 'compact' | 'full';
+}) {
   const { t } = useDocsLocale();
   const { light, mode, setThemeMode } = useDocsTheme();
 
+  const isCompact = variant === 'compact';
   const isAuto = mode === 'auto';
   const themeIcon: IconName = isAuto ? 'sunMoon' : light ? 'sun' : 'moon';
+  const currentModeLabel = isAuto
+    ? t(light ? '自动（浅色）' : '自动（深色）')
+    : t(light ? '浅色模式' : '深色模式');
   const themeAriaLabel = isAuto
     ? t(light ? '自动浅色模式' : '自动深色模式')
     : t(light ? '手动浅色模式' : '手动深色模式');
+  const themeTitle = isAuto
+    ? t('主题随本地日出日落自动切换，点击可切换为手动模式。')
+    : t(
+        light
+          ? '当前为手动浅色模式，点击可切换或恢复日夜自动切换。'
+          : '当前为手动深色模式，点击可切换或恢复日夜自动切换。',
+      );
 
   const options: Array<{ value: ThemeMode; label: string; icon: IconName }> = [
     {
@@ -44,16 +59,27 @@ export function ThemeSwitcher() {
       <Popover>
         <PopoverTrigger
           type="button"
-          className="theme-trigger is-compact header-theme-toggle"
+          className={
+            isCompact
+              ? 'theme-trigger is-compact header-theme-toggle'
+              : 'theme-trigger footer-theme-toggle'
+          }
           data-theme-mode={mode}
           data-active-theme={light ? 'light' : 'dark'}
           aria-label={themeAriaLabel}
+          title={isCompact ? undefined : themeTitle}
         >
-          <Icon name={themeIcon} size={17} />
-          <span className="sr-only">{t('选择主题')}</span>
+          {isCompact ? (
+            <>
+              <Icon name={themeIcon} size={17} />
+              <span className="sr-only">{t('选择主题')}</span>
+            </>
+          ) : (
+            <span className="theme-current">{currentModeLabel}</span>
+          )}
         </PopoverTrigger>
         <PopoverContent
-          align="end"
+          align={isCompact ? 'end' : 'center'}
           sideOffset={6}
           className="theme-menu flex flex-col gap-0.5 p-1"
         >

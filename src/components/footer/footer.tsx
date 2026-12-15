@@ -2,15 +2,15 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useDocsLocale, useDocsTheme } from '@/components/providers';
+import { useDocsLocale } from '@/components/providers';
 import { LanguageSwitcher } from '@/components/i18n/language-switcher';
+import { ThemeSwitcher } from '@/components/theme/theme-switcher';
 import { getHeaderMenuGroups } from '@/components/header/navigation-data';
 import { Button } from '@/components/ui/button';
 import { copyrightYear } from '../../../site.config.mjs';
 
-export function Footer({ light, onTheme }: { light: boolean; onTheme: () => void }) {
+export function Footer() {
   const { locale, t, href, modules } = useDocsLocale();
-  const { mode } = useDocsTheme();
   const columns = useMemo(
     () =>
       getHeaderMenuGroups(modules).map(group => [
@@ -29,20 +29,6 @@ export function Footer({ light, onTheme }: { light: boolean; onTheme: () => void
   );
 
   const [expanded, setExpanded] = useState<string[]>([]);
-  const isAuto = mode === 'auto';
-  const currentModeLabel = isAuto
-    ? t(light ? '自动（浅色）' : '自动（深色）')
-    : t(light ? '浅色模式' : '深色模式');
-  const themeAriaLabel = isAuto
-    ? t(light ? '自动浅色模式' : '自动深色模式')
-    : t(light ? '手动浅色模式' : '手动深色模式');
-  const themeTitle = isAuto
-    ? t('主题随本地日出日落自动切换，点击可切换为手动模式。')
-    : t(
-        light
-          ? '当前为手动浅色模式，点击可切换或恢复日夜自动切换。'
-          : '当前为手动深色模式，点击可切换或恢复日夜自动切换。',
-      );
 
   return (
     <footer className="site-footer footer-landscape" id="site-footer">
@@ -165,19 +151,7 @@ export function Footer({ light, onTheme }: { light: boolean; onTheme: () => void
             </div>
           </div>
           <div className="footer-legal-meta">
-            <Button
-              variant="ghost"
-              type="button"
-              role="switch"
-              aria-checked={!light}
-              aria-label={themeAriaLabel}
-              title={themeTitle}
-              data-theme-mode={mode}
-              onClick={onTheme}
-              className="footer-theme-toggle"
-            >
-              {currentModeLabel}
-            </Button>
+            <ThemeSwitcher variant="full" />
             <LanguageSwitcher />
           </div>
         </div>

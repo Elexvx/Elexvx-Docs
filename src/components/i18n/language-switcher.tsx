@@ -24,7 +24,6 @@ export function LanguageSwitcher({
       >
         <Icon name="language" size={isCompact ? 17 : 16} />
         {!isCompact && <LanguageSelectText className="language-current" />}
-        {!isCompact && <Icon name="chevron" size={12} />}
       </LanguageSelect>
     </div>
   );
