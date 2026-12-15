@@ -1,0 +1,331 @@
+/* Canonical Fumadocs <DocsTitle>, <DocsDescription>, and <DocsBody class="prose doc-article"> refinements.
+   Wrapped in @layer components and scoped with :not(:where([class~="not-prose"], [class~="not-prose"] *))
+   so Fumadocs UI components and Tailwind @layer utilities always win cleanly. */
+@layer components {
+  #nd-page > .doc-page-title {
+    margin: 0;
+    color: var(--ink);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  #nd-page > .doc-page-description {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .reference-layout .doc-article {
+    --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .reference-layout .doc-article :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: var(--ink);
+    font-weight: 600;
+    text-wrap: pretty;
+    scroll-margin-top: 96px;
+  }
+
+  @media (max-width: 1279px) {
+    .reference-layout .doc-article :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      scroll-margin-top: 120px;
+    }
+  }
+
+  .reference-layout .doc-article :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 36px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--doc-soft-rule);
+    font-size: 21px;
+    line-height: 1.5;
+  }
+
+  .reference-layout .doc-article :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 28px 0 12px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .reference-layout .doc-article :where(h4, h5, h6):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 24px 0 10px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .reference-layout .doc-article :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 14px 0;
+    line-height: 1.8;
+  }
+
+  .reference-layout .doc-article :where(strong):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .reference-layout .doc-article :where(h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) + :where(p, ul, ol):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-top: 0;
+  }
+
+  .reference-layout .doc-article :where(ul, ol):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 16px 0;
+    padding-left: 25px;
+  }
+
+  .reference-layout .doc-article :where(li):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 7px 0;
+    padding-left: 5px;
+    line-height: 1.8;
+  }
+
+  .reference-layout .doc-article :where(li):not(:where([class~="not-prose"], [class~="not-prose"] *))::marker {
+    color: var(--muted);
+  }
+
+  .reference-layout .doc-article :where(ol > li):not(:where([class~="not-prose"], [class~="not-prose"] *))::marker {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+
+  .reference-layout .doc-article :where(li > ul, li > ol):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 6px 0 10px;
+  }
+
+  .reference-layout .doc-article :where(li > p):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 6px 0;
+  }
+
+  .reference-layout .doc-article .task-list-item {
+    list-style: none;
+  }
+
+  .reference-layout .doc-article :where(input[type='checkbox']):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    accent-color: var(--ink);
+    margin: 0 8px 0 -22px;
+    vertical-align: middle;
+  }
+
+  .reference-layout .doc-article :where(p, li, td, th, blockquote) :where(a:not([data-card])):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: var(--ink);
+    font-weight: 400;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--muted) 55%, transparent);
+    text-underline-offset: 0.22em;
+    text-decoration-skip-ink: auto;
+  }
+
+  .reference-layout .doc-article :where(a:not([data-card])):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
+    text-decoration-color: var(--ink);
+  }
+
+  .reference-layout .doc-article [data-card] {
+    text-decoration: none;
+  }
+
+  .reference-layout .doc-article [data-card] ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+
+  .reference-layout .doc-article [data-card] li {
+    margin: 4px 0;
+    padding-left: 2px;
+    line-height: 1.65;
+  }
+
+  .reference-layout .doc-article a:focus-visible {
+    border-radius: var(--corner-radius-small);
+    outline-offset: 3px;
+  }
+
+  .reference-layout .doc-article :where(:not(pre) > code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    padding: 0.13em 0.38em;
+    border: 1px solid var(--doc-soft-rule);
+    background: var(--tint);
+    color: var(--ink);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    overflow-wrap: anywhere;
+  }
+
+  .reference-layout .doc-article :where(:not(pre) > code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
+  .reference-layout .doc-article :where(:not(pre) > code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
+    content: none;
+  }
+
+  .reference-layout .doc-article .shiki pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.75;
+    tab-size: 2;
+  }
+
+  .reference-layout .doc-article .shiki pre code {
+    font-family: var(--mono);
+    line-height: inherit;
+  }
+
+  .reference-layout .doc-article :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 22px 0;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .reference-layout .doc-article :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) p:first-of-type::before,
+  .reference-layout .doc-article :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) p:last-of-type::after {
+    content: none;
+  }
+
+  .reference-layout .doc-article :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) > :first-child {
+    margin-top: 0;
+  }
+
+  .reference-layout .doc-article :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) > :last-child {
+    margin-bottom: 0;
+  }
+
+  .reference-layout .doc-article :where(th, td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    padding: 12px 14px;
+    line-height: 1.7;
+    vertical-align: top;
+  }
+
+  .reference-layout .doc-article :where(th, td):not(:where([class~="not-prose"], [class~="not-prose"] *)) > :first-child {
+    margin-top: 0;
+  }
+
+  .reference-layout .doc-article :where(th, td):not(:where([class~="not-prose"], [class~="not-prose"] *)) > :last-child {
+    margin-bottom: 0;
+  }
+
+  .reference-layout .doc-article :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 32px 0;
+    border: 0;
+    border-top: 1px solid var(--doc-soft-rule);
+  }
+
+  .reference-layout .doc-article :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    border-radius: var(--doc-radius-small);
+    background: var(--tint);
+    box-shadow: none;
+    font: 0.8em/1.6 var(--mono);
+  }
+
+  .reference-layout .doc-article :where(details):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 20px 0;
+    padding: 14px 18px;
+    border: 1px solid var(--doc-soft-rule);
+    border-radius: var(--doc-radius-panel);
+  }
+
+  .reference-layout .doc-article :where(summary):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    cursor: pointer;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .reference-layout .doc-article :where(details[open] > summary):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-bottom: 12px;
+  }
+
+  .reference-layout .doc-article :where(figure:not(.shiki)):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin: 24px 0;
+  }
+
+  .reference-layout .doc-article :where(figure:not(.shiki) figcaption):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .reference-layout .doc-article .fd-steps {
+    margin-top: 22px;
+    margin-bottom: 22px;
+  }
+
+  .reference-layout .doc-article .fd-step > :is(h2, h3, h4, h5, h6):first-child {
+    margin-top: 0;
+  }
+
+  .reference-layout .doc-article .md-image-example {
+    padding: 24px;
+    border: 1px solid var(--doc-soft-rule);
+    border-radius: var(--doc-radius-panel);
+    background: var(--example-canvas-bg);
+  }
+
+  .reference-layout .doc-article .md-image-example img {
+    margin: 0 auto;
+    display: block;
+  }
+
+  .reference-layout .doc-article .md-image-example figcaption {
+    color: var(--example-canvas-caption);
+  }
+
+  @media (max-width: 767px) {
+    #nd-page > .doc-page-title {
+      font-size: 26px;
+    }
+
+    #nd-page > .doc-page-description {
+      font-size: 15px;
+    }
+
+    .reference-layout .doc-article :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      font-size: 19px;
+      margin-top: 30px;
+    }
+
+    .reference-layout .doc-article :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      font-size: 17px;
+    }
+
+    .reference-layout .doc-article :where(th, td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      padding: 10px 12px;
+    }
+
+    .reference-layout .doc-article :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      padding: 12px 14px;
+    }
+  }
+
+  .reference-layout .doc-article [align='left'] {
+    text-align: left;
+  }
+
+  .reference-layout .doc-article [align='center'] {
+    text-align: center;
+  }
+
+  .reference-layout .doc-article [align='right'] {
+    text-align: right;
+  }
+
+  .doc-wide-reference div.overflow-auto:has(> table) > table {
+    min-width: 640px;
+  }
+
+  .doc-wide-reference table code {
+    white-space: nowrap;
+  }
+}

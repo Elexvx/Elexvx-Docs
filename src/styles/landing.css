@@ -1,0 +1,72 @@
+/* Standalone homepage: the captured Developers composition, without a doc rail. */
+.devday-copy { width: 75%; }
+.devday-wordmark { width: 100%; display: block; position: relative; container-type: inline-size; }
+.devday-character { width: 26%; bottom: 16px; right: .75%; transform: translateY(10%); }
+@media (max-width: 639px) {
+  .devday-copy { width: 100%; }
+  .devday-wordmark { width: 100%; }
+  .devday-character { width: min(260px, 74%); top: auto; bottom: auto; right: auto; transform: none; }
+}
+
+.landing-main { width: 100%; max-width: none; margin: 0 auto; padding: 32px var(--site-gutter) 64px; }
+.landing-hero { position: relative; padding: 40px 0; margin-bottom: 24px; color: var(--ink); background: var(--paper); text-align: left; }
+@media (min-width: 640px) {
+  .landing-hero { display: flex; align-items: center; min-height: clamp(280px, 32vw, 356px); }
+}
+.landing-hero :is(a, button):focus-visible { outline-color: var(--ink); }
+.landing-hero .devday-character { position: absolute; z-index: 2; width: calc((100% - 48px) / 3); top: 50%; bottom: auto; right: 0; transform: translateY(-50%); }
+.landing-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 24px; }
+.landing-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 22px; border-radius: 9999px; corner-shape: round; font-size: 14px; font-weight: 450; line-height: 24px; background: var(--ink); color: var(--paper); transition: opacity 150ms ease, transform 100ms ease-out; }
+.landing-primary:hover, .landing-primary:focus-visible { opacity: 0.86; }
+.landing-primary:active { transform: scale(0.97); }
+.landing-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; scroll-margin-top: 88px; }
+.landing-project { display: flex; flex-direction: column; min-height: 264px; padding: 32px; border-radius: var(--corner-radius-control); background: var(--project-surface); }
+.landing-project-humite { --project-image: url('/images/projects/library.jpg'); }
+.landing-project-vocabulary { --project-image: url('/images/projects/vocabulary.webp'); }
+/* Reuse the textured artwork with a teal palette to keep the cards in one visual family. */
+.landing-project-framework { --project-image: url('/images/projects/vocabulary.webp'); --project-image-filter: hue-rotate(-35deg); }
+/* Project cards share the same image reveal and interaction timing. */
+.landing-image-card { position: relative; isolation: isolate; overflow: hidden; transition: color .5s ease; }
+.landing-image-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.landing-image-card::before { background-image: var(--project-image); background-size: cover; background-position: center; filter: var(--project-image-filter, none); }
+.landing-image-card p { transition: color .5s ease; }
+.landing-image-card > span > svg { transition: transform .5s ease; }
+.landing-image-card:focus-visible { outline-offset: -3px; }
+.landing-image-card:focus-visible::before { opacity: 1; }
+.landing-image-card:focus-visible, .landing-image-card:focus-visible p { color: #fff; }
+.landing-image-card:focus-visible > span > svg { transform: translateX(3px); }
+@media (hover: hover) and (pointer: fine) {
+  .landing-image-card:hover::before { opacity: 1; }
+  .landing-image-card:hover, .landing-image-card:hover p { color: #fff; }
+  .landing-image-card:hover > span > svg { transform: translateX(3px); }
+}
+.landing-project > div { margin: 88px 0 20px; }
+.landing-project h2 { font-size: 20px; line-height: 28px; font-weight: 500; margin: 0 0 8px; }
+.landing-project p { color: var(--muted); font-size: 16px; line-height: 24px; margin: 0; }
+.landing-project > span { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 22px; margin-top: auto; }
+.is-landing .footer-frame { padding-left: 0; }
+.reference-layout.is-landing .site-footer { padding: 24px var(--site-gutter); }
+@media (max-width: 1023px) {
+  .landing-project { padding: 24px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .landing-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .landing-project { padding: 20px; }
+  .landing-project p { font-size: 14px; line-height: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-primary, .landing-image-card, .landing-image-card::before, .landing-image-card p, .landing-image-card > span > svg { transition: none; transform: none; }
+}
+@media (max-width: 639px) {
+  .landing-main { padding: 24px var(--site-gutter) 32px; }
+  .landing-hero { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 24px 0 16px; margin-bottom: 16px; }
+  .landing-hero .devday-character { position: relative; top: auto; right: auto; bottom: auto; transform: none; width: min(260px, 74%); margin: 20px auto 0; }
+  .landing-actions { margin-top: 24px; }
+  .landing-projects { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .landing-project { min-height: 240px; padding: 28px; }
+  .landing-project > div { margin-top: 64px; }
+  .reference-layout.is-landing .site-footer { padding: 24px var(--site-gutter); }
+}
+
+/* The landing masthead shares the content and footer edges. */
+.reference-layout.is-landing .header-inner { max-width: none; padding-left: var(--site-gutter); padding-right: var(--site-gutter); }

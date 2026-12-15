@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="980" viewBox="0 0 1520 980">
+  <rect width="1520" height="980" fill="#ffffff"/>
+  <text x="760.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 5-3  Humite v1.0书籍流式上传、重复预检、异步解析与智能校对入库时序图</text>
+  <text x="760.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">UML 2.5 Sequence Diagram · UploadPrecheckController / BookUploadController / Worker 全链路</text>
+  <rect x="7.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="95.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«actor»</text>
+<text x="95.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">管理员浏览器 UI</text>
+<line x1="95.0" y1="140" x2="95.0" y2="912" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="7.0" y="912" width="176" height="44" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+<text x="95.0" y="939" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">管理员浏览器 UI</text>
+<rect x="273.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#059669" stroke-width="2"/>
+<text x="361.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«controller»</text>
+<text x="361.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">BookUploadController</text>
+<line x1="361.0" y1="140" x2="361.0" y2="912" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="273.0" y="912" width="176" height="44" rx="10" fill="#f8fafc" stroke="#059669" stroke-width="1.8"/>
+<text x="361.0" y="939" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">BookUploadController</text>
+<rect x="539.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="627.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«storage»</text>
+<text x="627.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">/tmp/humite &amp; 主书库</text>
+<line x1="627.0" y1="140" x2="627.0" y2="912" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="539.0" y="912" width="176" height="44" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+<text x="627.0" y="939" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">/tmp/humite &amp; 主书库</text>
+<rect x="805.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="2"/>
+<text x="893.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«worker»</text>
+<text x="893.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">异步解析 Worker</text>
+<line x1="893.0" y1="140" x2="893.0" y2="912" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="805.0" y="912" width="176" height="44" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="1.8"/>
+<text x="893.0" y="939" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">异步解析 Worker</text>
+<rect x="1071.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#d97706" stroke-width="2"/>
+<text x="1159.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«external»</text>
+<text x="1159.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">在线书源 / AI 平台</text>
+<line x1="1159.0" y1="140" x2="1159.0" y2="912" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="1071.0" y="912" width="176" height="44" rx="10" fill="#f8fafc" stroke="#d97706" stroke-width="1.8"/>
+<text x="1159.0" y="939" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">在线书源 / AI 平台</text>
+<rect x="1337.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+<text x="1425.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«database»</text>
+<text x="1425.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">PostgreSQL (jOOQ)</text>
+<line x1="1425.0" y1="140" x2="1425.0" y2="912" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="1337.0" y="912" width="176" height="44" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="1425.0" y="939" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">PostgreSQL (jOOQ)</text>
+<rect x="28" y="158" width="1464" height="218" rx="8" fill="none" stroke="#059669" stroke-width="1.6"/>
+<rect x="28" y="158" width="64" height="24" rx="4" fill="#059669"/>
+<text x="60" y="175" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fff">loop</text>
+<text x="104" y="175" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">[单批最多 20 本，单文件上限 2 GiB 流式上传]</text>
+<line x1="95.0" y1="210" x2="351.0" y2="210" stroke="#2563eb" stroke-width="2"/>
+<polygon points="361.0,210 351.0,205 351.0,215" fill="#2563eb"/>
+<text x="228.0" y="202" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">1. POST /api/v1/book-uploads/precheck（文件名 + 字节大小 + SHA-256）</text>
+<line x1="361.0" y1="248" x2="1415.0" y2="248" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="1425.0,248 1415.0,243 1415.0,253" fill="#7c3aed"/>
+<text x="893.0" y="240" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">2. 核查 book_files 与未过期 book_uploads 指纹是否重复</text>
+<line x1="361.0" y1="286" x2="105.0" y2="286" stroke="#059669" stroke-width="2" stroke-dasharray="6,5"/>
+<polygon points="95.0,286 105.0,281 105.0,291" fill="#059669"/>
+<text x="228.0" y="278" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">3. 返回预检结果（无冲突 / 提示已存在同指纹馆藏）</text>
+<line x1="95.0" y1="324" x2="351.0" y2="324" stroke="#2563eb" stroke-width="2"/>
+<polygon points="361.0,324 351.0,319 351.0,329" fill="#2563eb"/>
+<text x="228.0" y="316" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">4. POST /book-uploads 建立会话 + PUT /book-uploads/{id}/content 流式传输</text>
+<line x1="361.0" y1="362" x2="617.0" y2="362" stroke="#475569" stroke-width="2"/>
+<polygon points="627.0,362 617.0,357 617.0,367" fill="#475569"/>
+<text x="494.0" y="354" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#475569">5. 流式写入暂存区 (.humite-staging) 并校验 EPUB/PDF 文件头结构</text>
+<rect x="28" y="376" width="1464" height="142" rx="8" fill="none" stroke="#0d9488" stroke-width="1.6"/>
+<rect x="28" y="376" width="64" height="24" rx="4" fill="#0d9488"/>
+<text x="60" y="393" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fff">par</text>
+<text x="104" y="393" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">[Worker 异步提取元数据与封面（默认保留期 24h）]</text>
+<line x1="361.0" y1="428" x2="883.0" y2="428" stroke="#0d9488" stroke-width="2"/>
+<polygon points="893.0,428 883.0,423 883.0,433" fill="#0d9488"/>
+<text x="627.0" y="420" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">6. 投递异步解析任务（状态 UPLOADING -&gt; INSPECTING）</text>
+<line x1="893.0" y1="466" x2="637.0" y2="466" stroke="#0d9488" stroke-width="2"/>
+<polygon points="627.0,466 637.0,461 637.0,471" fill="#0d9488"/>
+<text x="760.0" y="458" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">7. 提取 EPUB OPF / PDF Info、章节目录与内嵌封面（无封面则用 Humite Cover Sans 生成）</text>
+<line x1="893.0" y1="504" x2="1415.0" y2="504" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="1425.0,504 1415.0,499 1415.0,509" fill="#7c3aed"/>
+<text x="1159.0" y="496" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">8. 更新 book_uploads 状态为 READY 并保存元数据草稿</text>
+<rect x="28" y="518" width="1464" height="180" rx="8" fill="none" stroke="#d97706" stroke-width="1.6"/>
+<rect x="28" y="518" width="64" height="24" rx="4" fill="#d97706"/>
+<text x="60" y="535" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fff">opt</text>
+<text x="104" y="535" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#d97706">[管理员在 /library/uploads/:id 触发在线书源匹配、AI 编目或裁剪封面]</text>
+<line x1="95.0" y1="570" x2="351.0" y2="570" stroke="#d97706" stroke-width="2"/>
+<polygon points="361.0,570 351.0,565 351.0,575" fill="#d97706"/>
+<text x="228.0" y="562" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#d97706">9. POST /book-uploads/{id}/match 或 /enrich 或 /ai-match</text>
+<line x1="361.0" y1="608" x2="1149.0" y2="608" stroke="#d97706" stroke-width="2"/>
+<polygon points="1159.0,608 1149.0,603 1149.0,613" fill="#d97706"/>
+<text x="760.0" y="600" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#d97706">10. 检索 Open Library / Wikidata 或已启用 LLM 平台</text>
+<line x1="1159.0" y1="646" x2="371.0" y2="646" stroke="#d97706" stroke-width="2" stroke-dasharray="6,5"/>
+<polygon points="361.0,646 371.0,641 371.0,651" fill="#d97706"/>
+<text x="760.0" y="638" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#d97706">11. 返回候选书目、Thema 1.6 学科建议与封面候选</text>
+<line x1="95.0" y1="684" x2="351.0" y2="684" stroke="#2563eb" stroke-width="2"/>
+<polygon points="361.0,684 351.0,679 351.0,689" fill="#2563eb"/>
+<text x="228.0" y="676" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">12. PATCH /book-uploads/{id}/metadata &amp; PUT /{id}/cover 保存人工校对结果</text>
+<rect x="28" y="698" width="1464" height="146" rx="8" fill="none" stroke="#059669" stroke-width="1.6"/>
+<rect x="28" y="698" width="64" height="24" rx="4" fill="#059669"/>
+<text x="60" y="715" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fff">alt</text>
+<text x="104" y="715" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">[校对就绪且默认主书库 /library/main 可写 -&gt; 确认正式入库]</text>
+<line x1="95.0" y1="750" x2="351.0" y2="750" stroke="#059669" stroke-width="2"/>
+<polygon points="361.0,750 351.0,745 351.0,755" fill="#059669"/>
+<text x="228.0" y="742" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">13. POST /api/v1/book-uploads/{id}/commit 提交入库</text>
+<line x1="361.0" y1="788" x2="617.0" y2="788" stroke="#059669" stroke-width="2"/>
+<polygon points="627.0,788 617.0,783 617.0,793" fill="#059669"/>
+<text x="494.0" y="780" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">14. 原子归档文件至 /library/main 规范路径并持久化封面至 .humite-assets</text>
+<line x1="361.0" y1="826" x2="1415.0" y2="826" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="1425.0,826 1415.0,821 1415.0,831" fill="#7c3aed"/>
+<text x="893.0" y="818" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">15. 事务写入 books + book_files + book_metadata（状态 COMMITTED）并返回新书详情</text>
+</svg>

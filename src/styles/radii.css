@@ -1,0 +1,25 @@
+/* One golden-ratio scale shared by CSS, Tailwind, and portal content. */
+:root {
+  --golden-ratio: 1.61803398875;
+  --corner-radius-base: 6px;
+  --corner-radius-small: calc(var(--corner-radius-base) / var(--golden-ratio));
+  --corner-radius-tiny: calc(var(--corner-radius-small) / var(--golden-ratio));
+  --corner-radius-micro: calc(var(--corner-radius-tiny) / var(--golden-ratio));
+  --corner-radius-control: calc(var(--corner-radius-base) * var(--golden-ratio));
+  --corner-radius-panel: calc(var(--corner-radius-control) * var(--golden-ratio));
+  --corner-radius-overlay: calc(var(--corner-radius-panel) * var(--golden-ratio));
+  --corner-radius-large: calc(var(--corner-radius-overlay) * var(--golden-ratio));
+}
+
+/* Include portaled menus/dialogs and pseudo-elements: corner-shape is not inherited.
+   Browsers without corner-shape retain the same radius scale with round corners. */
+*,
+*::before,
+*::after {
+  corner-shape: superellipse(var(--golden-ratio));
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: var(--corner-radius-small);
+  corner-shape: superellipse(var(--golden-ratio));
+}

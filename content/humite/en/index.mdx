@@ -1,0 +1,67 @@
+---
+title: Humite Documentation Center
+description: "Official documentation for Humite (书林): friendly step-by-step illustrated User Guides from first-time setup to daily reading, plus deep Engineering Architecture, UML Diagrams, Schema, and API References."
+---
+
+**Humite (书林)** is a self-hosted private and family digital library that runs on your home NAS, mini PC, desktop computer, or cloud server. Drop in your `EPUB` and `PDF` books or clip favorite web articles, and everyone at home can read in any browser on desktop, tablet, or phone—with paper-toned themes, 5-color highlights, full-stack `zh-CN / en` bilingual UI and diagnostics, an interactive two-story 3D Ming-dynasty library (**Ming Library / 观文藏阁**), and a two-factor protected **Encrypted Vault** for your most private books.
+
+![Humite Desktop Library Bookshelf](/humite-assets/screenshots/humite-library-desktop.png)
+
+Synchronized with **Humite `v1.0.0` (`9baa438` plus `V9`–`V11`)**, this site is cleanly divided into **Plain-Language Illustrated User Guides** and **Deep Engineering Specifications**:
+
+<Cards>
+<Card title="User Guides (Install to Every Daily Feature)" description="Zero Jargon · Step-by-Step Screenshots" href="/en/humite/getting-started">
+
+- Written 100% in plain everyday language with zero code class names, database jargon, or raw API paths
+- Every button—from `/setup` Owner creation, batch uploading, cover cropping, and AI enrichment to reading notes, 3D hall roaming, web clipping, and Encrypted Vault—is explained with clear step-by-step instructions and authentic live-app screenshots
+- Covers all 15 Settings panels, home NAS deployment, 3-step backups, and everyday troubleshooting
+
+</Card>
+<Card title="Engineering Docs (Architecture, Schema & APIs)" description="Deep Tech · UML & Source Contracts" href="/en/humite/architecture">
+
+- Consolidates all 10 UML deployment, class/ER, sequence, swimlane, state machine, and security filter-chain diagrams
+- Documents all 71 PostgreSQL 18 tables across 10 Flyway migrations, full-stack locale resolution, controlled file preview leases, and 43 SPA route guards
+- Complete inventory of 46 REST controllers (204 HTTP endpoints), 62 RBAC permission codes, Maven + Checkstyle build/test workflows, and Clean Code audits
+
+</Card>
+</Cards>
+
+## Quick Start by Role
+
+| Who You Are | What You Want to Do | Start Here |
+| --- | --- | --- |
+| **First-Time Visitor** | Understand what Humite does in 5 minutes, launch it with Docker, and upload your first book | [Meet Humite (Overview)](overview.md) → [Zero-to-One Install & First Book](getting-started.md) |
+| **Household Reader** | Sign in, switch themes/languages, read EPUB/PDF, highlight & export notes, roam the 3D hall | [Sign-In, Navigation & Global Search](user-guide.md) → [Reading, Highlights, Export & Essays](reader-and-notes.md) → [Booklists, Knowledge Graph & 3D Ming Library](discovery-and-ming-library.md) |
+| **Library Curator (`ADMIN`)** | Batch-upload books, match Open Library/Wikidata metadata, run AI enrichment, rename or restore files | [Uploading, Metadata & Organizing Your Shelf](catalog-and-upload.md) → [Web Article Clipping & Encrypted Vault](articles-and-vault.md) |
+| **Site Owner / Home NAS Host** | Create family accounts, enable 2FA, configure AI & SMTP mail, bind an HTTPS domain, back up & upgrade | [Complete Settings Walkthrough (15 Panels)](administration.md) → [Home NAS & Cloud Server Setup](deployment.md) → [Backups, Migration & Upgrades](operations.md) → [Everyday Troubleshooting](troubleshooting.md) |
+| **Software & QA Engineer** | Inspect UML class/sequence diagrams, 71-table schema, OpenAPI contracts, and release verification | [Architecture, Class & Sequence Diagrams](architecture.md) → [Schema (71 Tables) & SPA Routes](data-and-routes.md) → [Full HTTP Endpoints (204 Routes)](api-endpoints.md) → [RBAC Permissions (62 Codes)](permissions.md) |
+
+## Complete Chapter Directory
+
+### Part 1: User Guides (Plain-Language & Richly Illustrated)
+
+1. [Meet Humite: Capabilities & Family Sharing](overview.md): What Humite solves, its six core experiences, and how family members share one library while keeping personal notes 100% private.
+2. [Zero-to-One Install & First Book](getting-started.md): Preparing Docker, launching with the zero-prompt `deploy.sh` script or `compose.yaml`, creating your Site Owner account, uploading your first book, and adding Humite to your phone home screen.
+3. [Sign-In, Navigation, Themes & Global Search](user-guide.md): Signing in, Login 2FA, password recovery, the 5 desktop top-bar sections, 5-tab mobile bar, 4 eye-friendly themes, full-stack language switching, 8-section global search, and Personal Profile.
+4. [Uploading, Auto-Metadata & Organizing Your Shelf](catalog-and-upload.md): Filtering by format and Thema subjects, batch-uploading up to 20 books with instant duplicate checks, cover cropping, Open Library/Wikidata & AI enrichment, file writeback, safe renaming, and the 30-day Recycle Bin.
+5. [Reading Books, Multi-Color Highlights & Essays](reader-and-notes.md): Reading EPUB & PDF, TOC & bookmarks, custom fonts & font sizes, 5-color highlights, AI note polishing, exporting to Word/Excel/Markdown/CSV, and writing reading essays.
+6. [Booklists, Knowledge Graph & 3D Ming Library](discovery-and-ming-library.md): Creating & sorting Booklists and Article Collections, mapping cross-book concepts in the Knowledge Graph, and walking inside the 2-story 3D Ming Library (`观文藏阁`).
+7. [Web Article Clipping & Personal Encrypted Vault](articles-and-vault.md): Clipping up to 20 WeChat/web URLs at once with offline image saving, manual rich-text/image import, and securing private books inside the TOTP-gated Encrypted Vault.
+8. [Complete Settings Walkthrough (All 15 Panels)](administration.md): Every toggle across Catalog & Files, Users & Permissions, Login & Security, Site & Reading, External Services, and System Updates.
+9. [Home NAS & Cloud Server Deployment](deployment.md): Folder permissions on Synology/UGREEN/fnOS/QNAP NAS, managing automatic 256-bit keys, and setting up a custom HTTPS domain with Caddy or Nginx.
+10. [Routine Backups, Moving Machines & Version Upgrades](operations.md): The simple 4-piece backup checklist, lossless migration to a new machine, and one-click version checks and upgrades.
+11. [Everyday Troubleshooting Guide](troubleshooting.md): Symptom → why it happens → step-by-step fixes for login loops, forgotten passwords, new phones without 2FA, read-only folders, AI timeouts, and 3D performance.
+
+### Part 2: Engineering Documentation (Architecture, UML & Reference)
+
+1. [System Architecture, UML Class & Sequence Diagrams](architecture.md): Deployment topology, use-case diagram, 71-table domain model, Spring Security + `HumiteLocaleFilter` pipeline, upload/file-ops/vault sequence diagrams, reader swimlane, and 3 state machines.
+2. [Database Schema (71 Tables), Storage Layout & SPA Routes (43)](data-and-routes.md): All 10 Flyway migrations, 4 PL/pgSQL functions, 71 PostgreSQL 18 tables, managed storage tree, and frontend route guards.
+3. [Environment Variables & Runtime Configuration](configuration.md): `.env` & `compose.yaml` variables, `api`/`worker` profiles, HikariCP, dual 256-bit encryption keys, 8 AI providers, and upload/streaming limits.
+4. [Upgrade Engine Internals & Legacy Compatibility](upgrading.md): `SystemUpdateService`, `system_upgrade_jobs` state machine, Flyway migration rules, and legacy `Silvae` compatibility.
+5. [Local Development, Build & Automated Testing](development.md): Java 21 + Maven + Checkstyle + Node.js 22+ / pnpm setup, `start:local` / `start:preview` helpers, Vitest/JUnit suites, and contributor invariants.
+6. [HTTP API Protocol Specification](api.md), [Full HTTP Endpoints Inventory (204 Routes)](api-endpoints.md), and [RBAC Permissions Reference (62 Codes)](permissions.md).
+7. [QA Acceptance Checklist](qa-checklist.md), [Release Baseline Verification](release-verification.md), [Clean Code Audit](clean-code-audit.md), and [Screenshot & Diagram Credits](screenshot-credits.md).
+
+## Open Source & License
+
+Source code is hosted on GitHub under `johntao2004/Humite` and released under the MIT License. Bundled font and 3D third-party notices live in `apps/web/public/fonts/FONT_SOURCES.md` and `apps/web/public/assets/ming-library/licenses/html2canvas-MIT.txt`.

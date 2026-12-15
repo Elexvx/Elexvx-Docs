@@ -1,0 +1,261 @@
+/* Site-specific Fumadocs layout integration and dialog viewport bounds.
+   Kept unlayered intentionally so explicit shell/dialog geometry overrides win over component defaults,
+   while article prose lives in @layer components so Fumadocs MDX component utilities always win. */
+[role="dialog"]:not([data-slot]):not([data-rmiz-modal]) {
+  z-index: 61;
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+}
+[role="dialog"]:not([data-slot]):not([data-rmiz-modal]) [data-empty] {
+  min-height: 0;
+}
+[role="dialog"]:not([data-slot]):not([data-rmiz-modal]) #fd-search-list {
+  max-height: min(460px, calc(100dvh - 140px));
+}
+@media (min-width: 768px) {
+  [role="dialog"]:not([data-slot]):not([data-rmiz-modal]) {
+    top: clamp(16px, calc(50% - 250px), 160px);
+  }
+}
+[data-slot='dialog-content'][data-state='open'],
+[data-slot='sheet-content'][data-state='open'],
+[role='dialog'][data-state='open'] {
+  pointer-events: auto;
+}
+
+@media (max-width: 639px) {
+  [role='dialog']:not([data-side]):not([data-rmiz-modal]) {
+    width: calc(100vw - 32px);
+  }
+}
+
+[data-toc-popover] {
+  z-index: 30;
+}
+[data-toc-popover] > header {
+  background: var(--paper);
+}
+[data-toc-popover-content] > div {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mobile-drawer[data-slot='sheet-content'] {
+  display: block;
+  z-index: 61;
+  max-width: 440px;
+  width: min(440px, 100%);
+}
+.mobile-drawer [data-slot='sheet-title'] {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+.mobile-drawer > nav {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.mobile-drawer > nav a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-drawer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+
+.mobile-drawer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--muted);
+}
+
+.mobile-drawer-nav a:hover {
+  color: var(--ink);
+}
+
+/* Mobile drawer links belong strictly to the <768px mobile drawer, never to desktop #nd-sidebar. */
+#nd-sidebar .mobile-drawer-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mobile-drawer-nav {
+    display: none;
+  }
+}
+
+/* Hide Fumadocs's internal skip link since SiteShell/FumadocsDocsLayout provides .skip-link targeting #main-content. */
+#nd-docs-layout > a[href="#nd-page"] {
+  display: none;
+}
+
+/* Expand Fumadocs reading frame to full viewport width on wide screens while keeping readable article measure. */
+#nd-docs-layout {
+  --fd-layout-width: 100%;
+}
+
+#nd-docs-layout[data-sidebar-collapsed='true'] {
+  --fd-layout-width: calc(100% + var(--fd-sidebar-width));
+}
+
+#nd-docs-layout #nd-page {
+  padding-inline: var(--site-gutter);
+}
+
+#nd-docs-layout [data-toc-popover-trigger],
+#nd-docs-layout [data-toc-popover-content] > div {
+  padding-inline: var(--site-gutter);
+}
+
+/* Match Fumadocs official sidebar surface, hairline borders, and component order. */
+#nd-sidebar,
+#nd-sidebar-mobile,
+[data-sidebar-panel] {
+  --color-fd-card: hsl(0, 0%, 9.5%);
+  --color-fd-muted: hsl(0, 0%, 13%);
+  --color-fd-muted-foreground: hsl(0, 0%, 64%);
+  --color-fd-border: hsla(0, 0%, 100%, 0.1);
+  --color-fd-secondary: hsl(0, 0%, 18%);
+  --color-fd-accent: hsla(0, 0%, 100%, 0.08);
+  --color-fd-accent-foreground: hsl(0, 0%, 96%);
+}
+
+html[data-theme='light'] :is(#nd-sidebar, #nd-sidebar-mobile, [data-sidebar-panel]) {
+  --color-fd-card: hsl(0, 0%, 98.5%);
+  --color-fd-muted: hsl(0, 0%, 95%);
+  --color-fd-muted-foreground: hsl(0, 0%, 42%);
+  --color-fd-border: hsla(0, 0%, 0%, 0.09);
+  --color-fd-secondary: hsl(0, 0%, 93%);
+  --color-fd-accent: hsla(0, 0%, 0%, 0.05);
+  --color-fd-accent-foreground: hsl(0, 0%, 10%);
+}
+
+[data-radix-popper-content-wrapper] > * {
+  --color-fd-popover: hsl(0, 0%, 10%);
+  --color-fd-border: hsla(0, 0%, 100%, 0.12);
+  background-color: var(--color-fd-popover);
+}
+
+[data-radix-popper-content-wrapper] > *:not(.fd-scroll-container) {
+  min-width: 168px;
+}
+
+[data-radix-popper-content-wrapper] > .fd-scroll-container {
+  min-width: var(--radix-popover-trigger-width);
+  width: var(--radix-popover-trigger-width);
+}
+
+html[data-theme='light'] [data-radix-popper-content-wrapper] > * {
+  --color-fd-popover: hsl(0, 0%, 100%);
+  --color-fd-border: hsla(0, 0%, 0%, 0.1);
+  background-color: var(--color-fd-popover);
+}
+
+#nd-sidebar > div:first-child {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 8px;
+}
+
+#nd-sidebar > div:first-child > button[aria-haspopup='dialog'] {
+  order: 1;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+#nd-sidebar > div:first-child > div:first-child {
+  order: 2;
+  flex: 0 0 auto;
+  margin-left: auto;
+  align-items: center;
+}
+
+#nd-sidebar > div:first-child > .mobile-drawer-nav {
+  order: 3;
+}
+
+#nd-sidebar :is(a, button),
+#nd-sidebar-mobile :is(a, button) {
+  outline-offset: 2px;
+}
+
+#nd-sidebar [data-radix-scroll-area-viewport] [data-active='true'],
+#nd-sidebar-mobile [data-radix-scroll-area-viewport] [data-active='true'] {
+  font-weight: 500;
+}
+
+#nd-sidebar > * {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  #nd-docs-layout:has(> [data-sidebar-placeholder]) {
+    --fd-sidebar-width: 280px;
+  }
+
+  #nd-sidebar > div:first-child {
+    padding: 16px 16px 8px var(--site-gutter);
+  }
+
+  #nd-sidebar [data-radix-scroll-area-viewport] {
+    padding: 16px 16px 16px var(--site-gutter);
+  }
+
+  #nd-docs-layout:not([data-sidebar-collapsed='true']) #nd-page {
+    padding-inline-start: clamp(28px, 3vw, 44px);
+    padding-inline-end: var(--site-gutter);
+  }
+
+  #nd-docs-layout:not([data-sidebar-collapsed='true']) [data-toc-popover-trigger],
+  #nd-docs-layout:not([data-sidebar-collapsed='true']) [data-toc-popover-content] > div {
+    padding-inline-start: clamp(28px, 3vw, 44px);
+    padding-inline-end: var(--site-gutter);
+  }
+}
+
+@media (min-width: 1280px) {
+  #nd-docs-layout:has(> #nd-toc),
+  #nd-docs-layout:has(> #nd-toc-placeholder) {
+    --fd-toc-width: 256px;
+  }
+
+  #nd-docs-layout:not([data-sidebar-collapsed='true']) #nd-page {
+    padding-inline: clamp(32px, 3.2vw, 48px);
+  }
+
+  #nd-toc {
+    padding-inline-start: 8px;
+    padding-inline-end: var(--site-gutter);
+  }
+}
+
+.theme-switcher,
+.language-switcher { display: inline-flex; align-items: center; flex-shrink: 0; }
+.theme-menu { min-width: 168px; }
+.language-trigger { height: 36px; min-width: 118px; padding: 8px 10px; gap: 6px; border-radius: var(--corner-radius-control); color: var(--muted); font-size: 14px; font-weight: 400; line-height: 20px; }
+.language-trigger:not(.is-compact) > svg:last-child { margin-left: auto; transform: rotate(90deg); }
+.language-trigger:is([data-state='open'], :hover, :focus-visible) { color: var(--ink); background: var(--tint); }
+/* Use one focus indicator; shared Button rings otherwise stack with the site outline. */
+.reference-layout .header-theme-toggle,
+.reference-layout .language-trigger { box-shadow: none; outline: none; transition: color 150ms, background-color 150ms; }
+.reference-layout .header-theme-toggle:focus-visible,
+.reference-layout .language-trigger:focus-visible { outline: 1px solid var(--muted); outline-offset: 2px; }
+.reference-layout .header-theme-toggle[data-state='open'],
+.reference-layout .language-trigger[data-state='open'] { outline: none; }
+.language-current { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 639px) {
+  .header-actions { gap: 4px; }
+  .header-actions .language-trigger:not(.is-compact) { min-width: 0; padding: 8px 7px; gap: 5px; font-size: 12px; }
+  .header-actions .language-trigger:not(.is-compact) > svg:first-child { display: none; }
+}

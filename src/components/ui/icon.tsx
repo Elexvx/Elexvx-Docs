@@ -1,0 +1,68 @@
+import {
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Code,
+  Compass,
+  Copy,
+  Cpu,
+  Database,
+  ExternalLink,
+  FileText,
+  Globe,
+  Languages,
+  Layers,
+  Library,
+  Menu,
+  Moon,
+  Search,
+  Server,
+  Settings,
+  Shield,
+  Sun,
+  SunMoon,
+  Terminal,
+  X,
+} from 'lucide-react';
+
+const icons = {
+  activity: Activity,
+  arrow: ArrowRight,
+  diagonal: ArrowUpRight,
+  search: Search,
+  book: BookOpen,
+  library: Library,
+  language: Languages,
+  layers: Layers,
+  sun: Sun,
+  sunMoon: SunMoon,
+  moon: Moon,
+  menu: Menu,
+  close: X,
+  copy: Copy,
+  check: Check,
+  chevron: ChevronRight,
+  chevronDown: ChevronDown,
+  code: Code,
+  compass: Compass,
+  terminal: Terminal,
+  shield: Shield,
+  settings: Settings,
+  server: Server,
+  cpu: Cpu,
+  database: Database,
+  fileText: FileText,
+  globe: Globe,
+  external: ExternalLink,
+};
+
+export type IconName = keyof typeof icons;
+
+export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  const Component = icons[name];
+  return <Component size={size} strokeWidth={1.5} aria-hidden="true" />;
+}

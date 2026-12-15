@@ -1,0 +1,112 @@
+/* Match the official Elexvx site's 1440px landing container and Fumadocs reading frame. */
+:root {
+  --site-max-width: 1440px;
+  --site-gutter: 32px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --site-gutter: 20px;
+  }
+}
+
+.reference-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.reference-layout.is-landing,
+.reference-layout.is-doc,
+.reference-layout.is-missing {
+  padding-top: 64px;
+}
+
+.reference-layout .brand {
+  justify-self: start;
+  min-height: 36px;
+}
+
+.reference-layout .copy-page {
+  height: 32px;
+  gap: 6px;
+  background: var(--tint);
+  color: var(--muted);
+  border: 1px solid var(--doc-soft-rule);
+  border-radius: var(--doc-radius-control);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  box-shadow: none;
+}
+
+.reference-layout .copy-page:hover,
+.reference-layout .copy-page.is-copied {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--muted);
+}
+
+/* Keep the footer at the end of landing and error pages without stretching main content. */
+.reference-layout > .footer-frame {
+  width: 100%;
+  margin-top: auto;
+}
+
+.reference-layout .site-footer {
+  max-width: none;
+  margin: 0 auto;
+  padding: 24px var(--site-gutter);
+}
+
+.reference-layout.is-missing .footer-frame {
+  padding-left: 0;
+}
+
+.reference-layout.is-missing .site-footer {
+  padding-left: var(--site-gutter);
+  padding-right: var(--site-gutter);
+}
+
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  .reference-layout:is(.is-doc, .is-missing) {
+    padding-top: 64px;
+  }
+
+  .reference-layout .mobile-menu {
+    display: inline-flex;
+  }
+
+  /* At 768px..1023px on doc pages, Fumadocs displays the desktop left sidebar directly. */
+  @media (min-width: 768px) {
+    .reference-layout.is-doc .mobile-menu {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .reference-layout .mobile-drawer > nav {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  .reference-layout .mobile-drawer > nav a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .reference-layout .site-footer {
+    padding: 24px 20px;
+  }
+
+  .reference-layout.is-missing .site-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

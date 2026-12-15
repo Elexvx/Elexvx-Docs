@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="960" viewBox="0 0 1520 960">
+  <rect width="1520" height="960" fill="#ffffff"/>
+  <text x="760.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 5-4  Humite v1.0加密书库 TOTP 二次验证、服务端信封解封与 1 MiB 分块加解密时序图</text>
+  <text x="760.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">UML 2.5 Sequence Diagram · TwoFactorController / VaultKeyCipher / Web Crypto AES-256-GCM 安全闭环</text>
+  <rect x="7.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="95.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«actor»</text>
+<text x="95.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">成员浏览器 UI</text>
+<line x1="95.0" y1="140" x2="95.0" y2="892" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="7.0" y="892" width="176" height="44" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+<text x="95.0" y="919" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">成员浏览器 UI</text>
+<rect x="273.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+<text x="361.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«component»</text>
+<text x="361.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">浏览器 Web Crypto 内存</text>
+<line x1="361.0" y1="140" x2="361.0" y2="892" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="273.0" y="892" width="176" height="44" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="361.0" y="919" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">浏览器 Web Crypto 内存</text>
+<rect x="539.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="2"/>
+<text x="627.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«controller»</text>
+<text x="627.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">TwoFactorController</text>
+<line x1="627.0" y1="140" x2="627.0" y2="892" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="539.0" y="892" width="176" height="44" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="1.8"/>
+<text x="627.0" y="919" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">TwoFactorController</text>
+<rect x="805.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#059669" stroke-width="2"/>
+<text x="893.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«service»</text>
+<text x="893.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">VaultController &amp; KeySvc</text>
+<line x1="893.0" y1="140" x2="893.0" y2="892" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="805.0" y="892" width="176" height="44" rx="10" fill="#f8fafc" stroke="#059669" stroke-width="1.8"/>
+<text x="893.0" y="919" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">VaultController &amp; KeySvc</text>
+<rect x="1071.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#ca8a04" stroke-width="2"/>
+<text x="1159.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«database»</text>
+<text x="1159.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">PostgreSQL 加密书库表</text>
+<line x1="1159.0" y1="140" x2="1159.0" y2="892" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="1071.0" y="892" width="176" height="44" rx="10" fill="#f8fafc" stroke="#ca8a04" stroke-width="1.8"/>
+<text x="1159.0" y="919" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">PostgreSQL 加密书库表</text>
+<rect x="1337.0" y="86" width="176" height="54" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="2"/>
+<text x="1425.0" y="106" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">«volume»</text>
+<text x="1425.0" y="127" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">/var/lib/humite/content/vault</text>
+<line x1="1425.0" y1="140" x2="1425.0" y2="892" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="6,6"/>
+<rect x="1337.0" y="892" width="176" height="44" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="1.8"/>
+<text x="1425.0" y="919" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13" font-weight="700" fill="#0f172a">/var/lib/humite/content/vault</text>
+<rect x="28" y="158" width="1464" height="180" rx="8" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="28" y="158" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="60" y="175" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fff">opt</text>
+<text x="104" y="175" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">[首次启用加密书库：验证当前登录密码并绑定 RFC 6238 TOTP 验证器]</text>
+<line x1="95.0" y1="210" x2="617.0" y2="210" stroke="#dc2626" stroke-width="2"/>
+<polygon points="627.0,210 617.0,205 617.0,215" fill="#dc2626"/>
+<text x="361.0" y="202" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">1. POST /api/v1/auth/two-factor/enrollment（验证当前账户密码，签发 10 分钟有效二维码）</text>
+<line x1="627.0" y1="248" x2="1149.0" y2="248" stroke="#ca8a04" stroke-width="2"/>
+<polygon points="1159.0,248 1149.0,243 1149.0,253" fill="#ca8a04"/>
+<text x="893.0" y="240" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#ca8a04">2. 使用 HUMITE_TWO_FACTOR_ENCRYPTION_KEY 加密暂存 TOTP 种子</text>
+<line x1="95.0" y1="286" x2="617.0" y2="286" stroke="#dc2626" stroke-width="2"/>
+<polygon points="627.0,286 617.0,281 617.0,291" fill="#dc2626"/>
+<text x="361.0" y="278" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">3. POST /api/v1/auth/two-factor/confirm（校验 6 位动态码激活绑定）</text>
+<line x1="627.0" y1="324" x2="105.0" y2="324" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,5"/>
+<polygon points="95.0,324 105.0,319 105.0,329" fill="#dc2626"/>
+<text x="361.0" y="316" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#dc2626">4. 返回 10 组一次性恢复备用码（服务端 two_factor_recovery_codes 仅存哈希）</text>
+<rect x="28" y="338" width="1464" height="180" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="28" y="338" width="64" height="24" rx="4" fill="#7c3aed"/>
+<text x="60" y="355" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fff">alt</text>
+<text x="104" y="355" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">[每次进入 /vault：先自动调用 /lock 复位，再执行会话级二次验证解封主密钥]</text>
+<line x1="95.0" y1="390" x2="617.0" y2="390" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="627.0,390 617.0,385 617.0,395" fill="#7c3aed"/>
+<text x="361.0" y="382" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">5. POST /api/v1/auth/two-factor/verify（提交 6 位动态码或一次性备用码）</text>
+<line x1="627.0" y1="428" x2="1149.0" y2="428" stroke="#ca8a04" stroke-width="2"/>
+<polygon points="1159.0,428 1149.0,423 1149.0,433" fill="#ca8a04"/>
+<text x="893.0" y="420" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#ca8a04">6. 防重放校验通过，在当前 HUMITE_SESSION 会话写入 5 分钟短期解锁窗口</text>
+<line x1="95.0" y1="466" x2="883.0" y2="466" stroke="#059669" stroke-width="2"/>
+<polygon points="893.0,466 883.0,461 883.0,471" fill="#059669"/>
+<text x="494.0" y="458" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">7. POST /api/v1/vault/key/open 请求解封个人加密书库 32B 内容主密钥（v3 two-factor 信封）</text>
+<line x1="893.0" y1="504" x2="371.0" y2="504" stroke="#059669" stroke-width="2" stroke-dasharray="6,5"/>
+<polygon points="361.0,504 371.0,499 371.0,509" fill="#059669"/>
+<text x="627.0" y="496" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">8. VaultKeyCipher 域隔离解密（兼容旧域）并返回 Cache-Control: no-store 32B 主密钥至内存</text>
+<rect x="28" y="518" width="1464" height="180" rx="8" fill="none" stroke="#0d9488" stroke-width="1.6"/>
+<rect x="28" y="518" width="64" height="24" rx="4" fill="#0d9488"/>
+<text x="60" y="535" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fff">par</text>
+<text x="104" y="535" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">[浏览器端 HKDF 派生单书密钥 + 1 MiB AES-256-GCM 分块读写（上限 100 MiB）]</text>
+<line x1="95.0" y1="570" x2="351.0" y2="570" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="361.0,570 351.0,565 351.0,575" fill="#7c3aed"/>
+<text x="228.0" y="562" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">9. HKDF-SHA256 派生单文件密钥，按 1 MiB (1048576 B) 切块并生成随机 12B IV 执行 AES-GCM 加密</text>
+<line x1="361.0" y1="608" x2="883.0" y2="608" stroke="#059669" stroke-width="2"/>
+<polygon points="893.0,608 883.0,603 883.0,613" fill="#059669"/>
+<text x="627.0" y="600" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#059669">10. PUT /api/v1/vault/objects/{id}/chunks/{index} 流式上传密文块 + POST /vault/objects/{id}</text>
+<line x1="893.0" y1="646" x2="1415.0" y2="646" stroke="#0d9488" stroke-width="2"/>
+<polygon points="1425.0,646 1415.0,641 1415.0,651" fill="#0d9488"/>
+<text x="1159.0" y="638" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#0d9488">11. 落盘纯密文分块与加密 manifest/state；阅读时 GET /chunks/{index} 拉取至内存即时解密</text>
+<line x1="95.0" y1="684" x2="617.0" y2="684" stroke="#2563eb" stroke-width="2"/>
+<polygon points="627.0,684 617.0,679 617.0,689" fill="#2563eb"/>
+<text x="361.0" y="676" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#2563eb">12. 页面前台可见期间每 60s 调用 POST /api/v1/auth/two-factor/renew 自动顺延 5 分钟窗口</text>
+<rect x="28" y="698" width="1464" height="104" rx="8" fill="none" stroke="#475569" stroke-width="1.6"/>
+<rect x="28" y="698" width="64" height="24" rx="4" fill="#475569"/>
+<text x="60" y="715" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fff">opt</text>
+<text x="104" y="715" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#475569">[主动点击锁定 / 标签页隐藏 (visibilitychange=hidden) / 离开页面 / 5 分钟超时]</text>
+<path d="M 361.0 740 L 405.0 740 L 405.0 760 L 369.0 760" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="361.0,760 370.0,755 370.0,765" fill="#7c3aed"/>
+<text x="413.0" y="754" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#7c3aed">13. 立即卸载加密书库阅读器 DOM 并丢弃内存中的明文缓冲与解密密钥</text>
+<line x1="95.0" y1="788" x2="617.0" y2="788" stroke="#475569" stroke-width="2"/>
+<polygon points="627.0,788 617.0,783 617.0,793" fill="#475569"/>
+<text x="361.0" y="780" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="12.5" font-weight="600" fill="#475569">14. POST /api/v1/auth/two-factor/lock 立即撤销服务端当前会话的加密书库访问窗口</text>
+</svg>

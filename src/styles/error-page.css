@@ -1,0 +1,125 @@
+/* Adapted from Elexvx-Business-Web/src/styles/sections/23-error-pages.css. */
+.status-page {
+  --status-bg: var(--paper);
+  --status-ink: var(--ink);
+  background: var(--status-bg);
+  color: var(--status-ink);
+  min-height: min(760px, calc(100svh - 64px));
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(24px, 6vw, 96px);
+  font-family: var(--font);
+}
+.status-page * {
+  box-sizing: border-box;
+}
+.status-page a {
+  color: inherit;
+  text-decoration: none;
+}
+.status-main {
+  width: 100%;
+  max-width: 1240px;
+  margin: auto;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(40px, 8vw, 120px);
+  align-items: center;
+  padding: 90px 0 110px;
+}
+.status-visual {
+  position: relative;
+  aspect-ratio: 1.15;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.status-visual::before {
+  content: '';
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--status-ink) 18%, transparent);
+  border-radius: calc(100% / var(--golden-ratio) / var(--golden-ratio));
+  z-index: -1;
+}
+.status-visual i {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: color-mix(in srgb, var(--status-ink) 18%, transparent);
+  transform: rotate(-35deg);
+  z-index: -1;
+}
+.status-visual span {
+  font-size: clamp(96px, calc(50.92px + 12.02vw), 224px);
+  font-weight: 250;
+  line-height: 1;
+  letter-spacing: -0.09em;
+  padding-right: 0.09em;
+  background: var(--status-bg);
+}
+.status-copy h1 {
+  font-size: clamp(32px, calc(23.55px + 2.25vw), 56px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.status-actions a,
+.status-actions button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px 22px;
+  border-radius: var(--corner-radius-control);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--status-ink) 24%, transparent);
+}
+.status-actions .status-primary,
+.status-actions button {
+  background: var(--status-ink);
+  color: var(--status-bg);
+}
+.status-actions .status-secondary {
+  background: transparent;
+}
+.status-page a:hover,
+.status-page button:hover {
+  opacity: 0.75;
+}
+.status-page :focus-visible {
+  outline: 2px solid var(--status-ink);
+  outline-offset: 5px;
+}
+@media (max-width: 700px) {
+  .status-main {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 42px 0 64px;
+  }
+  .status-visual {
+    max-width: 260px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .status-copy {
+    text-align: center;
+  }
+  .status-actions {
+    justify-content: center;
+  }
+}

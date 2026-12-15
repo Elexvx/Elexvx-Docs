@@ -1,0 +1,127 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "fumadocs-ui/css/lib/default-colors.css";
+@import "fumadocs-ui/css/preset.css";
+
+@source "../components";
+@source "../app";
+@source "../lib";
+@source "../../mdx-components.tsx";
+@source "../../node_modules/fumadocs-ui/dist";
+
+/* Map Elexvx monochrome design tokens onto Fumadocs UI (--color-fd-*) and shared UI primitives. */
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--paper);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--paper);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--tint);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--tint);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--destructive);
+  --color-border: var(--rule);
+  --color-input: var(--rule);
+  --color-ring: var(--ink);
+
+  --color-fd-background: var(--paper);
+  --color-fd-foreground: var(--ink);
+  --color-fd-muted: var(--tint);
+  --color-fd-muted-foreground: var(--muted);
+  --color-fd-popover: var(--paper);
+  --color-fd-popover-foreground: var(--ink);
+  --color-fd-card: var(--paper);
+  --color-fd-card-foreground: var(--ink);
+  --color-fd-border: var(--rule);
+  --color-fd-primary: var(--ink);
+  --color-fd-primary-foreground: var(--paper);
+  --color-fd-secondary: var(--tint);
+  --color-fd-secondary-foreground: var(--ink);
+  --color-fd-accent: var(--tint);
+  --color-fd-accent-foreground: var(--ink);
+  --color-fd-ring: var(--ink);
+  --color-fd-overlay: var(--overlay-scrim);
+
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+  --radius-2xs: var(--corner-radius-tiny);
+  --radius-xs: var(--corner-radius-small);
+  --radius-sm: var(--corner-radius-base);
+  --radius-md: var(--corner-radius-control);
+  --radius-lg: var(--corner-radius-panel);
+  --radius-xl: var(--corner-radius-overlay);
+  --radius-2xl: var(--corner-radius-large);
+}
+
+/* Scoped preflight for Fumadocs containers and portals (including native <dialog> Lightbox),
+   kept inside @layer base so Tailwind utilities always win without altering the homepage canvas. */
+@layer base {
+  [data-slot="dialog-content"],
+  [data-slot="sheet-content"],
+  [data-slot="dropdown-menu-content"] {
+    border-color: var(--rule);
+    border-style: solid;
+  }
+
+  [data-slot="dialog-overlay"],
+  [data-slot="sheet-overlay"] {
+    z-index: 60;
+  }
+
+  [data-slot="dialog-content"],
+  [data-slot="sheet-content"],
+  dialog[open] {
+    z-index: 61;
+  }
+
+  [data-slot="dropdown-menu-content"],
+  [data-radix-popper-content-wrapper] {
+    z-index: 70;
+  }
+
+  button[data-slot] {
+    appearance: none;
+    background: transparent;
+    border: 0 solid var(--rule);
+  }
+
+  #nd-sidebar :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, pre),
+  #nd-sidebar-mobile :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, pre),
+  [role="dialog"] :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, pre),
+  dialog :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, pre),
+  [data-radix-popper-content-wrapper] :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, pre) {
+    margin: 0;
+  }
+
+  .doc-article *,
+  .doc-article ::before,
+  .doc-article ::after,
+  #nd-docs-layout *,
+  #nd-docs-layout ::before,
+  #nd-docs-layout ::after,
+  #nd-sidebar-mobile *,
+  #nd-sidebar-mobile ::before,
+  #nd-sidebar-mobile ::after,
+  [role="dialog"] *,
+  [role="dialog"] ::before,
+  [role="dialog"] ::after,
+  dialog,
+  dialog *,
+  dialog ::before,
+  dialog ::after,
+  [data-radix-popper-content-wrapper] *,
+  [data-radix-popper-content-wrapper] ::before,
+  [data-radix-popper-content-wrapper] ::after {
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--color-fd-border);
+  }
+}

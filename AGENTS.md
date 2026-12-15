@@ -23,3 +23,13 @@
 用户随后明确否定字母图形，要求类似厂商智能助手的“小东西”。已用原创薄荷色小团子替换 E 图形：不对称圆润轮廓、叶状触角、眼睛与小手，悬停注视/轻倾，点击笑眼与挥手，偶尔眨眼。没有字母、网格或图形注释。此版尚未获得用户满意确认。
 
 用户认可小团子方向，要求更精致、更灵动的悬停和点击反馈。已细化身体光泽与轮廓边缘，加入身体弹性跟随、独立视线、小手与触角悬停反馈；点击650ms压缩/跳跃/落地与挥手，笑脸950ms后恢复。快速重复点击从当前姿态续接，减少动态设置下保留表情反馈。
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

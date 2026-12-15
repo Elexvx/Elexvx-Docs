@@ -1,0 +1,101 @@
+.signal-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.22em;
+  position: relative;
+  min-height: 11.7cqw;
+  font-size: 9.6cqw;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  --hero-title-muted: #d4d4d4;
+  --hero-title-brand: #04b84c;
+  --hero-title-decode: #6ee7a0;
+}
+
+.signal-word {
+  color: var(--hero-title-muted);
+  font-weight: 450;
+}
+
+.signal-word-brand {
+  color: var(--hero-title-brand);
+  font-weight: 600;
+}
+
+.signal-letter {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.signal-letter-glyph {
+  display: inline-block;
+  transition: opacity 125ms ease;
+}
+
+.signal-letter[data-decoding='true'] .signal-letter-glyph {
+  opacity: 0.16;
+  transition: opacity 70ms ease;
+}
+
+.signal-letter::after {
+  content: attr(data-symbol);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.78em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--hero-title-decode);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 125ms ease;
+}
+
+.signal-letter.is-narrow::after {
+  font-size: 0.62em;
+}
+
+.signal-letter[data-decoding='true']::after {
+  opacity: 1;
+  transition: opacity 70ms ease;
+}
+
+@media (max-width: 639px) {
+  .signal-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.06em 0.22em;
+    min-height: 0;
+    font-size: clamp(2rem, 0.85rem + 7.2cqw, 3.35rem);
+    line-height: 1.12;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-letter-glyph,
+  .signal-letter::after {
+    transition: none;
+  }
+  .signal-letter::after {
+    display: none;
+  }
+  .signal-letter[data-decoding='true'] .signal-letter-glyph {
+    opacity: 1;
+  }
+}
+
+html[data-theme='light'] .signal-title {
+  --hero-title-muted: #6e6e73;
+  --hero-title-brand: #008a38;
+  --hero-title-decode: #008a38;
+}
