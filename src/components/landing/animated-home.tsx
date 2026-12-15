@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/icon';
 import { SignalHeroTitle } from './signal-hero-title';
 import { ElexvxMark } from './elexvx-mark';
 
-const projectIcons = { humite: 'library', vocabulary: 'language', framework: 'layers' } as const;
+const projectIcons = { humite: 'library' } as const;
 
 export function AnimatedHome() {
   const { t, href, modules, defaultDocsRoute } = useDocsLocale();

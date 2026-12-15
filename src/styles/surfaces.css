@@ -90,10 +90,6 @@
     max-width: 100%;
   }
 
-  .reference-layout .doc-article .md-image-example img {
-    margin: 0 auto;
-  }
-
   .reference-layout .doc-article .katex-display {
     overflow-x: auto;
     overflow-y: hidden;

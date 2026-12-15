@@ -10,7 +10,7 @@ import {
 import { createElement, type ReactNode } from 'react';
 import type { Locale } from './i18n';
 
-export type SidebarTrack = 'user' | 'engineering';
+type SidebarTrack = 'user' | 'engineering';
 
 interface PageLabelConfig {
   slug: string;
@@ -34,7 +34,7 @@ const HUMITE_INTRO_CONFIG = {
   icon: BookMarked,
 };
 
-export const HUMITE_SIDEBAR_GROUPS: readonly SidebarGroupConfig[] = [
+const HUMITE_SIDEBAR_GROUPS: readonly SidebarGroupConfig[] = [
   {
     id: 'setup',
     track: 'user',

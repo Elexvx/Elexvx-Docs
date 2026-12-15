@@ -29,7 +29,7 @@ export const tier2Tests = [
     id: 'T2-R1',
     tier: 2,
     feature: 'F1 Toolchain & Build',
-    name: 'All 45 static assets in dist/ return HTTP 200 with non-zero bytes',
+    name: 'All 36 static assets in dist/ return HTTP 200 with non-zero bytes',
     fn: async ({ getServerOrigin }) => {
       const origin = await getServerOrigin();
       const failures = [];

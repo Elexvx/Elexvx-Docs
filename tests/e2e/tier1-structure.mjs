@@ -124,7 +124,7 @@ export const tier1Tests = [
     id: 'T1-R4',
     tier: 1,
     feature: 'F1 Toolchain & Build',
-    name: 'public/ contains all 45 static assets and replica/ is unmodified',
+    name: 'public/ contains all 36 static assets and replica/ is unmodified',
     fn: async () => {
       const publicDir = path.join(ROOT_DIR, 'public');
       assert(fs.existsSync(publicDir), 'Root public/ directory must exist');

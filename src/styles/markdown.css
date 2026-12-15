@@ -266,22 +266,6 @@
     margin-top: 0;
   }
 
-  .reference-layout .doc-article .md-image-example {
-    padding: 24px;
-    border: 1px solid var(--doc-soft-rule);
-    border-radius: var(--doc-radius-panel);
-    background: var(--example-canvas-bg);
-  }
-
-  .reference-layout .doc-article .md-image-example img {
-    margin: 0 auto;
-    display: block;
-  }
-
-  .reference-layout .doc-article .md-image-example figcaption {
-    color: var(--example-canvas-caption);
-  }
-
   @media (max-width: 767px) {
     #nd-page > .doc-page-title {
       font-size: 26px;

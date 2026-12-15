@@ -20,7 +20,6 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentPropsWithoutRef } from 'react';
-import { Mermaid } from '@/components/docs/mermaid';
 import { DocLink } from '@/lib/mdx-links';
 import { cn } from '@/lib/utils';
 
@@ -82,7 +81,6 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     InlineTOC,
     ImageZoom,
     Lightbox,
-    Mermaid,
     img: DocImage,
     a: DocLink,
     ...components,

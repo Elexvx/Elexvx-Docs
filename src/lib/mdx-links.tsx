@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { LoaderConfig, LoaderOutput, Page } from 'fumadocs-core/source';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 
-export function normalizeDocHref(href: string): string {
+function normalizeDocHref(href: string): string {
   const match = href.match(/^([^?#]*)(.*)$/);
   if (!match) return href;
   const [, pathname, suffix] = match;

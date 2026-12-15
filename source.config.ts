@@ -10,7 +10,6 @@ import {
   rehypeCodeDefaultOptions,
   remarkDirectiveAdmonition,
   remarkMdxFiles,
-  remarkMdxMermaid,
   remarkSteps,
 } from 'fumadocs-core/mdx-plugins';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
@@ -129,7 +128,6 @@ export default defineConfig({
       remarkSteps,
       remarkInclude,
       remarkMdxFiles,
-      remarkMdxMermaid,
       ...v,
     ],
     rehypePlugins: v => [rehypeKatex, ...v],

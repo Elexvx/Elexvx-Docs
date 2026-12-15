@@ -7,7 +7,6 @@ import {
   type Locale,
 } from './site-contract.mjs';
 
-export const locales = supportedLocales;
 export { localePath, stripLocalePrefix, supportedLocales, type Locale };
 
 export const i18n = defineI18n({

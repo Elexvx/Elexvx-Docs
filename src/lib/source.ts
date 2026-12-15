@@ -39,7 +39,7 @@ export interface CatalogEntry {
   lastModified?: string;
 }
 
-export interface ExportSearchRecord {
+interface ExportSearchRecord {
   route: string;
   title: string;
   description: string;

@@ -22,9 +22,6 @@
 .landing-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; scroll-margin-top: 88px; }
 .landing-project { display: flex; flex-direction: column; min-height: 264px; padding: 32px; border-radius: var(--corner-radius-control); background: var(--project-surface); }
 .landing-project-humite { --project-image: url('/images/projects/library.jpg'); }
-.landing-project-vocabulary { --project-image: url('/images/projects/vocabulary.webp'); }
-/* Reuse the textured artwork with a teal palette to keep the cards in one visual family. */
-.landing-project-framework { --project-image: url('/images/projects/vocabulary.webp'); --project-image-filter: hue-rotate(-35deg); }
 /* Project cards share the same image reveal and interaction timing. */
 .landing-image-card { position: relative; isolation: isolate; overflow: hidden; transition: color .5s ease; }
 .landing-image-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
@@ -67,6 +64,3 @@
   .landing-project > div { margin-top: 64px; }
   .reference-layout.is-landing .site-footer { padding: 24px var(--site-gutter); }
 }
-
-/* The landing masthead shares the content and footer edges. */
-.reference-layout.is-landing .header-inner { max-width: none; padding-left: var(--site-gutter); padding-right: var(--site-gutter); }
