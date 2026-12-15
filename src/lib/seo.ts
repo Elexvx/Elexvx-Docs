@@ -6,6 +6,41 @@ import type { CatalogEntry, ModuleInfo } from './source';
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
+const PUBLISHER_NAME = 'Elexvx';
+const PUBLISHER_URL = 'https://www.elexvx.com/';
+
+const DEFAULT_ROBOTS: NonNullable<Metadata['robots']> = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
+  },
+};
+
+function getSiteKeywords(locale: Locale): string[] {
+  return locale === 'en'
+    ? [
+        'Elexvx',
+        'Humite',
+        'self-hosted digital library',
+        'EPUB PDF reader',
+        '3D Ming library',
+        'developer documentation',
+      ]
+    : [
+        'Elexvx',
+        'Humite',
+        '书林',
+        '自托管数字藏书阁',
+        'EPUB PDF 阅读器',
+        '三维明式书楼',
+        '开发者文档',
+      ];
+}
 
 function buildOgImage(locale: Locale, kind: 'home' | 'humite', alt: string) {
   const filename = `${kind}-${locale}.png`;
@@ -25,22 +60,43 @@ function buildSocialMetadata(
   title: string,
   description: string,
   url: string,
+  articleMeta?: {
+    modifiedTime?: string;
+    section?: string;
+    tags?: string[];
+  },
 ): Pick<Metadata, 'openGraph' | 'twitter' | 'other'> {
   const image = buildOgImage(locale, kind, title);
   const ogLocale = locale === 'en' ? 'en' : 'zh_CN';
   const alternateLocale = locale === 'en' ? ['zh_CN'] : ['en'];
 
   return {
-    openGraph: {
-      type,
-      url,
-      siteName: translate('Elexvx 文档', locale),
-      locale: ogLocale,
-      alternateLocale,
-      title,
-      description,
-      images: [image],
-    },
+    openGraph:
+      type === 'article'
+        ? {
+            type: 'article',
+            url,
+            siteName: translate('Elexvx 文档', locale),
+            locale: ogLocale,
+            alternateLocale,
+            title,
+            description,
+            images: [image],
+            authors: [PUBLISHER_NAME],
+            ...(articleMeta?.section ? { section: articleMeta.section } : {}),
+            ...(articleMeta?.modifiedTime ? { modifiedTime: articleMeta.modifiedTime } : {}),
+            ...(articleMeta?.tags?.length ? { tags: articleMeta.tags } : {}),
+          }
+        : {
+            type: 'website',
+            url,
+            siteName: translate('Elexvx 文档', locale),
+            locale: ogLocale,
+            alternateLocale,
+            title,
+            description,
+            images: [image],
+          },
     twitter: {
       card: 'summary_large_image',
       title,
@@ -61,6 +117,11 @@ export function buildHomeSeoMetadata(locale: Locale): Metadata {
   return {
     title: { absolute: title },
     description,
+    keywords: getSiteKeywords(locale),
+    authors: [{ name: PUBLISHER_NAME, url: PUBLISHER_URL }],
+    creator: PUBLISHER_NAME,
+    publisher: PUBLISHER_NAME,
+    category: 'Documentation',
     alternates: {
       canonical: canonicalUrl,
       languages: {
@@ -70,10 +131,7 @@ export function buildHomeSeoMetadata(locale: Locale): Metadata {
       },
     },
     ...buildSocialMetadata(locale, 'home', 'website', title, description, canonicalUrl),
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: DEFAULT_ROBOTS,
   };
 }
 
@@ -82,10 +140,16 @@ export function buildDocMetadata(entry: CatalogEntry, locale: Locale): Metadata 
   const canonicalUrl = `${siteOrigin}${entry.route}`;
   const zhUrl = `${siteOrigin}${localePath(entry.route, 'zh')}`;
   const enUrl = `${siteOrigin}${localePath(entry.route, 'en')}`;
+  const tags = [entry.title, ...getSiteKeywords(locale)];
 
   return {
     title: { absolute: fullTitle },
     description: entry.description,
+    keywords: tags,
+    authors: [{ name: PUBLISHER_NAME, url: PUBLISHER_URL }],
+    creator: PUBLISHER_NAME,
+    publisher: PUBLISHER_NAME,
+    category: 'Developer Documentation',
     alternates: {
       canonical: canonicalUrl,
       languages: {
@@ -97,24 +161,102 @@ export function buildDocMetadata(entry: CatalogEntry, locale: Locale): Metadata 
         'text/markdown': `${siteOrigin}${entry.markdownUrl}`,
       },
     },
-    ...buildSocialMetadata(locale, 'humite', 'article', fullTitle, entry.description, canonicalUrl),
-    robots: {
-      index: true,
-      follow: true,
-    },
+    ...buildSocialMetadata(locale, 'humite', 'article', fullTitle, entry.description, canonicalUrl, {
+      modifiedTime: entry.lastModified,
+      section: 'Humite',
+      tags,
+    }),
+    robots: DEFAULT_ROBOTS,
   };
 }
 
-export function buildTechArticleJsonLd(entry: CatalogEntry, locale: Locale) {
+export function buildHomeJsonLd(locale: Locale, modules: ModuleInfo[]) {
+  const homeUrl = locale === 'en' ? `${siteOrigin}/en/` : `${siteOrigin}/`;
+  const orgId = `${siteOrigin}/#organization`;
+  const websiteId = `${siteOrigin}/#website`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': orgId,
+        name: PUBLISHER_NAME,
+        url: PUBLISHER_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteOrigin}/favicon.png`,
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': websiteId,
+        name: translate('Elexvx 文档', locale),
+        url: homeUrl,
+        inLanguage: locale === 'en' ? 'en' : 'zh-CN',
+        availableLanguage: ['zh-CN', 'en'],
+        description: translate('Humite 自托管数字藏书阁的参考文档。', locale),
+        publisher: { '@id': orgId },
+      },
+      ...modules.map(mod => ({
+        '@type': 'SoftwareApplication',
+        '@id': `${siteOrigin}${mod.route}#software`,
+        name: mod.name,
+        description: mod.description,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Linux, macOS, Windows, Docker',
+        url: `${siteOrigin}${mod.route}`,
+        ...(mod.repo ? { sameAs: `https://github.com/${mod.repo}` } : {}),
+        publisher: { '@id': orgId },
+      })),
+    ],
+  };
+}
+
+export function buildTechArticleJsonLd(
+  entry: CatalogEntry,
+  locale: Locale,
+  module?: ModuleInfo,
+) {
+  const canonicalUrl = `${siteOrigin}${entry.route}`;
+
   return {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: entry.title,
     description: entry.description,
-    url: `${siteOrigin}${entry.route}`,
+    url: canonicalUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
     inLanguage: locale === 'en' ? 'en' : 'zh-CN',
     image: `${siteOrigin}/og/humite-${locale}.png`,
+    wordCount: entry.words,
+    timeRequired: `PT${entry.readMinutes}M`,
+    isAccessibleForFree: true,
+    keywords: getSiteKeywords(locale).join(', '),
+    encoding: {
+      '@type': 'MediaObject',
+      encodingFormat: 'text/markdown',
+      contentUrl: `${siteOrigin}${entry.markdownUrl}`,
+    },
+    ...(module
+      ? {
+          about: {
+            '@type': 'SoftwareApplication',
+            name: module.name,
+            url: `${siteOrigin}${module.route}`,
+            ...(module.repo ? { sameAs: `https://github.com/${module.repo}` } : {}),
+          },
+        }
+      : {}),
     ...(entry.lastModified ? { dateModified: entry.lastModified } : {}),
+    author: {
+      '@type': 'Organization',
+      name: PUBLISHER_NAME,
+      url: PUBLISHER_URL,
+    },
     isPartOf: {
       '@type': 'WebSite',
       name: translate('Elexvx 文档', locale),
@@ -122,8 +264,12 @@ export function buildTechArticleJsonLd(entry: CatalogEntry, locale: Locale) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Elexvx',
-      url: 'https://www.elexvx.com/',
+      name: PUBLISHER_NAME,
+      url: PUBLISHER_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteOrigin}/favicon.png`,
+      },
     },
   };
 }

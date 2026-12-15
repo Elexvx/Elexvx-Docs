@@ -37,7 +37,7 @@ export function renderHumiteDocPage(locale: Locale, slug?: string[]) {
   const Body = page.data.body;
   const toc = page.data.toc ?? [];
   const jsonLd = buildBreadcrumbJsonLd(current, locale, moduleInfo);
-  const articleJsonLd = buildTechArticleJsonLd(current, locale);
+  const articleJsonLd = buildTechArticleJsonLd(current, locale, moduleInfo);
   const wideReference =
     current.reference ||
     wideReferenceRoutes.has(stripLocalePrefix(current.route));

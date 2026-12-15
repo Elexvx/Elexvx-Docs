@@ -10,8 +10,8 @@ import { StaticRedirect } from '@/components/shell/static-redirect';
 import { AnimatedHome } from '@/components/landing/animated-home';
 import { FumadocsDocsLayout } from '@/components/docs/fumadocs-doc-shell';
 import { renderHumiteDocPage } from '@/components/docs/doc-page';
-import { buildDocMetadata, buildHomeSeoMetadata } from '@/lib/seo';
-import { getCatalogPages, humiteSource } from '@/lib/source';
+import { buildDocMetadata, buildHomeJsonLd, buildHomeSeoMetadata } from '@/lib/seo';
+import { getCatalogPages, getModules, humiteSource } from '@/lib/source';
 import { notFound } from 'next/navigation';
 import { siteOrigin } from '../../../site.config.mjs';
 
@@ -63,14 +63,7 @@ export function buildHomeMetadata(locale: Locale): Metadata {
 }
 
 export function renderLocalizedHomePage(locale: Locale) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: translate('Elexvx 文档', locale),
-    url: siteOrigin,
-    inLanguage: locale === 'en' ? 'en' : 'zh-CN',
-    description: translate('Humite 自托管数字藏书阁的参考文档。', locale),
-  };
+  const jsonLd = buildHomeJsonLd(locale, getModules(locale));
 
   return (
     <>

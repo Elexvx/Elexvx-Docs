@@ -1,9 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { siteOrigin } from '../site.config.mjs';
-import { modulesEn, modulesZh, supportedLocales } from '../src/lib/site-contract.mjs';
-import { buildSitemapXml } from './sitemap.mjs';
+import { supportedLocales } from '../src/lib/site-contract.mjs';
 
 const cwd = process.cwd();
 const outDir = path.join(cwd, 'out');
@@ -64,31 +62,20 @@ for (const locale of supportedLocales) {
   }
 }
 
-for (const filename of ['search-index.json', 'search-index.en.json']) {
-  const indexPath = path.join(distDir, filename);
-  if (!fs.existsSync(indexPath) || !fs.statSync(indexPath).isFile()) {
-    throw new Error(`Expected Next static export to emit flat JSON file at ${indexPath}.`);
+for (const filename of [
+  'search-index.json',
+  'search-index.en.json',
+  'sitemap.xml',
+  'robots.txt',
+]) {
+  const filePath = path.join(distDir, filename);
+  if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+    throw new Error(`Expected Next static export to emit flat file at ${filePath}.`);
   }
 }
 
 const zhPages = JSON.parse(fs.readFileSync(path.join(distDir, 'search-index.json'), 'utf8'));
 const enPages = JSON.parse(fs.readFileSync(path.join(distDir, 'search-index.en.json'), 'utf8'));
-
-// 5. Emit sitemap.xml & robots.txt from Fumadocs-generated catalog
-const catalog = {
-  modules: modulesZh,
-  pages: zhPages,
-  total: zhPages.length,
-  locales: {
-    zh: { modules: modulesZh, pages: zhPages },
-    en: { modules: modulesEn, pages: enPages },
-  },
-};
-fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemapXml(catalog));
-fs.writeFileSync(
-  path.join(distDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`,
-);
 
 console.log(
   `Exported static site to dist/: ${zhPages.length} zh + ${enPages.length} en markdown/search records, sitemap.xml, robots.txt.`,
