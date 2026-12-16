@@ -1,55 +1,74 @@
 ---
-title: Uploading, Auto-Metadata & Organizing Your Shelf (User Guide)
-description: Step-by-step visual guide to filtering your catalog, batch-uploading EPUB/PDF files, matching Open Library & Wikidata metadata, cropping covers, using AI enrichment, renaming files, and using the 30-day Recycle Bin.
+title: Uploading, Metadata Enrichment & Shelf Curation
+description: Learn how Humite ingests 10 ebook and comic formats, deduplicates via SHA-256 prechecks, enriches metadata via Open Library/Wikidata & AI, crops covers in a 2:3 crop frame, and protects files with a Recycle Bin.
 ---
 
-This guide walks through finding books on your shelf, batch-uploading new editions, enriching covers and descriptions automatically, and safely renaming or trashing files without ever risking data loss.
+As your collection scales from a dozen ebooks to thousands of volumes, Humite keeps ingestion fast, consistent, and reversible. This guide covers all 10 supported formats, batch uploads, automated metadata enrichment, shelf filtering, and controlled file safety.
 
-## 1. Browsing & Filtering Your Bookshelf
+## 1. Ten Supported Ebook & Comic Formats
 
-Open **Library** from the top bar to browse all `EPUB` and `PDF` titles in your collection:
+Humite natively inspects, catalogs, and renders **10 formats** out of the box:
 
-![Library Shelf and Quick Filter Controls](/humite-assets/screenshots/humite-library-desktop.png)
+| Category | Formats | Ingestion & Online Reading Behavior |
+| --- | --- | --- |
+| **Reflowable Ebooks** | `EPUB`, `FB2`, `TXT` | Parses embedded OPF/XML metadata, TOC hierarchy, word counts, and covers; `EPUB` runs in the paginated/scrolled CFI reader, while `FB2` and `TXT` auto-detect character encodings and chapter breaks. |
+| **Fixed-Layout Documents** | `PDF`, `DJVU` | Renders crisp first-page covers and document outlines; `PDF` supports high-DPI single/two-page spreads and text selection, while `DJVU` supports structured online reading and original file downloads. |
+| **Kindle Family Formats** | `MOBI`, `AZW`, `AZW3`, `KFX` | Detects encryption/DRM flags upfront (flagging DRM-locked files clearly) and extracts clean structured chapters from DRM-free books for direct browser reading. |
+| **Comic Archives** | `CBZ` | Orders archived comic pages automatically, extracts the cover frame, and enables smooth browser viewing. |
 
-- **Quick Filters**: Combine **All Formats / EPUB / PDF**, **Recently Added / Title / Author**, and **All Books / Public Display**.
-- **Pending Drafts Banner (Owner/Admin)**: If you uploaded books earlier without clicking Confirm, a **Pending Review** strip appears at the top so you can resume editing or discard drafts anytime.
-- **Advanced Subject Filter**: Click **Advanced Filter** to open the international **Thema 1.6 subject hierarchy**, pick any subject or tag, and click **Reset** whenever you want to clear filters:
+## 2. Batch Upload, Local SHA-256 Precheck & Draft Staging
 
-## 2. Batch Uploading Books (Up to 20 at Once)
+### Step 1: Drag & Drop with Zero-Waste Deduplication
 
-Site Owners and Administrators can click **Upload Books** in the top-right corner of Library:
+Open **Library → All Books** and click **Upload Books** to drop single or multiple files at once (defaults: **20 files per batch**, **2048 MB max file size**; Site Owners can raise limits up to **500 files / 100 GB** in **Settings → Advanced Settings**):
 
-1. **Drag & Drop `.epub` or `.pdf` Files**: Queue up to **20 files per batch**, up to **2 GB per file**.
-2. **Instant Pre-Upload Duplicate Check**: Humite checks each file's content fingerprint right away and flags exact duplicates before wasting upload time or disk space.
-3. **Click "Start Upload"**: Humite streams each file and extracts its embedded title, author, ISBN, and cover. Click **Edit Metadata** next to any uploaded book to review it.
+![Upload Books Dialog Showing Available Library Disk Space](/humite-assets/screenshots/humite-upload-dialog.png)
 
-## 3. Reviewing Metadata, Cropping Covers, Online Matching & AI Enrichment
+- **Client-Side SHA-256 Precheck**: Before streaming file bytes, a background Web Worker computes each file's `SHA-256` fingerprint and calls `/api/v1/book-uploads/precheck` to skip exact duplicates immediately.
+- **Draft Holding Area**: Uploaded files that have not yet been committed remain safely in the **Pending Metadata Review** draft shelf (retained for **24 hours** by default, configurable up to 720 hours) until you confirm import.
 
-1. **Custom Cover Upload & Aspect-Ratio Cropper**: Upload a crisp cover image and drag the built-in 2:3 crop frame to trim white margins cleanly, or restore the embedded book cover anytime.
-2. **Match from Open Library & Wikidata**: Click the online match button to look up publication details, ISBNs, summaries, and covers from **Open Library** and **Wikidata**, then apply your chosen match in one click.
-3. **Thema Categories & File Writeback**:
-   - Attach up to **4 Thema 1.6 subject categories**.
-   - Optionally check **Also write metadata back into original EPUB/PDF file** if you want your cleaned title/author embedded inside the file itself, then click **Confirm & Add to Library**.
+### Step 2: Review Metadata, Match Catalogs & Crop Covers
 
-### One-Click AI Metadata Enrichment
-When AI Service is enabled in Settings, editing any book unlocks five time-saving AI buttons:
+Click **Edit Details** on any uploaded draft to open the metadata review workspace:
 
-- **Suggest Categories**: Recommends matching Thema subjects.
-- **AI Generate Tags & AI Identify Concepts**: Extracts topical tags and core ideas.
-- **AI Generate Summary & AI Author Bio**: Drafts clean book synopses and author biographies that you can tweak before saving.
+![Draft Metadata Review Workspace with ISBN, Language & AI Enrichment](/humite-assets/screenshots/humite-upload-review.png)
 
-## 4. Book Detail Page, Safe Renaming & 30-Day Recycle Bin
+From this single screen, you can turn messy filenames into archival-grade catalog records:
+- **Multi-Scheme Identifiers**: Click **+ Add Identifier** to store `ISBN`, `CIP`, `ASIN`, `DOI`, and custom catalog numbers side by side.
+- **Open Library & Wikidata Matching**: Search authoritative public bibliographic sources by title, author, or ISBN to populate subtitles, translators, publishers, dates, synopses, and high-resolution covers.
+- **AI Subject & Keyword Suggestions**: With an AI provider configured, click **AI** beside language, subject classification, or tags to sample real book passages and assign **Thema 1.6 hierarchical subject codes** automatically.
+- **Uniform Cover Cropping**: Click **Replace Cover** to upload custom artwork and frame it inside an interactive **2:3 crop frame** so every spine and cover card aligns cleanly across your shelves.
 
-Click any book cover to open its **Book Detail** page:
+## 3. Multi-Dimensional Shelf Filtering & Post-Import Editing
 
-- **Start / Continue Reading & Download Original**: Jump straight into the reader at your saved percentage, or download the `.epub` / `.pdf` file if permitted.
-- **Add to Booklist & Public Display**: Add the book to a curated booklist, or toggle **Public Display** so unauthenticated guests can browse and preview it.
-- **Safe "Rename" & "Move to Recycle Bin"**:
-  - Every rename or trash action first opens a **5-minute Preview Changes dialog** showing the exact before/after file path and verifying that nobody else is actively reading the file.
-  - Trashed books stay safely inside the **Recycle Bin for 30 days**—Administrators and Owners can **Restore** them anytime without overwriting newer files, and only the **Site Owner** can click **Purge Permanently** early.
+### Filtering by Format, Reading State & Thema Discipline
 
-## 5. Personal Reading Stats in "Library Overview"
+On **All Books**, combine format dropdowns, sort modes, and personal reading status filters, or click **Advanced Filters** to filter across the full Thema subject hierarchy:
 
-Open **Library → Library Overview** to see **your Continue Reading shelf** alongside **collection breakdowns, reading streaks, and daily reading-time charts**:
+![Library Advanced Filters Panel Filtering by Thema Subject Classification](/humite-assets/screenshots/humite-library-filter.png)
 
-Now let's open a book and explore reading settings, 5-color highlights, note exports, and essays: [Reading Books, Multi-Color Highlights & Essays](reader-and-notes.md).
+### Book Details, Personal Read/Archive States & Public Display
+
+Click any book card to open its **Book Details** page:
+
+![Book Detail View Showing Star Rating, Thema Subject Trail & File Metadata](/humite-assets/screenshots/humite-book-detail.png)
+
+- **Per-User Read & Archived Flags**: Marking a book **Read** or **Archived** updates your personal `user_book_states` record without altering anyone else's shelf view in your household.
+- **Star Ratings & Rich Identifiers**: Review format badges, file size, character/word count, ingestion date, publisher, and structured identifiers at a glance.
+- **Public Display Toggle**: Authorized curators can add selected titles to the public showcase shelf for unauthenticated visitors.
+
+### Editing Committed Books & Writing Metadata Back to Files
+
+Click **Edit Details** on any shelved book (`/library/books/:bookId/edit`) to refine bibliographic fields, re-read embedded book metadata, or restore the original embedded cover:
+
+![Editing a Committed Book: Cover Controls, Publisher, Publication Date & Identifiers](/humite-assets/screenshots/humite-book-edit.png)
+
+Administrators can also run **controlled physical file operations**—renaming underlying disk filenames or writing updated metadata back into `EPUB`/`PDF` files under lease-locked snapshot protection, while automatically preserving rollback copies in `.humite-versions`.
+
+## 4. Two-Stage Recycle Bin Protection
+
+Deleting a book never immediately erases bytes from your NAS. Instead, Humite moves the file into `.humite-trash` inside the owning library root (retained for **30 days** by default, configurable from `1–3650` days):
+- Administrators can restore trashed books in one click from **Settings → Catalog & Files → Recycle Bin**.
+- Only the **Site Owner (`OWNER`)** can trigger permanent physical purge.
+
+Next, step inside Humite's reading workspace: [Multi-Format Reader, Five-Color Highlights & Reading Essays](reader-and-notes.md).

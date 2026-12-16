@@ -1,56 +1,49 @@
 ---
-title: Everyday Troubleshooting Guide (User Guide)
-description: Plain-language symptom, cause, and step-by-step fix guide for login loops, forgotten passwords, lost 2FA phones, read-only folders, AI timeouts, article clipping, and 3D library performance.
+title: Troubleshooting & FAQ
+description: Fast fixes for common Humite issues including HTTP cookie sign-in loops, Encrypted Vault HTTPS requirements, large upload 413 errors, NAS folder UID/GID permissions, TOTP clock drift, and 3D WebGL performance.
 ---
 
-If something doesn't behave as expected, match **what you see on screen** below and follow the quick fix.
+This guide organizes the eight most common operational issues into **Symptom → Cause → 1-Minute Fix**. Every structured API error in Humite also includes a unique **`traceId`**—grep `docker compose logs app worker` for that ID to pinpoint exact stack context.
 
-## 1. Sign-In, Passwords & Two-Factor Authentication
+## 1. Sign-In & Account Recovery
 
-### Signing in with the right password bounces right back to the Sign-In screen
-- **Why it happens**: `HUMITE_COOKIE_SECURE` is set to `true` in `.env`, which tells browsers to only keep sign-in cookies over `HTTPS`—so opening Humite over plain LAN `HTTP` drops the cookie immediately.
-- **How to fix**:
-  1. For plain LAN IP access without HTTPS, set `HUMITE_COOKIE_SECURE=false` in `.env` and run `docker compose up -d app`.
-  2. If you *are* using an HTTPS domain, confirm you are visiting via `https://` and set `HUMITE_PUBLIC_BASE_URL=https://your-domain` in `.env`.
+### 1. Sign-in succeeds without an error, but refreshing immediately bounces back to `/login`
+- **Cause**: `HUMITE_COOKIE_SECURE=true` is set in `.env`, while you are browsing over plain **`http://192.168.x.x:8080`**. Browsers refuse to store `Secure` cookies (`HUMITE_SESSION`) on non-HTTPS origins other than `localhost`.
+- **Fix**: Set `HUMITE_COOKIE_SECURE=false` in `.env` and re-run `bash docker/deploy.sh` for plain HTTP LAN access, or switch to an `https://` reverse proxy URL.
 
-### A family member (or the Site Owner) forgot their password
-- **Members & Administrators**: Click **Forgot password?** on the sign-in screen to reset via verified Recovery Email or 2FA code; otherwise, ask the Site Owner to generate a one-time **Temporary Password** under **Settings → Users**.
-- **Site Owner**: Reset via your bound Recovery Email or 2FA backup code on `/forgot-password`; if neither was configured on an existing server, an operator with host shell access can flag a password reset directly in the local `postgres` container without touching any book files.
+### 2. A household member forgot their password
+- **With SMTP Mail enabled**: Click **Forgot Password** on `/login` if the user verified a recovery email under `/profile`.
+- **Without SMTP Mail**: The Site Owner or an Administrator can open **Settings → Users & Permissions → Users (`#users`)** and issue a one-time **temporary password**—Humite automatically forces the member to choose a fresh password upon signing in.
 
-### Replaced or lost your phone and can't open your 2FA Authenticator app
-1. On the Login 2FA or Encrypted Vault prompt, click **Use Backup Code**.
-2. Enter one unused **32-character backup code** from the `humite-2fa-backup-codes.txt` file you saved during enrollment.
-3. Immediately open **Profile → Two-Factor Authentication → Rebind Authenticator**, verify with your password + another backup code, scan onto your new phone, and download a fresh set of **10 backup codes**.
+## 2. Encrypted Vault & Two-Factor Authentication
 
-### Encrypted Vault says the connection is insecure on another computer
-- **Why it happens**: Browsers restrict Web Crypto hardware encryption to `localhost` or `HTTPS` origins.
-- **How to fix**: Access via `localhost:8080` on the host machine, or set up an HTTPS domain as shown in [Home NAS & Cloud Server Deployment](deployment.md).
+### 3. Opening Encrypted Vault warns that a Secure Context (`crypto.subtle`) is required
+- **Cause**: W3C browser security rules expose WebCrypto (`window.crypto.subtle`, used for client-side `AES-256-GCM` chunk encryption) **only** on `https://` origins or `http://localhost` / `http://127.0.0.1`. Visiting `http://192.168.x.x:8080` disables WebCrypto in the browser itself.
+- **Fix**: Browse via `http://localhost:8080` on the host machine, or put Humite behind Caddy, Nginx, Synology Reverse Proxy, or Tailscale HTTPS as shown in the [Production Deployment Guide](deployment.md).
 
-## 2. Uploading, Renaming & PDF Display
+### 4. Lost phone authenticator or 6-digit TOTP codes keep getting rejected
+- **Use a Recovery Code**: Click **Use Recovery Code** on the verification prompt and enter one of the ten 32-character hexadecimal codes saved during TOTP enrollment—or click **Rebind Authenticator** with your current password + recovery code to enroll a new phone.
+- **Check Server NTP Clock Sync**: RFC 6238 TOTP tokens expire every 30 seconds. Ensure your NAS or Linux VM system clock is NTP-synchronized (`timedatectl status`).
 
-### "Library Roots" shows a yellow Read-Only warning
-- **Why it happens**: The host folder (`HUMITE_LIBRARY_MAIN`, mounted at `/library/main`) lacks write permissions for the container UID/GID on your NAS.
-- **How to fix**: Grant **Read & Write** permissions to the books folder (or match `HUMITE_UID` / `HUMITE_GID` in `.env`) in your NAS File Manager, then click **Recheck** under **Settings → Library Roots**.
+## 3. Uploads, NAS Storage Permissions & DRM
 
-### Renaming or trashing a book says "Preview expired" or "File in use"
-- **Why it happens**: Preview snapshots expire after **5 minutes**, and Humite refuses to move a file while another family member has it open in the reader.
-- **How to fix**: Close the open reader tab for that book, click **Rename** or **Move to Recycle Bin** again, and confirm within 5 minutes.
+### 5. Uploading a large multi-hundred-MB PDF fails partway or returns HTTP `413`
+- **Check Reverse Proxy Limits**:
+  - Nginx defaults to `client_max_body_size 1m`; set `client_max_body_size 10G;` and `proxy_request_buffering off;`.
+  - Cloudflare's free proxy caps single request bodies at 100 MB; upload large volumes directly over LAN or raise proxy limits.
+- **Check Humite's Runtime Quota**: Have the Site Owner check **Max Book File Size** under **Settings → Advanced Settings (`#advanced`)** (defaults to `2048 MB`, configurable up to `100 GB`).
 
-### An older scanned or CJK PDF shows blank boxes for some characters
-- **Why it happens**: The PDF was created without embedded CJK font subsets.
-- **How to fix**: Re-save the file with embedded fonts in a desktop PDF tool and re-upload.
+### 6. Library Roots panel shows a directory as Read-Only / Unwritable
+- **Cause**: Host folder ownership does not match the non-root container user (`1000:1000` by default).
+- **Fix**: Run `chown -R 1000:1000 ./data/library` on the host, or set `HUMITE_UID` and `HUMITE_GID` in `.env` to match your NAS folder owner and re-run `bash docker/deploy.sh`.
 
-## 3. AI Assistant, Web Clipping & 3D Ming Library
+### 7. Uploaded Kindle or commercial ebook reports DRM protection
+- **Cause**: DRM-encrypted retail files cannot be legally decrypted or reflowed by open self-hosted readers. Import DRM-free editions that you own.
 
-### AI enrichment or Knowledge Graph analysis times out
-1. Check that **Enable AI Service** is turned on under **Settings → AI Service** and click **Test Saved Configuration**.
-2. Increase **Provider Timeout** from `20` seconds to `60` seconds for long book chapters.
-3. When connecting to **Ollama** running on the Docker host machine, use `http://host.docker.internal:11434/v1` instead of `localhost:11434`.
+## 4. 3D Ming Library Performance
 
-### A webpage link fails to clip automatically
-- **Why it happens**: Humite blocks private/LAN URLs for security and only fetches public `HTTPS` pages; some sites also require a logged-in browser session.
-- **How to fix**: Open **Articles → Add Article**, switch to **Manual Import**, and copy-paste the article text and images directly into the editor.
+### 8. The 3D Ming Library runs slowly on an older laptop without hardware graphics acceleration
+- **Cause**: Software WebGL rasterization on older CPUs works much harder to render the two-story Ming palace, marble bridges, and 3D landscape.
+- **Fix**: Enable **Use graphics acceleration when available** in Chrome/Edge browser settings, or toggle **Enable 3D Library** off under **Settings → Advanced Settings** on ultra-low-power setups without affecting 2D shelves or the multi-format reader.
 
-### 3D Ming Library feels choppy or shows a blank canvas
-1. Enable **Use graphics acceleration when available** in your browser's system settings and restart the browser.
-2. Disable low-power battery saver mode on mobile devices, or toggle off **Enable 3D Library** under **Settings → Site Settings** on older text-only machines.
+That completes all 12 **User Guide** chapters! Next, dive into the **Engineering Specifications** starting with [System Architecture & UML Diagrams](architecture.md).

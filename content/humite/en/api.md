@@ -1,55 +1,68 @@
 ---
-title: HTTP API Protocol Specification (Engineering)
-description: "Humite v1.0.0 HTTP API protocol guide: HUMITE_SESSION SameSite=Strict cookies, double-submit CSRF, X-Humite-Locale negotiation, Login & Vault 2FA challenges, optimistic concurrency revisions, NDJSON streams, Range streaming, and localized RFC 9457 ProblemDetail errors."
+title: REST API Protocol, Auth, CSRF & RFC 9457 Error Contract
+description: "Humite v1.0.0 (015539f) HTTP API architecture: 42 controllers and 221 OpenAPI 3.1 operations, HUMITE_SESSION cookie auth, double-submit CSRF tokens, Idempotency-Key headers, locale negotiation, and RFC 9457 Problem Details."
 ---
 
-This **Engineering Reference** defines the transport conventions shared across Humite's REST and streaming endpoints. See [Full HTTP Endpoints Inventory (204 Routes)](api-endpoints.md) for every route, [RBAC Permissions Reference (62 Codes)](permissions.md) for fine-grained capability codes, and `/humite-assets/openapi/humite-api.yaml` for the full OpenAPI 3.1 specification.
+Every Humite REST endpoint is served same-origin under **`/api/v1`** and specified in **OpenAPI `3.1.0`** (download the complete specification at [`/humite-assets/openapi/humite-api.yaml`](/humite-assets/openapi/humite-api.yaml)).
 
-![Humite HTTP API Panorama](/humite-assets/diagrams/api-panorama.svg)
+## 1. 42 Controllers & 221 OpenAPI Endpoints Panorama
 
-## 1. Namespace, Content Types & Locale Negotiation
+In **Humite `v1.0.0` (`015539f`)**, the HTTP layer comprises **41 REST `@RestController` classes** (**221 OpenAPI operations across 175 paths**), **`SpaForwardController`** (forwarding 39 client routes to `index.html`), and **`ApiExceptionHandler`**:
 
-- **Prefix**: All business endpoints mount under `/api/v1/` (alongside `/robots.txt` and `/actuator/**`).
-- **Media Types**:
-  - Standard payloads: `application/json; charset=utf-8`
-  - Error payloads: `application/problem+json` (RFC 9457, with localized `detail` text)
-  - Live article fetch/import streams: `application/x-ndjson`
-  - Cover uploads: `image/webp` (`<= 20 MiB`)
-  - Book & font byte streams: HTTP `Range` (`206 Partial Content`)
-- **Request Locale Precedence (`RequestLocaleResolver`)**:
-  `HumiteLocaleFilter` resolves response and error localization (`zh-CN` or `en`) in strict order:
-  1. Authenticated user's persisted `app_users.preferred_language` (`PUT /api/v1/auth/preferences`);
-  2. Explicit `X-Humite-Locale: zh-CN | en` header;
-  3. `Accept-Language` quality weights;
-  4. `site_settings.default_language`;
-  5. Fallback `zh-CN`.
+![Humite v1.0 Panorama of 42 Controllers and 221 Business HTTP Endpoints](/humite-assets/diagrams/api-panorama.svg)
 
-## 2. Session Cookies & Double-Submit CSRF
+## 2. Session Cookies, Double-Submit CSRF & Idempotency
 
-1. **Session Cookie (`HUMITE_SESSION`)**: Backed by Spring Session JDBC (`HttpOnly`, `SameSite=Strict`, `Max-Age=30d`, plus `Secure` when `HUMITE_COOKIE_SECURE=true`), governed by `max_session_minutes` (`5–43200` min) and `session_revocation`.
-2. **CSRF Handshake**: Call `GET /api/v1/auth/csrf` to obtain the `XSRF-TOKEN` cookie (`Path=/`), and send its exact value in the `X-XSRF-TOKEN` header on every `POST`, `PUT`, `PATCH`, and `DELETE` call.
+### 1. `HUMITE_SESSION` Cookie Authentication
+- Signing in via `POST /api/v1/auth/login` (plus `POST /api/v1/auth/login/two-factor/verify` when global login 2FA is active) issues `HUMITE_SESSION` with `HttpOnly; SameSite=Strict; Path=/` (and `Secure` when `HUMITE_COOKIE_SECURE=true`).
+- Backed by PostgreSQL `spring_session` rows, surviving container restarts and honoring real-time `session_revocation` watermarks and `security_settings.max_session_minutes`.
 
-## 3. Login Two-Factor (`V11`) & Encrypted Vault 2FA Flows
+### 2. Double-Submit Cookie CSRF (`X-XSRF-TOKEN`)
+- Every state-changing request (`POST`, `PUT`, `PATCH`, `DELETE`) validates CSRF tokens.
+- Clients obtain the token from `GET /api/v1/auth/csrf` (or the readable `XSRF-TOKEN` cookie) and send it via:
+  ```http
+  X-XSRF-TOKEN: <csrf-token-value>
+  ```
 
-Enrollment generates **10 one-time 32-character hex recovery codes** and enforces an 8-attempt / 5-minute verification rate-limit window:
-- **Login 2FA (`/api/v1/auth/login/two-factor/**`)**: When `login_two_factor_enabled = true`, `POST /api/v1/auth/login` establishes a challenge session requiring either `POST /api/v1/auth/login/two-factor/verify` (6-digit TOTP or 32-char backup code) or first-time enrollment (`/enrollment` → `/confirm`, returning **10** backup codes; `/cancel` aborts cleanly).
-- **Encrypted Vault 2FA (`/api/v1/auth/two-factor/**` & `/api/v1/vault/**`)**: Requires an independent 5-minute sliding verification window (`POST /api/v1/auth/two-factor/verify`) bound to `userId | credentialVersion | policyRevision | expiry`, renewed every 60s via `/renew` and invalidated immediately via `/lock` when leaving `/vault`.
+### 3. `Idempotency-Key` & Optimistic `revision` Locking
+- **Mutation Idempotency**: Upload session creation, draft commits, batch transfer jobs, and physical file operations accept `Idempotency-Key: <uuid>` to prevent duplicate execution across network retries.
+- **Optimistic Concurrency**: Singleton settings (`site_settings`, `security_settings`, `role_permission_policy`, `ai_settings`, `advanced_settings`) and curated lists require the current integer `revision` in `PUT`/`PATCH` payloads, returning `409 Conflict` on concurrent edits.
 
-## 4. Optimistic Concurrency (`revision`) & Two-Phase File Operations
+## 3. Content Negotiation & Streaming Media Types
 
-- **Optimistic Locking**: Settings and metadata endpoints return an integer `revision` that must be echoed back on `PUT` / `PATCH`; stale revisions fail safely with `409 Conflict`.
-- **Controlled File Operations**: Clients must call `POST /api/v1/file-operations/preview` to obtain a 5-minute SHA-256 snapshot `previewToken` before submitting `POST /api/v1/file-operations`.
-- **AI Assistance Scope**: `POST /api/v1/ai/assistance` supports note polishing (`NOTE_DRAFT`) and essay writing assistance; open-ended whole-book Q&A (`BOOK`) is intentionally disabled and returns `410 Gone` (`BOOK_AI_DISABLED`).
-
-## 5. RFC 9457 Error Status Codes
-
-| Status | Meaning | Recommended Client Handling |
+| Workflow | `Content-Type` | Protocol Behavior |
 | --- | --- | --- |
-| `400 Bad Request` | Validation failure, password policy violation, unsupported file format, or non-HTTPS clip URL | Highlight offending form field with localized `detail` |
-| `401 Unauthorized` | Unauthenticated, expired, or revoked session | Queue unsynced reading progress locally and redirect to `/login` |
-| `403 Forbidden` | Missing/stale `X-XSRF-TOKEN`, missing RBAC permission code, pending password change, or locked Vault window | Refresh `/api/v1/auth/csrf` or prompt 2FA unlock |
-| `404 Not Found` | Missing entity or another user's private resource | Render not-found empty state |
-| `409 Conflict` | `revision` mismatch, duplicate SHA-256 upload, drifted file hash, or active reader lease | Reload current state or regenerate preview |
-| `410 Gone` | Expired 5-minute file preview token or `BOOK_AI_DISABLED` | Request a fresh preview |
-| `413 Payload Too Large` | Exceeded size cap (`> 2 GiB` book, `> 100 MB` vault item, `> 25 MB` font, `> 20 MiB` cover, `> 5 MB` image) | Display size limit notice |
-| `429 Too Many Requests` | Auth/2FA rate limit (8 attempts / 5m) or upstream GitHub API rate limit | Back off until reset timestamp |
+| **Standard JSON CRUD** | `application/json` | UTF-8 JSON payloads with ISO-8601 UTC timestamps |
+| **Online Book Streaming** | `application/epub+zip`, `application/pdf`, etc. | `GET /api/v1/books/{bookId}/content` supports `Range` headers and **`206 Partial Content`** byte-range streaming |
+| **Binary Upload & Vault Chunks** | `application/octet-stream` / `multipart/form-data` | `PUT /api/v1/book-uploads/{id}/content` and `PUT /api/v1/vault/objects/{id}/chunks/{index}` stream raw bytes |
+| **Streaming AI Responses** | `application/x-ndjson` | Line-delimited streaming chunks for low-latency AI enrichment |
+| **Annotation Exports** | `.docx`, `.xlsx`, `.md`, `.csv` MIME types | `GET /api/v1/annotations/books/{bookId}/export/{format}` streams downloadable attachments |
+
+## 4. Locale Negotiation & RFC 9457 Problem Details
+
+Pass `X-Humite-Locale: en` or `X-Humite-Locale: zh-CN` (or standard `Accept-Language`) to localize API diagnostics. Every error response conforms to **RFC 9457 Problem Details** (`application/problem+json`) with a stable machine `code` and log-correlating `traceId`:
+
+```json
+{
+  "type": "urn:humite:error:auth_required",
+  "title": "Authentication required",
+  "status": 401,
+  "detail": "Please sign in first.",
+  "code": "AUTH_REQUIRED",
+  "traceId": "26b025cc-d0db-413b-9b63-c03161c824ca"
+}
+```
+
+| HTTP Status | Representative `code` | Meaning & Client Recovery |
+| --- | --- | --- |
+| `400 Bad Request` | `VALIDATION_ERROR` / `INVALID_FORMAT` | Schema validation failure, unsupported format, or malformed archive |
+| `401 Unauthorized` | `AUTH_REQUIRED` / `TWO_FACTOR_REQUIRED` | Missing/expired session or locked 5-minute Encrypted Vault window |
+| `403 Forbidden` | `ACCESS_DENIED` / `CSRF_INVALID` / `MUST_CHANGE_PASSWORD` | Insufficient RBAC permission, missing `X-XSRF-TOKEN`, or pending temporary-password rotation |
+| `404 Not Found` | `RESOURCE_NOT_FOUND` | Unknown entity ID or inaccessible private resource owned by another user |
+| `409 Conflict` | `REVISION_CONFLICT` / `DUPLICATE_BOOK` / `FILE_LEASE_CONFLICT` | Stale `revision`, duplicate SHA-256 content, or active file lease lock |
+| `410 Gone` | `UPLOAD_EXPIRED` | Expired draft upload session or expired 5-minute file preview token |
+| `413 Payload Too Large` | `FILE_TOO_LARGE` | File exceeds `#advanced` book, cover, or font byte quota |
+| `429 Too Many Requests` | `RATE_LIMITED` | Brute-force cooldown triggered on login or 2FA verification |
+| `503 Service Unavailable` | `SETUP_REQUIRED` / `AI_UNAVAILABLE` | Initial `/setup` not yet completed, or upstream AI provider unreachable |
+
+Continue to the complete 221-operation endpoint catalog: [API Endpoints Reference (221 Operations)](api-endpoints.md).

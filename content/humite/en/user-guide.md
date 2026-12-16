@@ -1,75 +1,60 @@
 ---
-title: Sign-In, Navigation, Themes & Global Search (User Guide)
-description: Illustrated guide to signing in, Login 2FA, password recovery, desktop and mobile navigation, 4 themes, Chinese/English language switching, 8-section global search, and Personal Profile.
+title: Sign-In, Navigation, Mobile Layout & Global Search
+description: Master Humite's desktop top navigation bar, mobile 5-tab bottom bar, four reading themes, live zh-CN/en language switching, personal profile settings, and cross-library search.
 ---
 
-This guide walks through every everyday control you see across Humite's sign-in screen, top navigation bar, mobile tab bar, global search, and personal profile.
+Once Humite is running, everyone in your household can move effortlessly between a desktop monitor, an iPad on the couch, and a phone browser on the commute using the exact same URL. This chapter tours Humite's responsive navigation shell, theme and locale controls, global search, and personal account settings.
 
-## 1. Signing In, Self-Registration & Password Recovery
+## 1. Desktop Top Navigation Bar
 
-### Signing In & Login Two-Factor Verification
-1. **Enter your username and password** and click **Sign In**.
-2. **First-time temporary password change**: If the Site Owner created your account with a one-time temporary password, Humite immediately prompts you to set your own private password before entering the library.
-3. **Login Two-Factor Authentication (when enabled by Owner)**:
-   - If you already bound an authenticator app, enter the 6-digit code from your phone (or click **Use Backup Code** to enter a 32-character recovery code).
-   - If you haven't bound an authenticator yet, Humite guides you through scanning a QR code right during sign-in and prompts you to download your **10 one-time backup codes**.
+On desktop and landscape tablet viewports, the top navigation bar separates **five primary content destinations** on the left from **four global utilities** on the right:
 
-### Guest Self-Registration
-If the Site Owner enabled **Open Registration** in Settings, **Register Account** appears below the sign-in button so household members can create a standard **Member** account on their own.
+![Desktop Top Navigation Bar & Two-Row Book Gallery](/humite-assets/screenshots/humite-library-desktop.png)
 
-### Forgot Your Password?
-Click **Forgot password?** to reset your password using either:
-- **Verified Recovery Email**: Receive a verification code at the email address you bound in your Profile (requires SMTP mail configured by the Site Owner).
-- **Two-Factor Authenticator / Backup Code**: Verify a 6-digit TOTP code or one-time 32-character backup code to set a new password directly.
-- **Ask Your Site Owner / Admin**: If you bound neither, ask an Administrator or Owner to issue a fresh one-time **Temporary Password** under **Settings → Users**.
+### Five Primary Content Destinations
+1. **Library (Dropdown)**:
+   - **All Books (`/library`)**: Your main cover gallery with instant format filters (all 10 ebook/comic formats), sort modes (Recently Added, Recently Read, Title, Publication Date), personal status filters (Unread, Read, Archived), and expandable Thema subject filtering.
+   - **Library Overview (`/library/overview`)**: Personal reading metrics, weekly reading-time bar chart, and one-click **Continue Reading** cards.
+   - **Knowledge Graph (`/knowledge-graph`)**: Interactive force-directed concept network built from verified book quotes.
+   - **3D Library (`/virtual-library`)**: Enter the two-story WebGL **Ming Library (观文藏阁)** (owners can toggle this entry anytime in Advanced Settings).
+2. **Articles (`/articles`)**: Your offline archive of clipped web articles and illustrated WeChat essays.
+3. **Discover (`/discover`)**: Curated recommendation shelves, official and personal **Booklists**, and **Article Collections**.
+4. **Reading Notes (Dropdown)**: Unified hub for **Book Notes (`/annotations/books`)**, **Article Notes (`/annotations/articles`)**, and long-form Markdown reading essays.
+5. **Vault (`/vault`)**: Your TOTP-protected, browser-encrypted personal book safe.
 
-## 2. Desktop Top Bar, Eye-Care Themes & Language Switcher
+### Four Global Utilities
+- **Global Search (Magnifying glass)**: Search across books, clipped articles, booklists, and your own annotations from a single input box.
+- **Four Eye-Care Themes (Sun/Moon icon)**: Switch live among **Follow System**, **Paper** (warm archival cream background tuned for long-form reading), **Light** (crisp high-contrast white), and **Night** (low-glare ink dark mode).
+- **Bilingual Switcher (Globe icon)**: Toggle instantaneously between **简体中文 (`zh-CN`)** and **English (`en`)**—localizing UI chrome, Thema discipline labels, and backend RFC 9457 error diagnostics alike.
+- **Account Avatar Menu**: Jump to **Profile (`/profile`)**, **Vault**, **Settings (`/settings`)**, or **Sign Out**.
 
-![Desktop Top Bar, Themes, and Language Menu](/humite-assets/screenshots/humite-library-desktop.png)
+## 2. Mobile Five-Tab Bottom Navigation
 
-### Five Primary Sections
-- **Library** (Home): Browse your `EPUB` and `PDF` collection. Hover or click its dropdown arrow to open:
-  - **Library Overview**: Recently read books, reading streaks, and daily reading-time charts.
-  - **Knowledge Graph**: Interactive cross-book concept map.
-  - **3D Library**: Enter the two-story 3D Ming Library (`观文藏阁`).
-- **Discover**: Browse and build curated **Booklists** and **Article Collections**.
-- **Articles**: Clip and read offline web & WeChat articles.
-- **Reading Notes**: Review and export all **Book Notes**, **Article Notes**, and long-form **Reading Essays**.
-- **Encrypted Vault**: Open your TOTP-protected private book vault.
+On portrait phone screens (`390×844` and similar iOS Safari or Android Chrome viewports), Humite replaces top dropdowns with a thumb-friendly **five-tab bottom navigation bar (`Library / Articles / Discover / Notes / Settings`)** and reflows the shelf into a balanced two-column cover grid:
 
-### Quick Utility Controls
-- **Update Notification Banner (Owner/Admin)**: Appears automatically when a newer Humite release is available—click **View Update** to inspect release notes or **Dismiss** to hide that version.
-- **Global Search**: Search across 8 content categories at once.
-- **Theme Switcher**: Pick **System**, **Paper** (warm `#FAF9F5` archival paper canvas), **Light**, or **Dark**.
-- **Language Switcher**: Switch seamlessly across **Auto (Browser & Site Default)**, **简体中文**, and **English**—both the UI and backend validation/task messages adapt immediately, and your preference syncs across devices when signed in.
-- **Account Avatar Menu**: Open **Profile**, **Settings** (shows a subtle update indicator dot when a new release awaits), or **Sign Out**.
+![Mobile Responsive Shelf with Two-Column Covers & Five-Tab Bottom Bar](/humite-assets/screenshots/humite-library-mobile.png)
 
-## 3. Mobile & Portrait Tablet Navigation
+> Tip: Use **Add to Home Screen** in iOS Safari or Android Chrome to launch Humite full-screen like a dedicated native reading app.
 
-On phones, Humite adapts into **horizontal top sub-tabs** (for example `Shelf / Overview / Graph / 3D` inside Library) plus a **thumb-friendly 5-tab bottom bar** (`Library`, `Discover`, `Articles`, `Notes`, and a context-aware 5th tab).
+## 3. Cross-Library Global Search
 
-![Mobile Top Sub-Tabs and 5-Tab Bottom Bar](/humite-assets/screenshots/humite-library-mobile.png)
+As your library grows to hundreds or thousands of items, type any title, author, ISBN, Thema keyword, or remembered note phrase into the header search bar to open **Global Search (`/search`)**:
 
-## 4. Eight-in-One Global Search & Personal Profile
+![Global Search Grouping Matched Books and Clipped Web Articles](/humite-assets/screenshots/humite-search-global.png)
 
-### Finding Anything Instantly with Global Search
-Type a title, author, concept, or even half a sentence you remember highlighting, and Humite searches **8 sections in parallel**:
-1. **Books**
-2. **Articles**
-3. **Article Collections**
-4. **Book Notes** (your personal highlights & notes)
-5. **Article Notes**
-6. **Reading Essays**
-7. **Booklists**
-8. **Knowledge Concepts**
+Global Search enforces two important guarantees:
+- **Segmented Results**: Matches are cleanly grouped into **Books**, **Articles**, **Booklists**, and **Reading Notes** so you can jump straight to the right medium.
+- **Permission & Privacy Scoping**: Search queries only inspect shared catalog holdings plus **your own** private articles and personal notes—never another household member's private records—and Encrypted Vault metadata remains encrypted client-side outside server plaintext indexes.
 
-Private notes and private articles are strictly isolated—search never exposes another member's private highlights.
+## 4. Personal Profile, Password & Account 2FA
 
-### Managing Your Account in Profile
-Open your avatar menu → **Profile** to manage four personal cards:
-1. **Display Profile**: Update your display nickname anytime.
-2. **Change Password**: Update your login password.
-3. **Recovery Email**: Bind and verify your email address for self-service password resets.
-4. **Two-Factor Authentication (2FA)**: Any member can bind an authenticator app ahead of time, download **10 one-time backup codes**, or **Rebind Authenticator** when switching to a new phone (using your password + either a 6-digit code or a 32-character backup code).
+Click your avatar in the top-right corner and choose **Profile (`/profile`)** to manage personal preferences and credentials:
 
-Next, let's stock and organize your shelves: [Uploading, Auto-Metadata & Organizing Your Shelf](catalog-and-upload.md).
+![Personal Profile Page: Language Preference, Username & Display Name](/humite-assets/screenshots/humite-profile.png)
+
+1. **Interface Language Preference**: Choose **Auto**, **简体中文**, or **English**. Your choice is saved to your user record in PostgreSQL so every device you sign into speaks your preferred language automatically.
+2. **Username & Display Name**: Confirm your current password to rename your login handle (`3–80` allowed characters) or public display name without losing any reading history.
+3. **Password, Recovery Email & Login 2FA**: Change your password, bind a verified recovery email address (when SMTP mail is enabled), or manage your personal TOTP authenticator and 10 one-time recovery codes.
+   - If an administrator issues a **temporary password** for your account, Humite automatically holds your session on `/change-password` upon sign-in until you set a fresh personal password.
+
+Next, learn how to batch-upload books across all 10 supported formats, match metadata, and keep your shelves spotless: [Uploading, Metadata Enrichment & Shelf Curation](catalog-and-upload.md).

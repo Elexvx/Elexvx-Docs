@@ -1,33 +1,44 @@
 ---
-title: QA Acceptance Checklist & Engineering Boundaries (Engineering)
-description: Humite v1.0.0 pre-release regression checklist covering setup, Login 2FA, full-stack i18n, streaming uploads, dual-engine reader exports, 3D Ming Library, clipping, Encrypted Vault, and strict privacy isolation.
+title: QA Verification Checklist
+description: End-to-end functional, security, privacy-isolation, and responsive layout QA verification matrix for Humite v1.0.0 deployments and releases.
 ---
 
-Use this **Engineering QA Checklist** before cutting any new Humite release tag.
+Use this end-to-end QA matrix to sign off on new **Humite `v1.0.0`** builds and production installations across authentication, 10-format ingestion, 3-engine reading, 3D WebGL, Encrypted Vault cryptography, and mobile viewports.
 
-## 1. Setup, Auth, Login 2FA, Full-Stack i18n & Session Lifecycle
+## 1. Initialization, Authentication & Two-Factor Security
 
-- [ ] **First-Run `/setup` Gate**: Empty database redirects all routes to `/setup`; once the `OWNER` account is created, `/setup` redirects to `/library` and rejects repeat `POST /api/v1/auth/setup` calls.
-- [ ] **Mandatory Temporary Password Change**: Newly created users stay confined to `/change-password` until replacing their one-time password.
-- [ ] **Login Two-Factor (`V11`)**: Enabling Login 2FA requires 6-digit TOTP or 32-char backup codes on sign-in, guides unbound users through inline QR enrollment + **10 backup codes**, and cleans up partial state on cancel.
-- [ ] **Full-Stack Bilingual Localization (`V9`)**: Switching top-bar language (`Auto / 简体中文 / English`) updates UI copy, persists `preferred_language` (`PUT /api/v1/auth/preferences`), sends `X-Humite-Locale`, and returns matching localized RFC 9457 `ProblemDetail` and worker task messages.
-- [ ] **Self-Service Password Recovery**: Verified Recovery Email codes and 2FA / one-time backup codes both reset passwords cleanly, burning used backup codes immediately.
+| ID | Area | Procedure | Pass Criteria |
+| --- | --- | --- | --- |
+| `QA-01` | Virgin Setup Gate | Visit `/library` or query `/api/v1/books` on an empty database | SPA redirects to `/setup`; non-setup API endpoints return HTTP `503` |
+| `QA-02` | Single-Owner Seal | Complete `/setup`, then revisit `/setup` or `POST /api/v1/auth/setup` | Redirects to `/library` and rejects duplicate setup attempts permanently |
+| `QA-03` | Temporary Password Lock | Issue a temporary password to a user and sign in as that user | `MustChangePasswordFilter` confines the session to `/change-password` until rotated |
+| `QA-04` | Global Login 2FA | Enable **Login Two-Factor Authentication** and sign in with password | Password verification enters restricted 2FA challenge; full session unlocks only after TOTP/recovery code |
+| `QA-05` | Instant Session Revoke | Revoke a user's sessions from `#users/sessions` | `session_revocation` watermark updates immediately; the user's next API call returns `401` |
 
-## 2. Catalog, Streaming Upload, AI & Controlled File Ops
+## 2. 10-Format Ingestion, Batch Transfer & Controlled File Ops
 
-- [ ] **Instant SHA-256 Deduplication**: Dropping an already-cataloged `.epub`/`.pdf` marks it `DUPLICATE` during precheck prior to streaming.
-- [ ] **20-File Batch Upload & Draft Strip**: Uncommitted uploads persist in the top **Pending Review** strip across refreshes.
-- [ ] **Open Library, Wikidata & AI Enrichment**: Online lookups (confirming Google Books is absent per `V6`), cover cropping, and all 5 AI metadata actions populate fields cleanly.
-- [ ] **5m Preview Lock & 30-Day Recycle Bin**: File renames, writebacks, and trash moves enforce 5-minute SHA-256 preview parity and active reader lease checks; `OWNER` alone can permanently purge `.humite-trash` items early.
+| ID | Area | Procedure | Pass Criteria |
+| --- | --- | --- | --- |
+| `QA-06` | 10-Format Parsing | Upload `EPUB, PDF, MOBI, AZW, AZW3, KFX, FB2, TXT, CBZ, DJVU` samples | Each draft reaches `READY_FOR_REVIEW` with extracted metadata/cover and commits cleanly to `SUCCEEDED` |
+| `QA-07` | SHA-256 Deduplication | Re-upload an already shelved ebook file | `/book-uploads/precheck` detects the matching SHA-256 fingerprint before streaming duplicate bytes |
+| `QA-08` | Open Catalogs & AI | Run Open Library / Wikidata match and click AI subject classification | Zero legacy Google Books UI; candidates populate cleanly and AI assigns valid Thema 1.6 subject codes |
+| `QA-09` | Batch ZIP Export/Import | Run **Export Library** in `#catalog/transfer` and re-import on a clean host | Downloaded `.zip` restores all books, covers, identifiers, and Thema subjects intact |
+| `QA-10` | Two-Phase File Leases | Attempt rename/delete while reading, then move to Recycle Bin and restore | Active reading lease guards file safety; trashed books restore cleanly from `.humite-trash`, while permanent purge stays `OWNER`-only |
 
-## 3. Reader, Exports, Essays & Account Isolation
+## 3. Three-Engine Reader, Exports & Per-User Privacy Isolation
 
-- [ ] **EPUB & PDF Reader**: Bundled and custom fonts (`<= 25 MB`), `16–28 px` sizing, page-turn toggle, 4 themes, HTTP `206` PDF range streaming, and offline progress replay work smoothly.
-- [ ] **5-Color Highlights & 4 Export Formats**: Highlights/underlines/bold in 5 colors + `AI Polish Note`; Book Notes export `.docx` / `.xlsx` and Article Notes export `.md` / `.csv`.
-- [ ] **Zero Cross-Account Leakage (Blocker)**: Signing in as User B (including `OWNER`) cannot access User A's reading positions, reading time, private annotations, private essays/articles, or Vault objects via UI, search, or direct ID requests.
+| ID | Area | Procedure | Pass Criteria |
+| --- | --- | --- | --- |
+| `QA-11` | 3-Engine Rendering | Open `EPUB`, `PDF`, and `FB2/TXT/CBZ` holdings in `/reader/:bookId` | `EPUB` paginates/scrolls with footnote popovers; `PDF` streams HTTP `206` ranges; text/comic formats render cleanly |
+| `QA-12` | 5-Color Notes & Export | Apply Yellow/Green/Pink/Blue/Orange highlights & underlines, open Book Notes drawer, export | Inline marks persist across reload; drawer cards jump to passage; `docx`, `xlsx`, `md`, and `csv` exports open cleanly |
+| `QA-13` | Cross-User Isolation | Record reading progress, Read flag, and highlights as User A, then inspect same book as `OWNER` | `OWNER` sees zero trace of User A's progress, Read/Archived state, or private annotations |
 
-## 4. Discover, Knowledge Graph, 3D Ming Library, Clipping & Vault
+## 4. Knowledge Graph, 3D Ming Library, Clipping & Encrypted Vault
 
-- [ ] **Independent List Titles (`V5`) & Privacy Guard**: Identical titles across Booklists and Article Collections succeed; `MEMBERS` collections reject private articles.
-- [ ] **Knowledge Graph & 3D Ming Library**: Cross-book concept bridges render with source quotes; all 102 Ming bookcases (3,672 slots), 5 weathers, catalog teleport, and courtyard quote card downloads operate cleanly.
-- [ ] **SSRF-Hardened Clipping & Zero-Plaintext Vault**: Up to 20 HTTPS URLs stream via NDJSON while blocking private IPs; Vault encrypts `<= 100 MB` files in `1 MiB` `AES-256-GCM` chunks under `/var/lib/humite/content/vault` (`humite-data` volume) and locks instantaneously on tab hide or route leave.
+| ID | Area | Procedure | Pass Criteria |
+| --- | --- | --- | --- |
+| `QA-14` | Evidence Graph | Analyze books in `/knowledge-graph` and click a shared concept hub | Force-directed G6 canvas renders cleanly; every node cites a real book `quote` + `locator` and filters matching books |
+| `QA-15` | 3D Ming Library | Visit `/virtual-library`, cycle 5 atmospheres, climb to 2F, inspect a 3D book & draw a Reading Card | Live catalog books populate nanmu shelves; 3D card opens `/reader/:id`; disabling `#advanced` 3D switch hides nav entry |
+| `QA-16` | Offline Web Clipping | Clip an illustrated `HTTPS` article and open `/articles/:id` offline | Clean prose and locally hosted `/api/v1/articles/assets/*` images render instantly with full 5-color highlighting |
+| `QA-17` | Zero-Plaintext Vault | Enroll TOTP, save 10 recovery codes, upload `EPUB/PDF`, inspect disk, and hide browser tab | Server disk holds only `1 MiB` ciphertext chunks; hiding/leaving tab immediately zero-fills keys and re-locks the vault |
+| `QA-18` | Mobile & Bilingual Fit | Test `390×844` portrait viewport across `zh-CN` / `en` and Paper / Night themes | Five-tab bottom bar (`Library/Articles/Discover/Notes/Settings`) docks cleanly with zero horizontal scroll scroll overflow |

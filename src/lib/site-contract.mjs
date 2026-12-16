@@ -41,8 +41,8 @@ export function getModulesForLocale(locale) {
   const isEn = locale === 'en';
   const label = isEn ? 'Self-hosted digital library' : '自托管数字藏书阁';
   const description = isEn
-    ? 'Manage books, read in dual EPUB/PDF engines, roam the 3D Ming library, clip articles, and protect private works on your own server.'
-    : '在自己的服务器管理藏书、双引擎精读、三维书楼漫游、文章剪藏与加密书库。';
+    ? 'Manage 10 ebook & comic formats, read online in a 3-engine paper-toned reader, roam the 3D Ming library, clip web articles, and protect private works in an AES-256-GCM Encrypted Vault.'
+    : '在自己的服务器管理 10 种格式藏书、多引擎纸感精读、三维观文藏阁漫游、网页文章剪藏与端到端加密书库。';
 
   return [
     {
@@ -55,7 +55,7 @@ export function getModulesForLocale(locale) {
       icon: '/humite-assets/humite-logo.svg',
       description,
       summary: description,
-      repo: 'johntao2004/Humite',
+      repo: 'elexvx/Humite',
       tags: isEn
         ? ['Digital Library', '3D Ming Library', 'Articles & Encrypted Vault']
         : ['藏书楼', '观文藏阁', '文章与加密书库'],

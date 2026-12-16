@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1020" viewBox="0 0 1480 1020">
   <rect width="1480" height="1020" fill="#ffffff"/>
   <text x="740.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 3-1  Humite v1.0系统总体 UML 用例图</text>
-  <text x="740.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">UML 2.5 Use Case Diagram · 四级角色泛化继承与八大业务子系统边界（基线 v1.0.0 · 9baa438）</text>
+  <text x="740.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">UML 2.5 Use Case Diagram · 四级角色泛化继承与八大业务子系统边界（基线 v1.0.0 · 015539f）</text>
   <rect x="180" y="84" width="1080" height="900" rx="16" fill="#fafafa" stroke="#334155" stroke-width="2.2"/>
-<text x="720" y="112" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="16" font-weight="700" fill="#0f172a">«system» Humite v1.0自托管数字藏书阁系统边界（基线 v1.0.0 · 9baa438）</text>
+<text x="720" y="112" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="16" font-weight="700" fill="#0f172a">«system» Humite v1.0自托管数字藏书阁系统边界（基线 v1.0.0 · 015539f）</text>
 <circle cx="75" cy="160" r="18" fill="#fff" stroke="#475569" stroke-width="2.5"/>
 <line x1="75" y1="178" x2="75" y2="216" stroke="#475569" stroke-width="2.5"/>
 <line x1="53" y1="192" x2="97" y2="192" stroke="#475569" stroke-width="2.5"/>
@@ -60,8 +60,8 @@
 <rect x="210" y="345" width="500" height="52" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
 <line x1="210" y1="397" x2="710" y2="397" stroke="#0284c7" stroke-width="1.6"/>
 <text x="224" y="366" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Reading &amp; Knowledge</text>
-<text x="224" y="387" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#0c4a6e">P3 双引擎阅读、阅读笔记、书目与学脉图</text>
-<text x="224" y="421" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC09 EPUB（CFI 重排）与 PDF（Range/双栏跨页）双引擎阅读</text>
+<text x="224" y="387" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#0c4a6e">P3 多格式三引擎阅读、笔记、书单与知识图谱</text>
+<text x="224" y="421" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC09 10 种电子书格式与 EPUB/PDF/结构化文本三引擎阅读</text>
 <text x="224" y="443" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC10 跨端同步阅读位置（revision）与每日阅读时长</text>
 <text x="224" y="465" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC11 多色高亮划线、选区批注、书签与单书批注导出</text>
 <text x="224" y="487" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC12 撰写书籍书评、独立长文随笔与管理个人/公开书单</text>
@@ -108,7 +108,7 @@
 <line x1="730" y1="832" x2="1230" y2="832" stroke="#dc2626" stroke-width="1.6"/>
 <text x="744" y="801" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Owner Governance</text>
 <text x="744" y="822" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#7f1d1d">P8 主人专属全局治理与安全策略（仅 OWNER）</text>
-<text x="744" y="856" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC31 在线调整 62 项 RBAC 角色权限矩阵（秒级热生效）</text>
+<text x="744" y="856" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC31 在线调整 64 项 RBAC 角色权限矩阵（秒级热生效）</text>
 <text x="744" y="878" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC32 配置开放注册开关、密码复杂度、会话寿命与禁书区策略</text>
 <text x="744" y="900" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC33 定制站点名称、备案信息、三维书楼开关与 robots.txt</text>
 <text x="744" y="922" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• UC34 配置 SMTP 邮件投递服务与发送连通性测试邮件</text>

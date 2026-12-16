@@ -1,81 +1,92 @@
 ---
-title: System Architecture, UML Class & Sequence Diagrams (Engineering)
-description: "Humite v1.0.0 engineering architecture reference: container deployment topology, UML use cases, 71-table domain model, Spring Security + HumiteLocaleFilter pipeline, upload/file-ops/vault sequence diagrams, reader swimlane, and state machines."
+title: System Architecture, UML Class & Sequence Diagrams
+description: "Humite v1.0.0 (015539f) engineering architecture specification: single-image dual-profile container topology, UML use cases, 74-table domain model, Spring Security & locale filter chain, upload/file-op/vault sequences, 3-engine reader swimlane, and state machines."
 ---
 
-This **Engineering Reference** consolidates the internal architecture, UML class/ER models, sequence diagrams, swimlanes, and state machines of Humite `v1.0.0` (`9baa438` plus incremental `V9`–`V11` bilingual, system-update, and Login 2FA migrations). For step-by-step usage guides, see the [User Guides](overview.md).
+This engineering reference documents the modular-monolith architecture, container runtime topology, domain invariants, and UML interaction contracts of **Humite `v1.0.0` (`elexvx/Humite`, commit `015539f`)**. For everyday feature walkthroughs, see [Meet Humite (User Guide)](overview.md).
 
-## 1. Runtime Stack & Dual-Profile Container Topology
+## 1. Stack & Single-Image Dual-Profile Runtime Topology
 
-Humite runs as a **same-origin SPA + single-image dual-profile Spring Boot backend + PostgreSQL 18 persistence** stack:
+Humite combines a **same-origin SPA frontend**, a **single container image split into `api` and `worker` Spring profiles**, and **PostgreSQL 18 transactional state**:
 
-- **Frontend (`apps/web`)**: React `19`, TypeScript, Vite `8`, TanStack Query, `zh-CN / en` i18n dictionaries, embedded Three.js 3D Ming Library (`观文藏阁`), and Web Crypto API (`AES-256-GCM` / `HKDF-SHA256` chunk encryption). Built static assets are served from the same origin by the backend container, eliminating CORS exposure.
-- **Backend (`apps/server`)**: Java `21`, Spring Boot `4.1.0`, Spring Security `6`, Spring Session JDBC, jOOQ, Flyway, Spring Batch, Maven Checkstyle `10.26`, OpenAPI 3.1 client generation, and Actuator probes across **228 Java source files** and **47 `*Controller` classes** (**46** REST controllers exposing **204 HTTP routes** + `SpaForwardController` forwarding **43 SPA routes**).
-- **Process Split (`api` vs. `worker`)**:
-  - **`app` (`SPRING_PROFILES_ACTIVE=api`)**: Serves static assets, REST/NDJSON endpoints, HTTP `Range` streaming, authentication, locale resolution, and preview tokens.
-  - **`worker` (`SPRING_PROFILES_ACTIVE=worker`)**: Headless background processor executing upload inspection, cover extraction, leased file transactions, 30-day Recycle Bin purges, and storage health scans, sharing the same UTF-8 `HumiteMessages` resource bundles for localized task diagnostics.
+- **Frontend (`apps/web`, 302 TS/TSX source files + 189 test files)**:
+  - Core runtime: **React `19.2.8`**, **TypeScript**, **Vite `8.2.1`** (Rolldown chunking), **Ant Design `6.6.2`**, and **TanStack Query `5.101.4`**.
+  - Specialized engines: **`epubjs 0.3.93`** (reflowable CFI pagination/scrolling for EPUBs, clipped articles, and decrypted Vault books), **`pdfjs-dist 6.2.108`** (byte-range canvas pagination & text selection), **`DocumentTextReader`** (structured online reading for `MOBI/AZW/AZW3/KFX/FB2/TXT/CBZ/DJVU`), **`Tiptap 3.32.2`** (Markdown essay editor), **`@ant-design/graphs 2.1.1` / G6** (force-directed Knowledge Graph), **`Three.js 0.185.1`** (embedded 3D Ming Library sub-application), and browser **WebCrypto API** (`AES-256-GCM` + `HKDF-SHA256`).
+  - Same-origin packaging: Production static bundles are embedded directly into the Spring Boot artifact, eliminating CORS preflight overhead and third-party cookie restrictions.
+- **Backend (`apps/server`, 279 Java source files + 194 test files)**:
+  - Core runtime: **Java `21` (LTS)**, **Spring Boot `4.1.0`**, **Spring Security**, **Spring Session JDBC**, **jOOQ `3.21.5`**, **Flyway `12.4.0`** (14 migrations `V1`–`V15`), and **Spring Batch**.
+  - Document & crypto libraries: **Apache PDFBox `3.0.5`**, **Apache POI `5.5.1`** (`.docx`/`.xlsx` annotation exports), **Apache Batik `1.20`**, **BouncyCastle `1.85.2`**, enforced by **zero-violation Maven Checkstyle**.
+  - HTTP surface: **42 `*Controller` classes** (41 REST controllers under `/api/v1` exposing **221 OpenAPI 3.1 operations across 175 paths** + `SpaForwardController` forwarding **39 SPA routes**) backed by RFC 9457 `ApiExceptionHandler`.
+- **Dual-Profile Process Split (`ghcr.io/elexvx/humite:latest`)**:
+  - **`app` (`SPRING_PROFILES_ACTIVE=api`)**: Serves port `8080`, handling interactive REST/NDJSON endpoints, HTTP `206` byte-range streaming, session/2FA auth, and SPA deep-link forwarding.
+  - **`worker` (`SPRING_PROFILES_ACTIVE=worker`)**: Exposes zero network ports; executes async upload inspection across 10 formats, cover rendering, ZIP library import/export, server directory scans, lease-locked physical file mutations, and scheduled retention cleanup.
 
-![Humite System Component & Docker Deployment Topology](/humite-assets/diagrams/deployment-topology.svg)
+![Humite Component & Docker Deployment Topology Diagram](/humite-assets/diagrams/deployment-topology.svg)
 
-## 2. Role Hierarchy & Subsystem Boundaries (UML Use Case Diagram)
+## 2. Four-Tier Role Hierarchy & Subsystem Boundaries (UML Use Cases)
 
-Access subjects follow a four-tier hierarchy—`ANONYMOUS` → `MEMBER` → `ADMIN` → `OWNER`—governed by `apps/server/src/main/resources/role-permissions.json` and `role_permission_policy` across **62 permission codes**.
+Access principals progress through four tiers—`GUEST` → `MEMBER` → `ADMIN` → `OWNER`—governed by **64 granular permission codes** defined in `role-permissions.json` and persisted in `role_permission_policy`.
 
-![Humite System UML Use Case Diagram](/humite-assets/diagrams/use-cases.svg)
+![Humite System-Wide UML Use Case Diagram](/humite-assets/diagrams/use-cases.svg)
 
-Core isolation invariants:
-1. **Strict Account Isolation**: `reading_positions`, `reading_time_daily`, `annotations`, private `articles` / `book_reviews` / `article_posts`, and `personal_vault` / `vault_objects` enforce `user_id` predicates at the SQL layer—neither `ADMIN` nor `OWNER` has cross-account read endpoints.
-2. **Explicit Public Allowlist**: Unauthenticated visitors can only read books listed in `display_catalog_entries` and booklists with `visibility = 'PUBLIC'`.
+Core domain invariants:
+1. **Query-Layer Private Data Isolation**: `reading_positions`, `reading_time_daily`, `user_book_states`, `annotations`, private `articles` / `reading_posts`, and `personal_vault` / `vault_objects` / `vault_chunks` always bind SQL predicates to the authenticated `user_id`—no admin cross-user read endpoint exists.
+2. **Explicit Public Showcase Allowlist**: Unauthenticated visitors can only read books listed in `display_catalog_entries` and `PUBLIC` booklists/articles.
+3. **Immutable Owner Supremacy**: `OWNER` permanently retains all 64 permissions plus exclusive guards for role matrix editing, role promotion/demotion, site branding & SMTP mail, Recycle Bin permanent purge, and `advanced_settings`.
 
-## 3. Domain Model & 71-Table Entity Relationships (UML Class / ER Diagram)
+## 3. Core Domain Model & 74-Table Relational Schema (UML Class / ER)
 
-![Humite Domain Class & 71-Table ER Panorama](/humite-assets/diagrams/domain-model.svg)
+Domain aggregates span catalog holdings, multi-format upload staging, batch ZIP transfer, lease-locked file transactions, annotations, web clipping, evidence-backed knowledge graphs, auth auditing, self-updates, and personal vaults across **74 PostgreSQL application & framework tables** (75 tables in `public` including `flyway_schema_history`):
 
-Key consistency mechanisms:
-- **Global Catalog Revision (`catalog_state` + `humite_bump_catalog_revision()`)**: Monotonically increments whenever catalog rows mutate, driving deterministic client cache invalidation.
-- **Decoupled List Title Uniqueness (`V5`)**: `reading_list_title_key()` and `check_reading_list_title()` enforce normalized per-owner title uniqueness independently on `booklists` and `article_collections`.
-- **Optimistic Concurrency (`revision`)**: Policy tables (`security_settings`, `role_permission_policy`, `site_settings`, `ai_settings`, `vault_policy`) and book metadata updates reject stale writes with `409 Conflict`.
+![Humite Core Domain Model & 74-Table Entity Relationship Diagram](/humite-assets/diagrams/domain-model.svg)
 
-## 4. Spring Security, Locale Resolution & Layered Authorization Pipeline
+Database consistency primitives:
+- **Global Catalog Revision Trigger (`catalog_state` + `humite_bump_catalog_revision()`)**: Monotonically increments revision counters whenever shelf-visible records mutate, invalidating client and 3D Ming Library caches cleanly.
+- **Atomic Content Claim (`humite_claim_book_content()`) & NFKC Normalization (`humite_normalized_term_name()`, `V15`)**: Prevents orphan content objects under concurrent uploads and deduplicates authors, tags, and knowledge terms across Unicode width/case variants.
+- **Optimistic Concurrency Control (`revision` column)**: Every singleton policy table (`security_settings`, `role_permission_policy`, `site_settings`, `ai_settings`, `vault_policy`, `advanced_settings`) rejects stale writes with `409 Conflict`.
 
-![Humite Security Filter Chain, CSRF, and Layered Authorization](/humite-assets/diagrams/security-chain.svg)
+## 4. Spring Security Filter Chain, Locale Resolution & Multi-Tier Auth
 
-1. **Request Correlation & Localized RFC 9457 Boundary**: Assigns `X-Request-ID`, writes `X-Robots-Tag` and same-origin `CSP`, and normalizes security/domain exceptions via `SecurityProblemWriter` and `ApiExceptionHandler` into localized `application/problem+json` responses with stable error codes.
-2. **Spring Session JDBC & `HumiteLocaleFilter`**:
-   - Hydrates `HUMITE_SESSION` (`HttpOnly`, `SameSite=Strict`, `Max-Age=30d`, plus `Secure` when `HUMITE_COOKIE_SECURE=true`) from `spring_session`, enforcing `session_revocation` and `max_session_minutes` (`5–43200` min) via `SessionLifetimeFilter`.
-   - `HumiteLocaleFilter` runs immediately after `SecurityContextHolderFilter`, resolving request locale via `RequestLocaleResolver` in strict order: **authenticated `app_users.preferred_language` > `X-Humite-Locale` header > `Accept-Language` quality weights > `site_settings.default_language` > `zh-CN`**.
-3. **Forced Password Change & Double-Submit Cookie CSRF**: `MustChangePasswordFilter` confines temporary-password sessions prior to `CsrfFilter`; `CookieCsrfTokenRepository` pairs the readable `XSRF-TOKEN` cookie against the required `X-XSRF-TOKEN` header on mutating calls.
-4. **Initialization & Login 2FA Gate (`V11`)**: `InitializationRequiredFilter` returns `503` on non-setup APIs prior to `OWNER` bootstrap; when `login_two_factor_enabled = true`, post-password logins stay in a challenge state until `/api/v1/auth/login/two-factor/verify` (or `/enrollment` → `/confirm`) succeeds.
-5. **Route RBAC (`RolePermissionFilter` + `ApiPermissionPolicy`)**: Enforces role ceilings and 62 granular permission codes with prerequisite page-grant checks.
-6. **Independent Encrypted Vault 2FA Window**: Enforces a 5-minute sliding server verification window on `/api/v1/vault/**` (renewed every 60s, cleared immediately on `/lock`).
+Every HTTP request entering `app` traverses an ordered security and localization pipeline:
 
-## 5. Core Sequence & Swimlane Diagrams
+![Humite API Security Filter Chain, Session, CSRF & Multi-Tier Authorization](/humite-assets/diagrams/security-chain.svg)
 
-### Streaming Upload, SHA-256 Precheck & Commit Sequence
+1. **Request Tracing, Dynamic Robots & CSP**: Attaches `X-Request-ID` / MDC `traceId`, emits `X-Robots-Tag` according to `site_settings.allow_indexing`, and enforces strict same-origin CSP (`frame-ancestors 'self'` scoped to `/assets/ming-library/**`).
+2. **Spring Session JDBC & 5-Stage Locale Resolution (`HumiteLocaleFilter`)**:
+   - Restores `HUMITE_SESSION` (`HttpOnly`, `SameSite=Strict`) from `spring_session`, enforcing `session_revocation` and `security_settings.max_session_minutes`.
+   - Resolves request locale strictly in priority order: **authenticated `app_users.preferred_language` > `X-Humite-Locale` header > `Accept-Language` > `site_settings.default_language` > `zh-CN` fallback**, localizing all domain messages and RFC 9457 `ProblemDetail` payloads.
+3. **Forced Password Rotation & Double-Submit Cookie CSRF**: `MustChangePasswordFilter` isolates temporary-password sessions to `/change-password`, while mutating requests must match `XSRF-TOKEN` via `X-XSRF-TOKEN`.
+4. **Setup Gate & Login 2FA Challenge**: Blocks non-setup routes with `503` before Owner creation, and holds password-verified logins in a restricted challenge session when `login_two_factor_enabled = true` until TOTP/recovery verification succeeds.
+5. **64-Code Dynamic RBAC Filter & 5-Minute Vault Window**: `RolePermissionFilter` checks action codes plus parent page dependencies in real time; `/api/v1/vault/**` additionally enforces a 5-minute sliding TOTP unlock lease.
 
-![Streaming Upload, Duplicate Precheck, Inspection, and Commit Sequence](/humite-assets/diagrams/upload-sequence.svg)
+## 5. Core Workflow UML Sequence & Swimlane Diagrams
 
-### Controlled File Transactions (5m Preview Fingerprint Lock & 30s Leases)
+### 1. Multi-Format Streaming Upload, SHA-256 Precheck & Enrichment
 
-Physical renames (`RENAME`), metadata writebacks (`WRITE_METADATA`), Recycle Bin moves (`TRASH`), restores (`RESTORE`), and purges (`PURGE`) execute under a strict two-phase protocol:
-- **Phase 1 (`POST /api/v1/file-operations/preview`)**: Snapshots file path, byte size, mtime, SHA-256 hash, target collisions, and active `file_leases`, issuing a **5-minute** `file_operation_previews` token.
-- **Phase 2 (`POST /api/v1/file-operations`)**: Worker acquires an exclusive 30-second heartbeat lease, re-verifies on-disk SHA-256 parity against the preview snapshot, executes atomic move/writeback, and records rollback metadata in `.humite-versions` / `.humite-trash` (**30-day** retention).
+Browsers precheck file size and SHA-256 via `/api/v1/book-uploads/precheck`, stream bytes through `/tmp/humite` into `.humite-staging`, advance through `RECEIVING` → `INSPECTING` → `ENRICHING` → `READY_FOR_REVIEW` on the `worker`, optionally match Open Library / Wikidata / 8 AI providers, and commit atomically (`SUCCEEDED`):
 
-![Controlled File Transactions & Recycle Bin Sequence](/humite-assets/diagrams/file-ops-sequence.svg)
+![Streaming Upload, Deduplication Precheck, Async Parsing & Commit Sequence Diagram](/humite-assets/diagrams/upload-sequence.svg)
 
-### Encrypted Vault Envelope Unsealing & 1 MiB AES-256-GCM Chunking
+### 2. Controlled Physical File Transactions & Two-Phase Preview Leases
 
-![Encrypted Vault 2FA, Key Envelope, and Browser Chunk Encryption Sequence](/humite-assets/diagrams/vault-sequence.svg)
+Physical disk mutations (`RENAME`, `WRITE_METADATA`, `TRASH`, `RESTORE`, `PURGE`) require a **two-phase preview token**: `/api/v1/file-operations/preview` snapshots file fingerprints and checks active `file_leases` (5-minute TTL), after which `worker` acquires an exclusive lease, verifies zero fingerprint drift, writes rollback copies to `.humite-versions` or `.humite-trash`, and commits atomically:
 
-- Server wraps per-user 32-byte vault master keys with `HUMITE_TWO_FACTOR_ENCRYPTION_KEY` (AES-GCM with `user_id` AAD) via `VaultKeyCipher` and unseals them only inside an active TOTP or **10-code** 32-hex recovery-code window (stored as `SHA-256(userId + ":" + code)` hashes in `two_factor_recovery_codes`).
-- Browser derives per-file keys via `HKDF-SHA256`, encrypts files (`<= 100 MB`) in **`1 MiB` `AES-256-GCM` chunks** published via atomic hard links under `/var/lib/humite/content/vault/<userId>/`, and zero-fills `Uint8Array` buffers immediately on lock, tab hide, or route leave.
+![Controlled File Transaction Preview Lease, Metadata Write-Back & Recycle Bin Sequence](/humite-assets/diagrams/file-ops-sequence.svg)
 
-### Dual-Engine Reader & Isolated Annotations Swimlane
+### 3. Encrypted Vault TOTP Verification, Key Envelope Unsealing & 1 MiB Chunk Crypto
 
-![Dual-Engine Reader & Account-Isolated Annotations Swimlane](/humite-assets/diagrams/reader-swimlane.svg)
+`VaultKeyCipher` seals each user's 32-byte master key under `HUMITE_TWO_FACTOR_ENCRYPTION_KEY` with `user_id` as AAD, returning unsealed key bytes (`Cache-Control: no-store`) only inside a verified 5-minute TOTP window. Browser WebCrypto derives per-file keys via `HKDF-SHA256`, encrypts `1 MiB` chunks with `AES-256-GCM`, and zero-fills memory immediately on tab hide, route exit, or manual lock:
 
-## 6. Core Lifecycle State Machines
+![Encrypted Vault TOTP Verification, Key Envelope & 1 MiB AES-256-GCM Chunk Sequence](/humite-assets/diagrams/vault-sequence.svg)
 
-![BookUpload, FileOperation/RecycleBin, and 2FA Session State Machines](/humite-assets/diagrams/state-machines.svg)
+### 4. Three-Engine Multi-Format Reader & Account-Isolated Annotations Swimlane
 
-Continue to [Database Schema (71 Tables), Storage Layout & SPA Routes (43)](data-and-routes.md) for table-by-table definitions.
+![Three-Engine Multi-Format Reader & Account-Isolated Annotations Swimlane Diagram](/humite-assets/diagrams/reader-swimlane.svg)
+
+## 6. Core Aggregate Lifecycle State Machines
+
+The state machine diagram below specifies legal transitions and timeout recovery paths for **`BookUpload` (`RECEIVING` → `INSPECTING` → `ENRICHING` → `READY_FOR_REVIEW` → `COMMITTING` → `SUCCEEDED`)**, **Controlled File Operations / Recycle Bin entries**, and **Two-Factor / Encrypted Vault sessions**:
+
+![Core Domain Aggregate Lifecycle UML State Machine Diagram](/humite-assets/diagrams/state-machines.svg)
+
+Continue to the complete relational schema dictionary, filesystem layout, and SPA route table: [Database Schema (74 Tables), Storage Layout & Frontend Routes](data-and-routes.md).

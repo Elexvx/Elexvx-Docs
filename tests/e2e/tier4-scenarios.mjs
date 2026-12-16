@@ -219,7 +219,10 @@ export const tier4Tests = [
       );
       await page.evaluate(() => {
         const items = Array.from(document.querySelectorAll('[role="dialog"] [role="option"]'));
-        const target = items.find(el => (el.id || '').includes('api-endpoints') || /endpoints/i.test(el.textContent || '')) || items[0];
+        const target =
+          items.find(el => (el.id || '').includes('api-endpoints')) ||
+          items.find(el => /endpoints/i.test(el.textContent || '')) ||
+          items[0];
         target.click();
       });
       await page.waitForFunction(
@@ -451,7 +454,7 @@ export const tier4Tests = [
     id: 'T4-6',
     tier: 4,
     feature: 'F1/F4 Scenario 6: Static Export & Hosting Compliance Audit',
-    name: 'pnpm check exits 0, .openai/hosting.json aligns with dist/, sitemap has 50 URLs, robots.txt valid, no llms*.txt',
+    name: 'pnpm check exits 0, .openai/hosting.json aligns with dist/, sitemap has 44 URLs, robots.txt valid, no llms*.txt',
     timeoutMs: 60000,
     fn: async () => {
       const hosting = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, '.openai', 'hosting.json'), 'utf8'));
@@ -466,7 +469,7 @@ export const tier4Tests = [
 
       const sitemap = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'sitemap.xml'), 'utf8');
       const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map(m => m[1].trim());
-      assertEqual(locs.length, SITEMAP_ROUTES.length, 'dist/sitemap.xml URL count must be 50');
+      assertEqual(locs.length, SITEMAP_ROUTES.length, 'dist/sitemap.xml URL count must be 44');
 
       const robots = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'robots.txt'), 'utf8');
       assertIncludes(robots, `${SITE_ORIGIN}/sitemap.xml`, 'dist/robots.txt must reference sitemap.xml');

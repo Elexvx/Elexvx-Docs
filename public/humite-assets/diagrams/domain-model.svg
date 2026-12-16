@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1080" viewBox="0 0 1540 1080">
   <rect width="1540" height="1080" fill="#ffffff"/>
-  <text x="770.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 5-2  Humite v1.0核心领域模型类图与 71 表物理实体关系全景</text>
-  <text x="770.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">UML 2.5 Domain Class &amp; ER Diagram · 覆盖权限、馆藏、受控文件事务、阅读批注、文章文章合集与加密书库加密（基线 v1.0.0 · 9baa438）</text>
+  <text x="770.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 5-2  Humite v1.0核心领域模型类图与 74 表物理实体关系全景</text>
+  <text x="770.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">UML 2.5 Domain Class &amp; ER Diagram · 覆盖权限、馆藏、受控文件事务、阅读批注、文章合集、整馆导入导出与加密书库（基线 v1.0.0 · 015539f）</text>
   <rect x="30" y="96" width="350" height="215" rx="12" fill="#fff" stroke="#dc2626" stroke-width="2.2"/>
 <rect x="30" y="96" width="350" height="52" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
 <line x1="30" y1="148" x2="380" y2="148" stroke="#dc2626" stroke-width="1.6"/>
@@ -9,7 +9,7 @@
 <text x="44" y="138" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#991b1b">RolePermissionPolicy（角色权限策略）</text>
 <text x="44" y="172" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• id: smallint = 1 «PK»</text>
 <text x="44" y="194" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• revision: bigint（乐观锁版本）</text>
-<text x="44" y="216" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• grants: jsonb（62 项权限矩阵）</text>
+<text x="44" y="216" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• grants: jsonb（64 项权限矩阵）</text>
 <text x="44" y="238" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• updated_by: uuid «FK»</text>
 <text x="44" y="260" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• OWNER 恒满权；实时校验前置依赖 requires</text>
 <rect x="30" y="335" width="350" height="230" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2.2"/>
@@ -60,7 +60,7 @@
 <text x="424" y="377" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#065f46">BookUpload（书籍流式上传暂存单）</text>
 <text x="424" y="411" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• id: uuid «PK», uploader_id: uuid «FK»</text>
 <text x="424" y="433" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• sha256: char(64)（上传预检去重指纹）</text>
-<text x="424" y="455" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• status: CREATED..UPLOADING..READY..COMMITTED</text>
+<text x="424" y="455" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• status: RECEIVING..INSPECTING..ENRICHING..READY_FOR_REVIEW..SUCCEEDED</text>
 <text x="424" y="477" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• draft_metadata: jsonb, cover_source: enum</text>
 <text x="424" y="499" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• expires_at: timestamptz（默认保留 24h）</text>
 <text x="424" y="521" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 支持在线书源匹配与 AI 匹配校对后原子入库</text>

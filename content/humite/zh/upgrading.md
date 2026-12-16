@@ -1,51 +1,61 @@
 ---
-title: 升级引擎原理与历史版本兼容（研发文档）
-description: Humite v1.0.0 研发升级规范：详解 SystemUpdateService 在线版本检测、应用内升级作业状态机、Flyway 自动迁移回滚边界以及旧版 Silvae 资产的无损兼容机制。
+title: 版本升级与数据库自动迁移
+description: Humite（书林）平滑升级指南：详解基于 docker-socket-proxy 最小权限边车的网页内一键自更新、命令行标准滚动升级、飞牛 fnOS 应用升级与 Flyway 前向兼容迁移约定。
 ---
 
-本页属于**研发文档**，深入说明 Humite `v1.0.0` 新增的**在线更新检测与升级编排子系统（`updates` 包）**、数据库平滑演进策略及历史遗留 `Silvae` 部署环境的兼容契约。日常操作步骤可参阅用户文档中的[日常备份、搬家恢复与版本升级](operations.md)。
+Humite 从架构设计上遵循 **「拉取新镜像即自动完成数据库无损演进」** 的零手工 SQL 升级准则。你可以选择**网页后台一键升级**或**终端命令行升级**两种方式。
 
-## 一、在线版本检测与升级编排架构（`V10`）
+## 一、推荐方式：基于 `docker-socket-proxy` 的网页内一键升级
 
-自 `V10__system_updates.sql` 起，后端引入 `SystemUpdateController`、`system_update_state` 与 `system_upgrade_jobs`，实现运行环境自感知的版本生命周期管理：
+直接将宿主机的 `/var/run/docker.sock` 裸挂载给业务容器在安全审计上等同于授予宿主机 root 权限。为此，Humite `v1.0.0` 提供了 **`docker/compose.socket-proxy.yaml`** 最小权限边车方案：
 
-### 1. 运行环境探知与更新渠道策略
-- **运行态自动识别**：服务端启动时自动判定当前处于 `DOCKER` 容器运行态还是 `LOCAL` 宿主机进程运行态，并在 `/api/v1/system-updates/status` 中返回 `runtime` 标识及是否具备宿主机自动升级执行条件。
-- **双渠道版本解析**：
-  - `STABLE`（仅正式版）：过滤掉带有 `prerelease = true` 标记的 GitHub Releases，仅比对语义化正式发行标签。
-  - `PRERELEASE`（包含预发布版）：纳入 RC / Beta 等预发布标签。
-- **后台周期轮询与限流容错**：支持 `1–168` 小时可配置自动巡检间隔；对上游接口的异常状态细分为 `UP_TO_DATE`、`UPDATE_AVAILABLE`、`RATE_LIMITED`（附带限流重置时间预测）、`TIMEOUT`、`UNAVAILABLE` 与 `INVALID_RESPONSE`，绝不因外网不可达阻塞主业务线程。
-- **顶栏横幅与红点联动**：当检测到高于当前运行版本且未被管理员调用 `POST /api/v1/system-updates/dismiss` 忽略的目标版本时，前端向 `OWNER` / `ADMIN` 展示 `AdminUpdateBanner` 并在头像菜单「管理设置」旁渲染 `.bk-update-dot` 提示点。
+### 1. 开启安全自更新边车
 
-### 2. 升级作业状态机（`system_upgrade_jobs`）
-当环境满足受控应用内升级条件且管理员触发 `POST /api/v1/system-updates/upgrade` 时，后台创建唯一活跃升级作业并按以下状态流转：
+在宿主机执行一次：
 
-1. `PENDING`：作业入库排队，写入起始版本 `from_version` 与目标版本 `to_version`。
-2. `CHECKING`：校验磁盘空间、升级执行器权限及无活跃高危写文件锁。
-3. `PULLING`：拉取目标发行版制品或镜像层。
-4. `APPLYING`：替换或预备新版运行制品。
-5. `RESTARTING`：触发服务优雅停机与新进程拉起；此时前端进入自动重连轮询态，待 `/actuator/health/readiness` 重新返回 `200` 且版本号跃迁后提示刷新页面。
-6. `SUCCEEDED` / `FAILED` / `BLOCKED`：终态落库审计；在标准隔离 Docker 容器（未挂载宿主机 Docker Socket 或外部受管升级器）中，系统安全判定为受限模式，直接在前端渲染无损手动升级命令供一键复制执行。
+```bash
+bash docker/deploy.sh --self-update-proxy
+```
 
-## 二、Docker Compose 生产滚动升级与回滚规程
+该模式会启动一个只读受限的 `socket-proxy` 边车容器，仅向内部网络白名单放行容器查询、镜像拉取与自身服务重建所需的最小 Docker Engine API，严格拦截宿主机特权容器挂载与跨栈操作。
 
-### 1. 标准升级执行顺序
-1. **升级前一致性快照**：执行 `pg_dump -Fc` 备份 `postgres` 数据库，并归档 `humite-data` 卷与 `.env`。
-2. **拉取新版镜像并重建计算容器**：
-   ```bash
-   docker compose pull app worker
-   docker compose up -d app worker
-   ```
-3. **启动期 Flyway 自动演进**：`app` 容器启动时自动获取 PostgreSQL 咨询锁（Advisory Lock），按版本号顺序执行尚未应用的 `V*__*.sql` 迁移脚本，校验历史脚本 Checksum 无误后释放锁并开放 `readiness` 探针。
+### 2. 在网页后台检查并触发升级
 
-### 2. 升级异常回滚红线
-- **代码层回滚（无新增破坏性 Schema 变更时）**：可将镜像标签固定回上一稳定版本（例如 `ghcr.io/johntao2004/humite:v1.0.0`）重启 `app` 与 `worker`。
-- **包含新增 Flyway 版本时的回滚**：由于 Flyway 社区版采用前向演进（Forward-only）模型，若新版已写入新的 `flyway_schema_history` 记录，严禁直接用旧版二进制强行连回已升版数据库——必须同步使用升级前生成的 `pg_dump` 备份与 `humite-data` 归档执行配对恢复。
+1. 使用管理员或站点所有者账号进入 **「管理设置 → 系统更新 → 系统更新（`#system/updates`）」**。
+2. 点击右上角 **「检查更新」**（或等待后台按 `1–168` 小时周期自动轮询 `elexvx/Humite` GitHub Releases）。
+3. 当检测到新版本时，确认近期已完成 [三要素热备份](operations.md) 后点击一键更新：后台会记录 `system_update_jobs` 审计流水，先完整拉取新镜像（默认超时 `15m`），再协调重建 `app` 与 `worker` 容器。
 
-## 三、旧版 `Silvae` 历史部署兼容说明
+## 二、命令行标准升级流程
 
-Humite 在品牌重命名与 `v1.0.0` 架构收敛过程中，保留了对早期 `Silvae` 历史数据的向后兼容能力：
+若你采用默认零 Socket 隔离模式运行（`bash docker/deploy.sh`），在宿主机终端执行以下三步即可完成升级：
 
-- **内部受管隐藏目录**：新写入统一使用书库根目录下的 `.humite-trash`、`.humite-staging`、`.humite-versions`、`.humite-cache` 与 `.humite-assets`；`InternalPaths` 同时保留对历史 `.silvae-*` 同名隐藏目录的只读引用与扫描避让，不会把历史隔离区文件误当新书重复入库。
-- **加密书库旧版密钥信封在线迁移（`POST /api/v1/vault/key/migrate`）**：若老用户曾使用旧版 KDF 参数封装个人保险箱密钥，首次在 `v1.0.0` 验证解锁时可无缝调用信封迁移端点升级至当前加密套件，无需重传底层密文分块。
-- **移除 Google Books 后的平滑降级（`V6`）**：旧库升级经过 `V6__remove_google_books_metadata_provider.sql` 时会自动清理废弃的 `GOOGLE_BOOKS` 配置行与历史缓存，外部书源自动收敛为无需商业配额密钥即可稳定使用的 `OPEN_LIBRARY` 与 `WIKIDATA`。
+```bash
+cd Humite
+
+# 1. 升级前先导出一份数据库快照作为回滚保底
+docker compose exec -T postgres sh -c 'pg_dump -U "${POSTGRES_USER:-humite}" -Fc "${POSTGRES_DB:-humite}"' > "./humite-pre-upgrade-$(date +%Y%m%d).dump"
+
+# 2. 拉取最新仓库脚本与最新官方镜像（ghcr.io/elexvx/humite:latest）
+git pull --ff-only
+docker compose pull app worker
+
+# 3. 平滑滚动重启并等待就绪探针恢复 UP
+bash docker/deploy.sh
+```
+
+若需要锁定特定发行版本号（例如固定运行 `v1.0.0` 而不随 `latest` 浮动），只需在 `.env` 中指定：
+
+```dotenv
+HUMITE_IMAGE=ghcr.io/elexvx/humite:1.0.0
+```
+
+## 三、飞牛 fnOS（`.fpk`）版本升级
+
+在飞牛私有云 fnOS 上，下载新版 `humite-v<版本号>.fpk`（或执行 `bash scripts/build-fpk.sh <版本号>` 本地构建），在 **「飞牛应用中心 → 手动安装」** 上传新版安装包覆盖升级即可——原有的 PostgreSQL 数据卷、主书库文件夹与 `/var/lib/humite/keys` 双加密密钥均会被完整保留。
+
+## 四、Flyway 自动迁移机制与回滚注意事项
+
+1. **自动排他锁迁移**：新容器启动时，Flyway `12.4.0` 会在 PostgreSQL advisory lock 保护下对比 `flyway_schema_history` 表，仅顺序执行尚未应用的新增量脚本（例如 `V12` → `V15`），`app` 与 `worker` 并发启动也不会冲突。
+2. **严禁跨大版本直接降级镜像**：Flyway 采用严格前向迁移（Forward-only）模型。如果未来从更高版本退回旧版镜像，必须配合恢复第 1 步备份的 `humite-pre-upgrade.dump` 数据库快照，避免旧版代码读取新版表结构报错。
+
+下一章面向参与代码贡献与本地调试的开发者：[本地源码构建、架构门禁与开发指南](development.md)。

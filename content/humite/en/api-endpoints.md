@@ -1,501 +1,306 @@
 ---
-title: Full HTTP Endpoints Inventory (Engineering)
-description: Static inventory of all 46 business controllers, 204 HTTP API endpoints, and 43 SPA forward routes extracted from Humite v1.0.0 (commit 9baa438).
+title: API Endpoints Reference (221 OpenAPI Operations)
+description: Complete catalog of all 221 HTTP operations across 175 paths and 19 OpenAPI 3.1 tags in Humite v1.0.0 (015539f), generated directly from docs/openapi/humite-api.yaml.
 ---
 
-This **Engineering Reference** is statically extracted from the Humite `v1.0.0` (`9baa438`) backend source tree, covering **46 REST controllers (204 HTTP routes)** and **43 `SpaForwardController` frontend deep-link forwarders**.
+Generated directly from the authoritative [`humite-api.yaml`](/humite-assets/openapi/humite-api.yaml) contract in **`elexvx/Humite` `v1.0.0` (`015539f`)**, this reference indexes all **221 OpenAPI operations across 175 HTTP paths and 19 domain tags** (plus `SpaForwardController` handling 39 client SPA GET routes).
 
-![Humite HTTP API Panorama](/humite-assets/diagrams/api-panorama.svg)
+## Authentication, Sessions, Recovery & 2FA (`Auth` · 39)
 
-## Global Protocol Conventions
-
-- **Session & CSRF Protection**: Requests authenticate via same-origin `HttpOnly` session cookies; mutating `POST` / `PUT` / `PATCH` / `DELETE` calls require the `X-XSRF-TOKEN` header matching the `XSRF-TOKEN` cookie.
-- **Layered Authorization**: Endpoints marked `Session / SecurityConfig` are governed by `SecurityConfig` filter rules and `RolePermissionService` fine-grained permission checks (62 permission codes); admin endpoints additionally enforce method-level `@PreAuthorize` expressions.
-- **Error Contract**: Failures return RFC 9457 `application/problem+json` payloads with `X-Request-ID` correlation headers.
-- **Machine-Readable Spec**: Download `/humite-assets/openapi/humite-api.yaml`.
-
-## Business Controller Endpoints (46 Controllers · 204 Routes)
-
-### `AiAssistanceController` · AI Services & Assistance
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `POST` | `/api/v1/ai/assistance` | `assist()` | `Session / SecurityConfig` |
+| 1 | `GET` | `/auth/csrf` | getCsrf (`getCsrf`) |
+| 2 | `POST` | `/auth/login` | login (`login`) |
+| 3 | `POST` | `/auth/login/two-factor/cancel` | 取消当前待验证登录会话并清除会话状态 (`cancelLoginTwoFactor`) |
+| 4 | `POST` | `/auth/login/two-factor/confirm` | 验证 6 位动态验证码完成首次绑定并完成登录 (`confirmLoginTwoFactorEnrollment`) |
+| 5 | `POST` | `/auth/login/two-factor/enrollment` | 为尚未绑定身份验证器的待验证登录会话生成 TOTP 绑定二维码资料 (`beginLoginTwoFactorEnrollment`) |
+| 6 | `POST` | `/auth/login/two-factor/verify` | 使用动态验证码或一次性备用验证码完成待验证登录会话并建立已认证会话 (`verifyLoginTwoFactor`) |
+| 7 | `POST` | `/auth/logout` | logout (`logout`) |
+| 8 | `PUT` | `/auth/password` | changePassword (`changePassword`) |
+| 9 | `GET` | `/auth/password-policy` | getPasswordPolicy (`getPasswordPolicy`) |
+| 10 | `GET` | `/auth/permissions` | getEffectivePermissions (`getEffectivePermissions`) |
+| 11 | `PUT` | `/auth/preferences` | 更新当前登录用户的个人语言偏好 (`updatePreferences`) |
+| 12 | `PUT` | `/auth/profile` | 修改当前账户用户名和显示名称 (`updateAuthProfile`) |
+| 13 | `GET` | `/auth/recovery-email` | getRecoveryEmail (`getRecoveryEmail`) |
+| 14 | `POST` | `/auth/recovery-email` | bindRecoveryEmail (`bindRecoveryEmail`) |
+| 15 | `GET` | `/auth/recovery/options` | 查询当前实例可用的找回密码方式（邮件服务或双因素认证） (`getRecoveryOptions`) |
+| 16 | `POST` | `/auth/recovery/request` | requestPasswordReset (`requestPasswordReset`) |
+| 17 | `POST` | `/auth/recovery/reset` | resetPasswordByEmail (`resetPasswordByEmail`) |
+| 18 | `POST` | `/auth/recovery/two-factor/reset` | 在未启用邮件服务或账户未绑定恢复邮箱时通过双因素认证重置密码并撤销全部旧会话 (`resetPasswordByTwoFactor`) |
+| 19 | `POST` | `/auth/recovery/verify` | verifyRecoveryEmail (`verifyRecoveryEmail`) |
+| 20 | `POST` | `/auth/register` | registerMember (`registerMember`) |
+| 21 | `GET` | `/auth/registration-status` | getRegistrationStatus (`getRegistrationStatus`) |
+| 22 | `GET` | `/auth/session` | getSession (`getSession`) |
+| 23 | `GET` | `/auth/session-status` | getSessionStatus (`getSessionStatus`) |
+| 24 | `POST` | `/auth/setup` | setupOwner (`setupOwner`) |
+| 25 | `GET` | `/auth/setup-status` | getSetupStatus (`getSetupStatus`) |
+| 26 | `POST` | `/auth/two-factor/confirm` | 验证 6 位动态验证码并完成绑定，生成 10 条一次性备用验证码 (`confirmTwoFactorEnrollment`) |
+| 27 | `POST` | `/auth/two-factor/enrollment` | 验证当前登录密码，获取 10 分钟有效的 TOTP 二维码资料（所有已激活账户均可绑定） (`beginTwoFactorEnrollment`) |
+| 28 | `POST` | `/auth/two-factor/lock` | 撤销当前会话的加密书库访问授权，不退出普通登录 (`lockTwoFactor`) |
+| 29 | `POST` | `/auth/two-factor/renew` | 为仍已验证的可见阅读会话续期，不能恢复已锁定或已到期的授权 (`renewTwoFactor`) |
+| 30 | `POST` | `/auth/two-factor/reset` | 同时验证登录密码与动态验证码或备用验证码后解除旧绑定，要求重新绑定并使所有旧授权失效 (`resetTwoFactor`) |
+| 31 | `GET` | `/auth/two-factor/status` | 当前用户身份验证器绑定状态、登录二次验证开关与本会话的加密书库授权状态 (`getTwoFactorStatus`) |
+| 32 | `POST` | `/auth/two-factor/verify` | 使用动态验证码或一次性备用验证码验证，授予当前会话 5 分钟加密书库访问权限 (`verifyTwoFactor`) |
+| 33 | `GET` | `/mail/settings` | getMailSettings (`getMailSettings`) |
+| 34 | `PUT` | `/mail/settings` | saveMailSettings (`saveMailSettings`) |
+| 35 | `POST` | `/mail/test` | sendTestMail (`sendTestMail`) |
+| 36 | `GET` | `/role-permissions` | getRolePermissionPolicy (`getRolePermissionPolicy`) |
+| 37 | `PUT` | `/role-permissions` | updateRolePermissionPolicy (`updateRolePermissionPolicy`) |
+| 38 | `GET` | `/role-permissions/definitions` | listRolePermissionDefinitions (`listRolePermissionDefinitions`) |
+| 39 | `PUT` | `/users/password-policy` | savePasswordPolicy (`savePasswordPolicy`) |
+## Users, Role Permissions & Security Audit (`Users` · 17)
 
-### `AiAvailabilityController` · AI Services & Assistance
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/ai/status` | `status()` | `isAuthenticated()` |
+| 40 | `GET` | `/users` | listUsers (`listUsers`) |
+| 41 | `POST` | `/users` | createUser (`createUser`) |
+| 42 | `GET` | `/users/active-sessions` | listActiveSessions (`listActiveSessions`) |
+| 43 | `GET` | `/users/login-logs` | listLoginLogs (`listLoginLogs`) |
+| 44 | `GET` | `/users/login-two-factor-policy` | 查看登录二次验证开关及服务器 2FA 密钥配置状态 (`getLoginTwoFactorPolicy`) |
+| 45 | `PUT` | `/users/login-two-factor-policy` | 站点所有者开启或关闭登录二次验证开关 (`saveLoginTwoFactorPolicy`) |
+| 46 | `GET` | `/users/security-settings` | getSecuritySettings (`getSecuritySettings`) |
+| 47 | `PUT` | `/users/security-settings` | updateSecuritySettings (`updateSecuritySettings`) |
+| 48 | `GET` | `/users/session-policy` | getSessionPolicy (`getSessionPolicy`) |
+| 49 | `PUT` | `/users/session-policy` | updateSessionPolicy (`updateSessionPolicy`) |
+| 50 | `GET` | `/users/vault-policy` | 查看加密书库开关及 2FA 服务配置状态 (`getVaultPolicy`) |
+| 51 | `PUT` | `/users/vault-policy` | 站点所有者配置加密书库开关，关闭或重新启用均使旧 2FA 授权失效 (`saveVaultPolicy`) |
+| 52 | `DELETE` | `/users/{id}` | 删除受管用户并撤销其活跃会话（禁止删除 OWNER 或自身账户） (`deleteUser`) |
+| 53 | `PATCH` | `/users/{id}/role` | changeUserRole (`changeUserRole`) |
+| 54 | `POST` | `/users/{id}/sessions/revoke` | revokeUserSessions (`revokeUserSessions`) |
+| 55 | `PATCH` | `/users/{id}/status` | toggleUserStatus (`toggleUserStatus`) |
+| 56 | `POST` | `/users/{id}/temporary-password` | resetTemporaryPassword (`resetTemporaryPassword`) |
+## Catalog Holdings, Metadata, Discover & Terms (`Catalog` · 16)
 
-### `AiBookClassificationController` · AI Services & Assistance
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `POST` | `/api/v1/ai/book-classification` | `classify()` | `Session / SecurityConfig` |
+| 57 | `GET` | `/books` | listBooks (`listBooks`) |
+| 58 | `GET` | `/books/revision` | getCatalogRevision (`getCatalogRevision`) |
+| 59 | `GET` | `/books/{id}` | getBook (`getBook`) |
+| 60 | `GET` | `/books/{id}/bibliography-source` | getBookBibliographySource (`getBookBibliographySource`) |
+| 61 | `GET` | `/books/{id}/cover` | getBookCover (`getBookCover`) |
+| 62 | `PUT` | `/books/{id}/cover` | replaceBookCover (`replaceBookCover`) |
+| 63 | `DELETE` | `/books/{id}/cover` | restoreBookCover (`restoreBookCover`) |
+| 64 | `GET` | `/books/{id}/metadata` | getBookMetadata (`getBookMetadata`) |
+| 65 | `PATCH` | `/books/{id}/metadata` | updateBookMetadata (`updateBookMetadata`) |
+| 66 | `PATCH` | `/books/{id}/status` | updateBookStatus (`updateBookStatus`) |
+| 67 | `GET` | `/discover/recommendations` | 获取按当前读者可见范围整理的发现专题推荐 (`listDiscoverRecommendations`) |
+| 68 | `POST` | `/discover/recommendations/ai` | 在用户显式授权后触发 AI 智能专题策划 (`generateAiDiscoverRecommendations`) |
+| 69 | `GET` | `/discover/recommendations/{shelfId}` | getDiscoverRecommendationShelf (`getDiscoverRecommendationShelf`) |
+| 70 | `GET` | `/metadata-terms` | searchMetadataTerms (`searchMetadataTerms`) |
+| 71 | `POST` | `/metadata-terms` | createMetadataTerm (`createMetadataTerm`) |
+| 72 | `POST` | `/metadata-terms/ensure` | ensureMetadataTerms (`ensureMetadataTerms`) |
+## Public Display Catalog & Guest Access (`Display catalog` · 13)
 
-### `AiBookKnowledgeController` · AI Services & Assistance
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `POST` | `/api/v1/ai/book-knowledge` | `generate()` | `Session / SecurityConfig` |
+| 73 | `GET` | `/display-books` | listDisplayBooks (`listDisplayBooks`) |
+| 74 | `POST` | `/display-books` | addDisplayBook (`addDisplayBook`) |
+| 75 | `PUT` | `/display-books/order` | reorderDisplayBooks (`reorderDisplayBooks`) |
+| 76 | `GET` | `/display-books/{id}` | getDisplayBook (`getDisplayBook`) |
+| 77 | `DELETE` | `/display-books/{id}` | removeDisplayBook (`removeDisplayBook`) |
+| 78 | `GET` | `/display-books/{id}/bibliography-source` | getDisplayBookBibliographySource (`getDisplayBookBibliographySource`) |
+| 79 | `GET` | `/display-books/{id}/content` | streamDisplayBook (`streamDisplayBook`) |
+| 80 | `GET` | `/display-books/{id}/cover` | getDisplayBookCover (`getDisplayBookCover`) |
+| 81 | `GET` | `/display-books/{id}/download` | downloadDisplayBook (`downloadDisplayBook`) |
+| 82 | `GET` | `/display-books/{id}/excerpt` | getDisplayBookExcerpt (`getDisplayBookExcerpt`) |
+| 83 | `GET` | `/display-books/{id}/metadata` | getDisplayBookMetadata (`getDisplayBookMetadata`) |
+| 84 | `GET` | `/display-books/{id}/pages/{index}` | getDisplayBookComicPage (`getDisplayBookComicPage`) |
+| 85 | `GET` | `/display-books/{id}/readable-text` | getDisplayBookReadableText (`getDisplayBookReadableText`) |
+## Categories & Book Categorization (`Categories` · 9)
 
-### `AiController` · AI Services & Assistance
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/ai/providers` | `providers()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/ai/settings` | `settings()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/ai/test` | `test()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/ai/models` | `models()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/ai/settings` | `update()` | `hasAnyRole('OWNER','ADMIN')` |
+| 86 | `GET` | `/books/{id}/categories` | listBookCategories (`listBookCategories`) |
+| 87 | `PUT` | `/books/{id}/categories` | replaceBookCategories (`replaceBookCategories`) |
+| 88 | `GET` | `/categories` | listCategories (`listCategories`) |
+| 89 | `POST` | `/categories` | createCategory (`createCategory`) |
+| 90 | `PUT` | `/categories/order` | reorderCategories (`reorderCategories`) |
+| 91 | `GET` | `/categories/{id}` | getCategory (`getCategory`) |
+| 92 | `PATCH` | `/categories/{id}` | updateCategory (`updateCategory`) |
+| 93 | `DELETE` | `/categories/{id}` | deleteCategory (`deleteCategory`) |
+| 94 | `GET` | `/categories/{id}/books` | listCategoryBooks (`listCategoryBooks`) |
+## Streaming Book Uploads, Precheck & Enrichment (`Book uploads` · 17)
 
-### `AiMetadataTermsController` · AI Services & Assistance
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `POST` | `/api/v1/ai/metadata-terms` | `generate()` | `Session / SecurityConfig` |
+| 95 | `GET` | `/book-uploads` | listBookUploads (`listBookUploads`) |
+| 96 | `POST` | `/book-uploads` | createBookUpload (`createBookUpload`) |
+| 97 | `GET` | `/book-uploads/limits` | getBookUploadLimits (`getBookUploadLimits`) |
+| 98 | `POST` | `/book-uploads/precheck` | precheckBookUpload (`precheckBookUpload`) |
+| 99 | `GET` | `/book-uploads/{id}` | getBookUpload (`getBookUpload`) |
+| 100 | `DELETE` | `/book-uploads/{id}` | cancelBookUpload (`cancelBookUpload`) |
+| 101 | `POST` | `/book-uploads/{id}/ai-match` | aiMatchBookUpload (`aiMatchBookUpload`) |
+| 102 | `POST` | `/book-uploads/{id}/commit` | commitBookUpload (`commitBookUpload`) |
+| 103 | `PUT` | `/book-uploads/{id}/content` | uploadBookContent (`uploadBookContent`) |
+| 104 | `GET` | `/book-uploads/{id}/cover` | getBookUploadCover (`getBookUploadCover`) |
+| 105 | `PUT` | `/book-uploads/{id}/cover` | uploadBookCover (`uploadBookCover`) |
+| 106 | `POST` | `/book-uploads/{id}/cover-selection` | selectBookUploadCover (`selectBookUploadCover`) |
+| 107 | `POST` | `/book-uploads/{id}/enrich` | enrichBookUpload (`enrichBookUpload`) |
+| 108 | `POST` | `/book-uploads/{id}/match` | matchBookUpload (`matchBookUpload`) |
+| 109 | `PATCH` | `/book-uploads/{id}/metadata` | updateBookUploadMetadata (`updateBookUploadMetadata`) |
+| 110 | `GET` | `/metadata-providers` | getMetadataProviderSettings (`getMetadataProviderSettings`) |
+| 111 | `PUT` | `/metadata-providers` | updateMetadataProviderSettings (`updateMetadataProviderSettings`) |
+## Library Roots, Batch Transfer, File Ops & Recycle Bin (`File operations` · 20)
 
-### `AnnotationController` · Highlights, Notes, Export & Essays
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/annotations` | `list()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/annotations/books` | `listBooks()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/annotations/books/{bookId}/export/{format}` | `export()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/annotations` | `create()` | `Session / SecurityConfig` |
-| `DELETE` | `/api/v1/annotations/{id}` | `delete()` | `Session / SecurityConfig` |
+| 112 | `POST` | `/file-operations` | executeFileOperation (`executeFileOperation`) |
+| 113 | `GET` | `/file-operations/book-files/{bookFileId}/versions` | listFileVersions (`listFileVersions`) |
+| 114 | `POST` | `/file-operations/preview` | previewFileOperation (`previewFileOperation`) |
+| 115 | `POST` | `/file-operations/versions/{versionId}/restore` | restoreFileVersion (`restoreFileVersion`) |
+| 116 | `POST` | `/file-operations/versions/{versionId}/restore/preview` | previewFileVersionRestore (`previewFileVersionRestore`) |
+| 117 | `GET` | `/file-operations/{id}` | getFileOperation (`getFileOperation`) |
+| 118 | `GET` | `/file-task-history` | listFileTaskHistory (`listFileTaskHistory`) |
+| 119 | `GET` | `/library-roots` | listLibraryRoots (`listLibraryRoots`) |
+| 120 | `POST` | `/library-roots` | createLibraryRoot (`createLibraryRoot`) |
+| 121 | `POST` | `/library-roots/check` | checkLibraryRoots (`checkLibraryRoots`) |
+| 122 | `GET` | `/library-roots/content-storage` | listContentStorage (`listContentStorage`) |
+| 123 | `POST` | `/library-roots/preview` | previewLibraryRoot (`previewLibraryRoot`) |
+| 124 | `GET` | `/library-transfer/export` | exportLibraryArchive (`exportLibraryArchive`) |
+| 125 | `POST` | `/library-transfer/import` | importLibraryArchive (`importLibraryArchive`) |
+| 126 | `GET` | `/library-transfer/jobs` | listLibraryTransferJobs (`listLibraryTransferJobs`) |
+| 127 | `POST` | `/library-transfer/scan` | 触发受控书库目录扫描（跨进程通过 PostgreSQL 会话级咨询锁协调互斥） (`triggerLibraryScan`) |
+| 128 | `GET` | `/library-transfer/summary` | getLibraryTransferSummary (`getLibraryTransferSummary`) |
+| 129 | `GET` | `/recycle-bin` | listRecycleBin (`listRecycleBin`) |
+| 130 | `DELETE` | `/recycle-bin/{id}` | purgeRecycleEntry (`purgeRecycleEntry`) |
+| 131 | `POST` | `/recycle-bin/{id}/restore` | restoreRecycleEntry (`restoreRecycleEntry`) |
+## Online Reading Stream, Positions, Excerpts & Overview (`Reading` · 9)
 
-### `ReadingPostsController` · Highlights, Notes, Export & Essays
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/reading-posts` | `mine()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/reading-posts/{kind}/{id}` | `get()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/reading-posts` | `create()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/reading-posts/{kind}/{id}` | `update()` | `Session / SecurityConfig` |
+| 132 | `GET` | `/books/{id}/content` | streamBook (`streamBook`) |
+| 133 | `GET` | `/books/{id}/download` | downloadBook (`downloadBook`) |
+| 134 | `GET` | `/books/{id}/excerpt` | getBookExcerpt (`getBookExcerpt`) |
+| 135 | `GET` | `/books/{id}/pages/{index}` | getBookComicPage (`getBookComicPage`) |
+| 136 | `GET` | `/books/{id}/position` | getReadingPosition (`getReadingPosition`) |
+| 137 | `PUT` | `/books/{id}/position` | saveReadingPosition (`saveReadingPosition`) |
+| 138 | `GET` | `/books/{id}/readable-text` | getBookReadableText (`getBookReadableText`) |
+| 139 | `POST` | `/books/{id}/reading-time` | addReadingTime (`addReadingTime`) |
+| 140 | `GET` | `/reading-overview` | getReadingOverview (`getReadingOverview`) |
+## Custom Reader Fonts (`Reader fonts` · 5)
 
-### `ArticleCollectionController` · Web Articles & Collections
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/article-collections` | `list()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/article-collections` | `create()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/article-collections/{id}` | `get()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/article-collections/{id}` | `update()` | `Session / SecurityConfig` |
-| `DELETE` | `/api/v1/article-collections/{id}` | `delete()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/article-collections/{id}/articles` | `addArticles()` | `Session / SecurityConfig` |
-| `DELETE` | `/api/v1/article-collections/{id}/articles/{articleId}` | `removeArticle()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/article-collections/{id}/order` | `reorder()` | `Session / SecurityConfig` |
+| 141 | `GET` | `/reader-fonts` | listReaderFonts (`listReaderFonts`) |
+| 142 | `POST` | `/reader-fonts` | createReaderFont (`createReaderFont`) |
+| 143 | `PATCH` | `/reader-fonts/{id}` | updateReaderFontStatus (`updateReaderFontStatus`) |
+| 144 | `GET` | `/reader-fonts/{id}/content` | getReaderFontContent (`getReaderFontContent`) |
+| 145 | `PUT` | `/reader-fonts/{id}/content` | uploadReaderFontContent (`uploadReaderFontContent`) |
+## Annotations & Multi-Format Export (`Annotations` · 7)
 
-### `ArticleController` · Web Articles & Collections
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/articles` | `list()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/articles/fetch` | `fetch()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/articles/fetch-stream` | `fetchStream()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/articles/batch-import` | `batchImport()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/articles/batch-import-stream` | `batchImportStream()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/articles/knowledge` | `knowledge()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/articles/{id}` | `get()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/articles` | `create()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/articles/{id}` | `update()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/articles/prepare` | `prepare()` | `hasAnyRole('OWNER','ADMIN')` |
-| `DELETE` | `/api/v1/articles/{id}` | `delete()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/articles/{id}/reading` | `reading()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/articles/{id}/reading` | `reading()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/articles/{id}/knowledge` | `generate()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/articles/assets/{id}` | `image()` | `Session / SecurityConfig` |
+| 146 | `GET` | `/annotations` | listAnnotations (`listAnnotations`) |
+| 147 | `POST` | `/annotations` | createAnnotation (`createAnnotation`) |
+| 148 | `GET` | `/annotations/books` | listAnnotationBooks (`listAnnotationBooks`) |
+| 149 | `GET` | `/annotations/books/{bookId}/export/{format}` | exportBookAnnotations (`exportBookAnnotations`) |
+| 150 | `GET` | `/annotations/feed` | 单次批量返回当前用户的书籍批注汇总与批注条目，消除前端 N+1 请求 (`getAnnotationFeed`) |
+| 151 | `DELETE` | `/annotations/{id}` | deleteAnnotation (`deleteAnnotation`) |
+| 152 | `GET` | `/articles/notes` | 当前用户的文章笔记，独立于图书批注和加密书库 (`listArticleNotes`) |
+## Markdown Reading Essays (`Reading posts` · 4)
 
-### `ArticleNotesController` · Web Articles & Collections
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/articles/notes` | `notes()` | `Session / SecurityConfig` |
+| 153 | `GET` | `/reading-posts` | listMyReadingPosts (`listMyReadingPosts`) |
+| 154 | `POST` | `/reading-posts` | createReadingPost (`createReadingPost`) |
+| 155 | `GET` | `/reading-posts/{kind}/{id}` | getReadingPost (`getReadingPost`) |
+| 156 | `PUT` | `/reading-posts/{kind}/{id}` | updateReadingPost (`updateReadingPost`) |
+## Curated Booklists (`Booklists` · 9)
 
-### `LoginLogController` · Login Audit Logs
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/users/login-logs` | `list()` | `hasAnyRole('OWNER','ADMIN')` |
+| 157 | `GET` | `/booklists` | listBooklists (`listBooklists`) |
+| 158 | `POST` | `/booklists` | createBooklist (`createBooklist`) |
+| 159 | `GET` | `/booklists/{id}` | getBooklist (`getBooklist`) |
+| 160 | `PATCH` | `/booklists/{id}` | updateBooklist (`updateBooklist`) |
+| 161 | `DELETE` | `/booklists/{id}` | deleteBooklist (`deleteBooklist`) |
+| 162 | `GET` | `/booklists/{id}/books` | listBooklistBooks (`listBooklistBooks`) |
+| 163 | `POST` | `/booklists/{id}/books` | addBooklistBooks (`addBooklistBooks`) |
+| 164 | `DELETE` | `/booklists/{id}/books/{bookId}` | removeBooklistBook (`removeBooklistBook`) |
+| 165 | `PUT` | `/booklists/{id}/order` | reorderBooklistBooks (`reorderBooklistBooks`) |
+## Knowledge Graph & Evidence Drafts (`Knowledge` · 3)
 
-### `AuthController` · Authentication, Sessions, Setup & 2FA
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/auth/csrf` | `csrf()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/auth/setup-status` | `setupStatus()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/setup` | `setup()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/login` | `login()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/login/two-factor/verify` | `verifyTwoFactorLogin()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/login/two-factor/enrollment` | `beginTwoFactorLoginEnrollment()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/login/two-factor/confirm` | `confirmTwoFactorLoginEnrollment()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/login/two-factor/cancel` | `cancelTwoFactorLogin()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/auth/session` | `session()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/auth/preferences` | `updatePreferences()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/auth/password` | `changePassword()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/logout` | `logout()` | `Session / SecurityConfig` |
+| 166 | `GET` | `/knowledge` | listKnowledgeGraph (`listKnowledgeGraph`) |
+| 167 | `GET` | `/knowledge/books/{bookId}` | getBookKnowledgeDraft (`getBookKnowledgeDraft`) |
+| 168 | `POST` | `/knowledge/books/{bookId}/generate` | generateBookKnowledge (`generateBookKnowledge`) |
+## Clipped Web Articles & Reading State (`Articles` · 15)
 
-### `PasswordPolicyController` · Authentication, Sessions, Setup & 2FA
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/auth/password-policy` | `policy()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/users/password-policy` | `save()` | `hasRole('OWNER')` |
+| 169 | `GET` | `/articles` | listArticles (`listArticles`) |
+| 170 | `POST` | `/articles` | createArticle (`createArticle`) |
+| 171 | `GET` | `/articles/assets/{id}` | getArticleAsset (`getArticleAsset`) |
+| 172 | `POST` | `/articles/batch-import` | batchImportArticles (`batchImportArticles`) |
+| 173 | `POST` | `/articles/batch-import-stream` | batchImportArticlesStream (`batchImportArticlesStream`) |
+| 174 | `POST` | `/articles/fetch` | fetchArticle (`fetchArticle`) |
+| 175 | `POST` | `/articles/fetch-stream` | fetchArticleStream (`fetchArticleStream`) |
+| 176 | `GET` | `/articles/knowledge` | listArticleKnowledge (`listArticleKnowledge`) |
+| 177 | `POST` | `/articles/prepare` | prepareArticleHtml (`prepareArticleHtml`) |
+| 178 | `GET` | `/articles/{id}` | getArticle (`getArticle`) |
+| 179 | `PUT` | `/articles/{id}` | updateArticle (`updateArticle`) |
+| 180 | `DELETE` | `/articles/{id}` | deleteArticle (`deleteArticle`) |
+| 181 | `POST` | `/articles/{id}/knowledge` | generateArticleKnowledge (`generateArticleKnowledge`) |
+| 182 | `GET` | `/articles/{id}/reading` | getArticleReadingState (`getArticleReadingState`) |
+| 183 | `PUT` | `/articles/{id}/reading` | updateArticleReadingState (`updateArticleReadingState`) |
+## Article Collections (`ArticleCollections` · 8)
 
-### `ProfileController` · Authentication, Sessions, Setup & 2FA
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `PUT` | `/api/v1/auth/profile` | `update()` | `Session / SecurityConfig` |
+| 184 | `GET` | `/article-collections` | 查询当前用户拥有或可见的文章合集，不开放匿名读取 (`listArticleCollections`) |
+| 185 | `POST` | `/article-collections` | createArticleCollection (`createArticleCollection`) |
+| 186 | `GET` | `/article-collections/{id}` | getArticleCollection (`getArticleCollection`) |
+| 187 | `PUT` | `/article-collections/{id}` | updateArticleCollection (`updateArticleCollection`) |
+| 188 | `DELETE` | `/article-collections/{id}` | 仅删除合集和成员关系，保留原文章与阅读记录 (`deleteArticleCollection`) |
+| 189 | `POST` | `/article-collections/{id}/articles` | addArticleCollectionArticles (`addArticleCollectionArticles`) |
+| 190 | `DELETE` | `/article-collections/{id}/articles/{articleId}` | removeArticleCollectionArticle (`removeArticleCollectionArticle`) |
+| 191 | `PUT` | `/article-collections/{id}/order` | reorderArticleCollection (`reorderArticleCollection`) |
+## Encrypted Vault Objects & Ciphertext Chunks (`Vault` · 10)
 
-### `RecoveryController` · Authentication, Sessions, Setup & 2FA
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/mail/settings` | `settings()` | `hasRole('OWNER')` |
-| `PUT` | `/api/v1/mail/settings` | `save()` | `hasRole('OWNER')` |
-| `POST` | `/api/v1/mail/test` | `test()` | `hasRole('OWNER')` |
-| `GET` | `/api/v1/auth/recovery-email` | `email()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/recovery-email` | `bind()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/recovery/request` | `request()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/recovery/verify` | `verify()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/recovery/reset` | `reset()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/auth/recovery/options` | `options()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/recovery/two-factor/reset` | `resetWithTwoFactor()` | `Session / SecurityConfig` |
+| 192 | `GET` | `/vault/config` | getVaultConfig (`getVaultConfig`) |
+| 193 | `PUT` | `/vault/config` | updateVaultConfig (`updateVaultConfig`) |
+| 194 | `POST` | `/vault/key/migrate` | 已通过 2FA 的旧浏览器迁移原内容密钥，验证已有密文，不改动文件及阅读记录 (`migrateVaultKey`) |
+| 195 | `POST` | `/vault/key/open` | 当前用户通过会话绑定的 2FA 后领取内容密钥，空旧库可原子升级 (`openVaultKey`) |
+| 196 | `GET` | `/vault/objects` | listVaultObjects (`listVaultObjects`) |
+| 197 | `POST` | `/vault/objects/{id}` | createVaultObject (`createVaultObject`) |
+| 198 | `DELETE` | `/vault/objects/{id}` | deleteVaultObject (`deleteVaultObject`) |
+| 199 | `GET` | `/vault/objects/{id}/chunks/{index}` | downloadVaultChunk (`downloadVaultChunk`) |
+| 200 | `PUT` | `/vault/objects/{id}/chunks/{index}` | uploadVaultChunk (`uploadVaultChunk`) |
+| 201 | `PUT` | `/vault/objects/{id}/state` | updateVaultObjectState (`updateVaultObjectState`) |
+## AI Provider Settings & Smart Cataloging (`AI` · 8)
 
-### `RegistrationController` · Authentication, Sessions, Setup & 2FA
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/auth/registration-status` | `status()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/users/security-settings` | `settings()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/users/security-settings` | `configure()` | `hasRole('OWNER')` |
-| `POST` | `/api/v1/auth/register` | `register()` | `Session / SecurityConfig` |
+| 202 | `POST` | `/ai/assistance` | requestAiAssistance (`requestAiAssistance`) |
+| 203 | `POST` | `/ai/book-suggestions` | suggestBookContent (`suggestBookContent`) |
+| 204 | `POST` | `/ai/models` | listAiProviderModels (`listAiProviderModels`) |
+| 205 | `GET` | `/ai/providers` | listAiProviders (`listAiProviders`) |
+| 206 | `GET` | `/ai/settings` | getAiSettings (`getAiSettings`) |
+| 207 | `PUT` | `/ai/settings` | updateAiSettings (`updateAiSettings`) |
+| 208 | `GET` | `/ai/status` | getAiAvailability (`getAiAvailability`) |
+| 209 | `POST` | `/ai/test` | testAiConnection (`testAiConnection`) |
+## Site Branding, SMTP Mail & Runtime Advanced Settings (`Site settings` · 6)
 
-### `RolePermissionController` · Authentication, Sessions, Setup & 2FA
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/auth/permissions` | `current()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/role-permissions` | `policy()` | `hasRole('OWNER')` |
-| `GET` | `/api/v1/role-permissions/definitions` | `definitions()` | `hasRole('OWNER')` |
-| `PUT` | `/api/v1/role-permissions` | `update()` | `hasRole('OWNER')` |
+| 210 | `GET` | `/advanced-settings` | getAdvancedSettings (`getAdvancedSettings`) |
+| 211 | `PUT` | `/advanced-settings` | updateAdvancedSettings (`updateAdvancedSettings`) |
+| 212 | `GET` | `/robots.txt` | getRobotsTxt (`getRobotsTxt`) |
+| 213 | `GET` | `/site-settings` | getSiteSettings (`getSiteSettings`) |
+| 214 | `PUT` | `/site-settings` | updateSiteSettings (`updateSiteSettings`) |
+| 215 | `GET` | `/site-settings/robots.txt` | getSiteSettingsRobotsTxt (`getSiteSettingsRobotsTxt`) |
+## System Updates & Self-Update Jobs (`System updates` · 6)
 
-### `SessionLifecycleController` · Authentication, Sessions, Setup & 2FA
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
+| # | Method | Path | Summary (`operationId`) |
 | --- | --- | --- | --- |
-| `GET` | `/api/v1/auth/session-status` | `status()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/users/active-sessions` | `active()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/users/session-policy` | `policy()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/users/session-policy` | `save()` | `hasRole('OWNER')` |
+| 216 | `POST` | `/system-updates/check` | checkSystemUpdates (`checkSystemUpdates`) |
+| 217 | `POST` | `/system-updates/dismiss` | dismissSystemUpdate (`dismissSystemUpdate`) |
+| 218 | `PUT` | `/system-updates/settings` | updateSystemUpdateSettings (`updateSystemUpdateSettings`) |
+| 219 | `GET` | `/system-updates/status` | getSystemUpdateStatus (`getSystemUpdateStatus`) |
+| 220 | `POST` | `/system-updates/upgrade` | triggerSystemUpgrade (`triggerSystemUpgrade`) |
+| 221 | `GET` | `/system-updates/upgrade/current` | getCurrentSystemUpgrade (`getCurrentSystemUpgrade`) |
 
-### `TwoFactorController` · Authentication, Sessions, Setup & 2FA
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/users/vault-policy` | `policy()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/users/vault-policy` | `policy()` | `hasRole('OWNER')` |
-| `GET` | `/api/v1/users/login-two-factor-policy` | `loginPolicy()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/users/login-two-factor-policy` | `loginPolicy()` | `hasRole('OWNER')` |
-| `GET` | `/api/v1/auth/two-factor/status` | `status()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/two-factor/enrollment` | `begin()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/two-factor/confirm` | `confirm()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/two-factor/verify` | `verify()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/two-factor/lock` | `lock()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/two-factor/renew` | `renew()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/auth/two-factor/reset` | `reset()` | `Session / SecurityConfig` |
-
-### `BookController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/books` | `list()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/books/revision` | `revision()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/books/{id}` | `get()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/books/{id}/cover` | `cover()` | `Session / SecurityConfig` |
-
-### `BooklistController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/booklists` | `list()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/booklists` | `create()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/booklists/{id}` | `get()` | `Session / SecurityConfig` |
-| `PATCH` | `/api/v1/booklists/{id}` | `update()` | `Session / SecurityConfig` |
-| `DELETE` | `/api/v1/booklists/{id}` | `delete()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/booklists/{id}/books` | `books()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/booklists/{id}/books` | `addBooks()` | `Session / SecurityConfig` |
-| `DELETE` | `/api/v1/booklists/{id}/books/{bookId}` | `removeBook()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/booklists/{id}/order` | `reorder()` | `Session / SecurityConfig` |
-
-### `CategoryController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/categories` | `list()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/categories` | `create()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/categories/{id}` | `get()` | `Session / SecurityConfig` |
-| `PATCH` | `/api/v1/categories/{id}` | `update()` | `hasAnyRole('OWNER','ADMIN')` |
-| `DELETE` | `/api/v1/categories/{id}` | `delete()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/categories/order` | `reorder()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/categories/{id}/books` | `books()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/books/{bookId}/categories` | `categoriesForBook()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/books/{bookId}/categories` | `replaceBookCategories()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `DisplayCatalogController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/display-books` | `list()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/display-books/{id}` | `get()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/display-books/{id}/cover` | `cover()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/display-books` | `add()` | `Session / SecurityConfig` |
-| `DELETE` | `/api/v1/display-books/{id}` | `remove()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/display-books/order` | `reorder()` | `Session / SecurityConfig` |
-
-### `MetadataController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/books/{id}/metadata` | `get()` | `hasAnyRole('OWNER','ADMIN','MEMBER')` |
-| `GET` | `/api/v1/books/{id}/bibliography-source` | `source()` | `hasAnyRole('OWNER','ADMIN','MEMBER')` |
-| `PATCH` | `/api/v1/books/{id}/metadata` | `update()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/books/{id}/cover` | `cover()` | `hasAnyRole('OWNER','ADMIN')` |
-| `DELETE` | `/api/v1/books/{id}/cover` | `resetCover()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `PublicBookMetadataController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/display-books/{id}/metadata` | `get()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/display-books/{id}/bibliography-source` | `source()` | `Session / SecurityConfig` |
-
-### `KnowledgeBookDraftController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/knowledge/books/{bookId}` | `get()` | `Session / SecurityConfig` |
-
-### `KnowledgeController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/knowledge` | `list()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/knowledge/books/{bookId}/generate` | `generate()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `MetadataTermController` · Catalog, Categories, Covers & Booklists
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/metadata-terms` | `search()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/metadata-terms` | `create()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/metadata-terms/ensure` | `ensure()` | `Session / SecurityConfig` |
-
-### `FileOperationController` · Controlled File Operations & Recycle Bin
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `POST` | `/api/v1/file-operations/preview` | `preview()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/file-operations` | `execute()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/file-operations/book-files/{bookFileId}/versions` | `versions()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/file-operations/versions/{versionId}/restore/preview` | `previewVersionRestore()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/file-operations/versions/{versionId}/restore` | `restoreVersion()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/file-operations/{id}` | `get()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `FileTaskHistoryController` · Controlled File Operations & Recycle Bin
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/file-task-history` | `list()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `RecycleBinController` · Controlled File Operations & Recycle Bin
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/recycle-bin` | `list()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/recycle-bin/{id}/restore` | `restore()` | `hasAnyRole('OWNER','ADMIN')` |
-| `DELETE` | `/api/v1/recycle-bin/{id}` | `purge()` | `hasRole('OWNER')` |
-
-### `LibraryRootController` · Library Roots & Storage Inspection
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/library-roots/content-storage` | `contentStorage()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/library-roots` | `list()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/library-roots/preview` | `preview()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/library-roots` | `create()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/library-roots/check` | `check()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `BookUploadController` · Library Roots & Storage Inspection
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `POST` | `/api/v1/book-uploads` | `create()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/book-uploads/{id}/content` | `content()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/book-uploads` | `list()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/book-uploads/{id}` | `get()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PATCH` | `/api/v1/book-uploads/{id}/metadata` | `metadata()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/book-uploads/{id}/enrich` | `enrich()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/book-uploads/{id}/match` | `match()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/book-uploads/{id}/ai-match` | `aiMatch()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/book-uploads/{id}/cover` | `cover()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/book-uploads/{id}/cover-selection` | `selectCover()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/book-uploads/{id}/cover` | `cover()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/book-uploads/{id}/commit` | `commit()` | `hasAnyRole('OWNER','ADMIN')` |
-| `DELETE` | `/api/v1/book-uploads/{id}` | `cancel()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `MetadataProviderSettingsController` · Library Roots & Storage Inspection
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/metadata-providers` | `view()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/metadata-providers` | `update()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `UploadPrecheckController` · Library Roots & Storage Inspection
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `POST` | `/api/v1/book-uploads/precheck` | `check()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `BookExcerptController` · Reading Progress, Content Streaming & Fonts
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/books/{bookId}/excerpt` | `bookExcerpt()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/display-books/{bookId}/excerpt` | `publicExcerpt()` | `Session / SecurityConfig` |
-
-### `PublicReadingController` · Reading Progress, Content Streaming & Fonts
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/display-books/{bookId}/content` | `content()` | `Session / SecurityConfig` |
-
-### `ReaderFontController` · Reading Progress, Content Streaming & Fonts
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/reader-fonts` | `list()` | `isAuthenticated()` |
-| `POST` | `/api/v1/reader-fonts` | `create()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/reader-fonts/{id}/content` | `content()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PATCH` | `/api/v1/reader-fonts/{id}` | `status()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/reader-fonts/{id}/content` | `content()` | `isAuthenticated()` |
-
-### `ReadingController` · Reading Progress, Content Streaming & Fonts
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/books/{bookId}/position` | `position()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/books/{bookId}/position` | `savePosition()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/books/{bookId}/reading-time` | `addReadingTime()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/books/{bookId}/content` | `content()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/books/{bookId}/download` | `download()` | `Session / SecurityConfig` |
-
-### `ReadingOverviewController` · Reading Progress, Content Streaming & Fonts
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/reading-overview` | `current()` | `Session / SecurityConfig` |
-
-### `SystemUpdateController` · System Update Checks & Upgrade Jobs
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/system-updates/status` | `status()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PUT` | `/api/v1/system-updates/settings` | `updateSettings()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/system-updates/check` | `checkNow()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/system-updates/dismiss` | `dismiss()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/system-updates/upgrade` | `triggerUpgrade()` | `hasAnyRole('OWNER','ADMIN')` |
-| `GET` | `/api/v1/system-updates/upgrade/current` | `currentUpgrade()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `SiteSettingsController` · Users, Role Switching & Site Settings
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/site-settings` | `get()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/site-settings` | `save()` | `hasRole('OWNER')` |
-| `GET` | `/robots.txt` | `robots()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/site-settings/robots.txt` | `robots()` | `Session / SecurityConfig` |
-
-### `UserController` · Users, Role Switching & Site Settings
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `GET` | `/api/v1/users` | `list()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/users` | `create()` | `hasAnyRole('OWNER','ADMIN')` |
-| `PATCH` | `/api/v1/users/{id}/status` | `toggle()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/users/{id}/temporary-password` | `resetTemporaryPassword()` | `hasAnyRole('OWNER','ADMIN')` |
-| `POST` | `/api/v1/users/{id}/sessions/revoke` | `revokeSessions()` | `hasAnyRole('OWNER','ADMIN')` |
-
-### `UserRoleController` · Users, Role Switching & Site Settings
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `PATCH` | `/api/v1/users/{id}/role` | `change()` | `hasRole('OWNER')` |
-
-### `VaultController` · Encrypted Vault Key Envelope & Chunks
-
-| Method | Full Path | Handler Method | Method Guard / Policy |
-| --- | --- | --- | --- |
-| `POST` | `/api/v1/vault/key/open` | `openKey()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/vault/key/migrate` | `migrateKey()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/vault/config` | `getConfig()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/vault/config` | `updateConfig()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/vault/objects` | `listObjects()` | `Session / SecurityConfig` |
-| `POST` | `/api/v1/vault/objects/{id}` | `createObject()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/vault/objects/{id}/chunks/{index}` | `uploadChunk()` | `Session / SecurityConfig` |
-| `GET` | `/api/v1/vault/objects/{id}/chunks/{index}` | `downloadChunk()` | `Session / SecurityConfig` |
-| `PUT` | `/api/v1/vault/objects/{id}/state` | `updateState()` | `Session / SecurityConfig` |
-| `DELETE` | `/api/v1/vault/objects/{id}` | `deleteObject()` | `Session / SecurityConfig` |
-
-## `SpaForwardController` Deep-Link Forwarders (43 Routes)
-
-Direct browser refreshes on SPA routes are forwarded to `index.html` by these `GET` mappings:
-
-| Method | Frontend Route Pattern | Forward Handler |
-| --- | --- | --- |
-| `GET` | `/` | `fixedRoutes()` |
-| `GET` | `/recover` | `fixedRoutes()` |
-| `GET` | `/forgot-password` | `fixedRoutes()` |
-| `GET` | `/discover` | `fixedRoutes()` |
-| `GET` | `/articles` | `fixedRoutes()` |
-| `GET` | `/article-collections` | `fixedRoutes()` |
-| `GET` | `/vault` | `fixedRoutes()` |
-| `GET` | `/profile` | `fixedRoutes()` |
-| `GET` | `/login` | `fixedRoutes()` |
-| `GET` | `/register` | `fixedRoutes()` |
-| `GET` | `/setup` | `fixedRoutes()` |
-| `GET` | `/change-password` | `fixedRoutes()` |
-| `GET` | `/library` | `fixedRoutes()` |
-| `GET` | `/recycle-bin` | `fixedRoutes()` |
-| `GET` | `/annotations` | `fixedRoutes()` |
-| `GET` | `/annotations/books` | `fixedRoutes()` |
-| `GET` | `/annotations/articles` | `fixedRoutes()` |
-| `GET` | `/annotations/all` | `fixedRoutes()` |
-| `GET` | `/library/all` | `fixedRoutes()` |
-| `GET` | `/library/overview` | `fixedRoutes()` |
-| `GET` | `/search` | `fixedRoutes()` |
-| `GET` | `/categories` | `fixedRoutes()` |
-| `GET` | `/booklists` | `fixedRoutes()` |
-| `GET` | `/virtual-library` | `fixedRoutes()` |
-| `GET` | `/knowledge-graph` | `fixedRoutes()` |
-| `GET` | `/settings` | `fixedRoutes()` |
-| `GET` | `/settings/display-books` | `fixedRoutes()` |
-| `GET` | `/display-books` | `fixedRoutes()` |
-| `GET` | `/admin/users` | `fixedRoutes()` |
-| `GET` | `/admin/file-operations` | `fixedRoutes()` |
-| `GET` | `/admin/recycle-bin` | `fixedRoutes()` |
-| `GET` | `/admin/library-roots` | `fixedRoutes()` |
-| `GET` | `/admin/reader-fonts` | `fixedRoutes()` |
-| `GET` | `/admin/updates` | `fixedRoutes()` |
-| `GET` | `/annotations/posts/{kind}/{postId}` | `readerRoute()` |
-| `GET` | `/articles/{articleId}` | `readerRoute()` |
-| `GET` | `/article-collections/{collectionId}` | `readerRoute()` |
-| `GET` | `/library/uploads/{uploadId}` | `readerRoute()` |
-| `GET` | `/library/books/{bookId}` | `readerRoute()` |
-| `GET` | `/library/books/{bookId}/edit` | `readerRoute()` |
-| `GET` | `/reader/{bookId}` | `readerRoute()` |
-| `GET` | `/categories/{categoryId}` | `readerRoute()` |
-| `GET` | `/booklists/{booklistId}` | `readerRoute()` |
+Next, see how Humite authorizes every page and endpoint across the four household roles: [RBAC Permissions Matrix (64 Codes)](permissions.md).

@@ -17,8 +17,8 @@
 <rect x="42" y="328" width="304" height="175" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="2.2"/>
 <rect x="42" y="328" width="304" height="52" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2.2"/>
 <line x1="42" y1="380" x2="346" y2="380" stroke="#0891b2" stroke-width="1.6"/>
-<text x="56" y="349" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">ReaderWorkspace (EPUB &amp; PDF)</text>
-<text x="56" y="370" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#155e75">双引擎阅读工作台</text>
+<text x="56" y="349" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">ReaderWorkspace (EPUB / PDF / Text)</text>
+<text x="56" y="370" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#155e75">三引擎多格式阅读工作台</text>
 <text x="56" y="404" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• EPUB.js CFI 章节重排、双栏跨页与自定义字体</text>
 <text x="56" y="426" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PDF.js HTTP Range 按需分片与 PdfImageSpread</text>
 <text x="56" y="448" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 多色高亮划线、批注草稿防丢与书签同步</text>
@@ -52,8 +52,8 @@
 <text x="438" y="230" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• HUMITE_SESSION（JDBC 持久化, SameSite=Strict）</text>
 <text x="438" y="252" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• CookieCsrfFilter（XSRF-TOKEN / X-XSRF-TOKEN）</text>
 <text x="438" y="274" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• InitializationRequired(503) &amp; MustChangePassword(403)</text>
-<text x="438" y="296" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• ApiPermissionPolicy（62 项 RBAC + 资源归属校验）</text>
-<text x="438" y="318" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 46 个业务 Controller（204 条 HTTP 路由）+ 43 条 SPA 转发</text>
+<text x="438" y="296" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• ApiPermissionPolicy（64 项 RBAC + 资源归属校验）</text>
+<text x="438" y="318" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 41 个业务 Controller（221 条 OpenAPI 接口）+ 39 条 SPA 转发</text>
 <text x="438" y="340" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• VaultKeyCipher（HUMITE_TWO_FACTOR_ENCRYPTION_KEY）</text>
 <text x="438" y="362" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• AiSettingsCrypto（HUMITE_AI_SETTINGS_ENCRYPTION_KEY）</text>
 <text x="438" y="384" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• PublicWebFetcher 公网 DNS 校验与防 SSRF 净化</text>
@@ -74,8 +74,8 @@
 <line x1="852" y1="447" x2="1144" y2="447" stroke="#ca8a04" stroke-width="1.6"/>
 <text x="866" y="416" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">humite-postgres 命名数据卷</text>
 <text x="866" y="437" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#854d0e">容器 postgres:18-alpine</text>
-<text x="866" y="471" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 10 个 Flyway 迁移脚本（V1–V7, V9–V11）</text>
-<text x="866" y="493" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 71 张业务/权限/会话/批处理物理表</text>
+<text x="866" y="471" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 14 个 Flyway 迁移脚本（V1–V7, V9–V15）</text>
+<text x="866" y="493" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 74 张业务/权限/会话/批处理物理表（含 Flyway 共 75 表）</text>
 <text x="866" y="515" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• humite_bump_catalog_revision 触发器</text>
 <text x="866" y="537" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 仅容器内网互通，不暴露宿主机端口</text>
 <rect x="424" y="596" width="720" height="278" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
@@ -85,7 +85,7 @@
 <line x1="440" y1="688" x2="664" y2="688" stroke="#059669" stroke-width="1.6"/>
 <text x="454" y="657" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Bind: HUMITE_LIBRARY_MAIN</text>
 <text x="454" y="678" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#065f46">主书库挂载 /library/main</text>
-<text x="454" y="712" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 原始 EPUB / PDF 馆藏文件</text>
+<text x="454" y="712" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 10 种格式原始电子书与漫画馆藏文件</text>
 <text x="454" y="734" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• .humite-assets 封面缓存</text>
 <text x="454" y="756" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• .humite-staging 上传暂存</text>
 <text x="454" y="778" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• .humite-trash 回收站隔离区</text>

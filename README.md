@@ -1,12 +1,12 @@
 # Project Atlas — Elexvx Docs
 
-基于 **Next.js 16 + Fumadocs 16** 构建的双语静态开发者文档站。统一预览地址为 `http://127.0.0.1:4173/`：根地址 `/`（及 `/en/`）展示带逐字母代码解码悬停动效与交互团子角色的 Elexvx 首页，`/docs`（及 `/en/docs`）自动跳转至默认开放文档集合 `/humite/`。全站始终只从根目录启动单一预览服务。
+基于 **Next.js 16 + Fumadocs 16** 构建的双语静态开发者与产品文档站。统一预览地址为 `http://127.0.0.1:4173/`：根地址 `/`（及 `/en/`）展示带逐字母代码解码悬停动效与交互团子角色的 Elexvx 首页，`/docs`（及 `/en/docs`）自动跳转至默认开放文档集合 `/humite/`。全站始终只从根目录启动单一预览服务。
 
-当前开放模块为 **Humite（书林）** 自托管数字藏书阁完整双语文档（中文与英文各 **24 篇** Humite 专题文档，共 **48 份** Markdown 原文导出与 **52 条** 预渲染路由，覆盖零基础图文用户手册、三维明式书楼「观文藏阁」、文章剪藏与加密书库、15 面板后台管理、Docker / NAS 部署备份、UML 架构与状态机、全栈双语国际化、71 表数据字典与 43 条前端路由矩阵、204 条 HTTP 接口与 62 项 RBAC 权限、QA 验收与 Clean Code 审计）。
+当前开放模块为 **Humite（书林）** 自托管数字藏书阁完整双语文档（中文与英文各 **21 篇** Humite 专题文档，共 **42 份** Markdown 原文导出与 **46 条** 预渲染路由，配套 **39 张** 基于真实沙盒运行实例采集的实机界面与 WebGL 三维场景截图，完整覆盖 10 种电子书与漫画格式编目、三引擎纸感阅读工作台、三维明式书楼「观文藏阁」、文章剪藏与端到端加密书库、7 大分组 17 面板后台治理、Docker / NAS / 飞牛 fnOS `.fpk` 部署、10 张 UML 架构与状态机图、74 张业务/框架表与 39 条前端路由、221 条 OpenAPI 接口与 64 项 RBAC 权限与 QA 验收清单）。
 
 ## Development
 
-Requires Node.js 22+ (24 LTS recommended) and pnpm.
+Requires Node.js 22+ (24+ recommended) and pnpm.
 
 ```sh
 pnpm install
@@ -23,4 +23,4 @@ pnpm test:e2e   # 运行全套真浏览器 E2E 回归测试
 
 | Module | Repository | Source revision |
 | --- | --- | --- |
-| Humite | `johntao2004/Humite` | `v1.0.0` (`9baa438` + `V9`–`V11` full-stack i18n, system updates & login 2FA; see `content/humite/zh/release-verification.md`) |
+| Humite | `elexvx/Humite` | `v1.0.0` (`015539f`, Flyway `V1`–`V15`, 74 application/framework tables, 42 controllers / 221 OpenAPI endpoints, 64 RBAC permissions) |

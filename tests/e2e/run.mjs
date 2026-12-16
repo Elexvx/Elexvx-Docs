@@ -94,10 +94,10 @@ Options:
 }
 
 function validateManifestInvariants() {
-  assertEqual(ALL_ROUTES.length, 52, 'Manifest ALL_ROUTES count');
-  assertEqual(SITEMAP_ROUTES.length, 50, 'Manifest SITEMAP_ROUTES count');
-  assertEqual(STATIC_ASSETS.length, 36, 'Manifest STATIC_ASSETS count');
-  assertEqual(RAW_MARKDOWN_PATHS.length, 48, 'Manifest RAW_MARKDOWN_PATHS count');
+  assertEqual(ALL_ROUTES.length, 46, 'Manifest ALL_ROUTES count');
+  assertEqual(SITEMAP_ROUTES.length, 44, 'Manifest SITEMAP_ROUTES count');
+  assertEqual(STATIC_ASSETS.length, 64, 'Manifest STATIC_ASSETS count');
+  assertEqual(RAW_MARKDOWN_PATHS.length, 42, 'Manifest RAW_MARKDOWN_PATHS count');
 
   const allTests = [...tier1Tests, ...tier2Tests, ...tier3Tests, ...tier4Tests, ...tier5Tests];
   assertEqual(tier1Tests.length, 20, 'Tier 1 test count');

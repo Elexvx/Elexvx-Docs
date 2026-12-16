@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1480" height="880" viewBox="0 0 1480 880">
   <rect width="1480" height="880" fill="#ffffff"/>
-  <text x="740.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 1-1  Humite v1.0全量 47 控制层组件 / 204 业务 HTTP 端点全景图</text>
-  <text x="740.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">46 个业务 Controller（204 条 HTTP 路由）+ SpaForwardController（43 条 SPA 路由）+ ApiExceptionHandler（基线 v1.0.0 · 9baa438）</text>
+  <text x="740.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 1-1  Humite v1.0全量 42 控制层组件 / 221 业务 OpenAPI 端点全景图</text>
+  <text x="740.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">41 个业务 Controller（221 条 OpenAPI 接口 / 175 路径）+ SpaForwardController（39 条 SPA 路由）+ ApiExceptionHandler（基线 v1.0.0 · 015539f）</text>
   <rect x="24" y="88" width="346" height="240" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
 <rect x="24" y="88" width="346" height="52" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
 <line x1="24" y1="140" x2="370" y2="140" stroke="#2563eb" stroke-width="1.6"/>
@@ -40,7 +40,7 @@
 <rect x="1110" y="88" width="346" height="240" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>
 <rect x="1110" y="88" width="346" height="52" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/>
 <line x1="1110" y1="140" x2="1456" y2="140" stroke="#0d9488" stroke-width="1.6"/>
-<text x="1124" y="109" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">UploadPrecheck · BookUpload · Metadata · Terms</text>
+<text x="1124" y="109" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">BookUpload · LibraryTransfer · Metadata · Terms</text>
 <text x="1124" y="130" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#115e59">D4 流式上传、书目编目与外部书源（24）</text>
 <text x="1124" y="164" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /book-uploads/precheck（SHA-256 去重预检）</text>
 <text x="1124" y="186" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /book-uploads, PUT /{id}/content</text>
@@ -52,7 +52,7 @@
 <rect x="24" y="344" width="346" height="52" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2.2"/>
 <line x1="24" y1="396" x2="370" y2="396" stroke="#0891b2" stroke-width="1.6"/>
 <text x="38" y="365" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">Reading · PublicReading · Excerpt · ReaderFont</text>
-<text x="38" y="386" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#155e75">D5 双引擎阅读、摘录、时长与字体（14）</text>
+<text x="38" y="386" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#155e75">D5 三引擎阅读、摘录、时长与字体（14）</text>
 <text x="38" y="420" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /books/{bookId}/content（支持 HTTP Range）</text>
 <text x="38" y="442" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /books/{id}/download（原书文件下载）</text>
 <text x="38" y="464" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /books/{bookId}/position（revision 并发锁）</text>
@@ -106,7 +106,7 @@
 <rect x="386" y="600" width="346" height="240" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2.2"/>
 <rect x="386" y="600" width="346" height="52" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2.2"/>
 <line x1="386" y1="652" x2="732" y2="652" stroke="#e11d48" stroke-width="1.6"/>
-<text x="400" y="621" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">LibraryRoot · FileOperation · History · Recycle</text>
+<text x="400" y="621" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">LibraryRoot · LibraryTransfer · FileOp · Recycle</text>
 <text x="400" y="642" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#881337">D10 书库巡检、受控文件事务与回收站（15）</text>
 <text x="400" y="676" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/POST /library-roots, /check, /preview, /content-storage</text>
 <text x="400" y="698" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• POST /file-operations/preview（5m TTL 指纹快照）</text>
@@ -128,7 +128,7 @@
 <rect x="1110" y="600" width="346" height="240" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2.2"/>
 <rect x="1110" y="600" width="346" height="52" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2.2"/>
 <line x1="1110" y1="652" x2="1456" y2="652" stroke="#475569" stroke-width="1.6"/>
-<text x="1124" y="621" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">SiteSettings · Mail · SystemUpdates · SpaForward</text>
+<text x="1124" y="621" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">SiteSettings · AdvancedSettings · Updates · SPA</text>
 <text x="1124" y="642" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">D12 站点设置、邮件、在线更新与壳层（13+SPA）</text>
 <text x="1124" y="676" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET/PUT /site-settings（站名/备案/三维书楼/收录开关）</text>
 <text x="1124" y="698" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• GET /robots.txt &amp; GET /api/v1/site-settings/robots.txt</text>

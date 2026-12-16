@@ -28,9 +28,6 @@
     "api",
     "api-endpoints",
     "permissions",
-    "qa-checklist",
-    "release-verification",
-    "clean-code-audit",
-    "screenshot-credits"
+    "qa-checklist"
   ]
 }

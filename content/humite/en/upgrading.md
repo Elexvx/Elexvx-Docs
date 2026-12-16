@@ -1,31 +1,59 @@
 ---
-title: Upgrade Engine Internals & Legacy Compatibility (Engineering)
-description: "Humite v1.0.0 engineering upgrade specification: SystemUpdateService check states, system_upgrade_jobs state machine, Flyway forward-only rules, and legacy Silvae compatibility."
+title: Upgrading & Automated Schema Migrations
+description: Safely upgrade Humite via the least-privilege docker-socket-proxy in-app updater, CLI rolling Compose pulls, or Feiniu fnOS .fpk packages, backed by forward-only Flyway migrations.
 ---
 
-This **Engineering Reference** explains the `updates` subsystem introduced in `V10__system_updates.sql`, production Docker rolling-update rules, and backward compatibility with legacy `Silvae` installations.
+Humite is engineered for **zero-manual-SQL upgrades**: starting a newer image automatically acquires a PostgreSQL advisory lock and applies any pending Flyway schema migrations before serving traffic.
 
-## 1. Online Update Detection & Upgrade Job State Machine (`V10`)
+## 1. Recommended: Least-Privilege In-App Self-Update (`--self-update-proxy`)
 
-- **Runtime Detection**: `SystemUpdateService` detects whether the server is running inside `DOCKER` or a `LOCAL` host process and exposes capability metadata on `GET /api/v1/system-updates/status`.
-- **Release Channels & Cadence**: Supports `STABLE` (filters out pre-releases) and `PRERELEASE` channels, configurable `1–168` hour background polling, per-version dismissal (`POST /api/v1/system-updates/dismiss`), and classified upstream check states (`IDLE`, `UP_TO_DATE`, `UPDATE_AVAILABLE`, `RATE_LIMITED`, `TIMEOUT`, `UNAVAILABLE`, `INVALID_RESPONSE`).
-- **Upgrade Job Lifecycle (`system_upgrade_jobs`)**:
-  `PENDING` → `CHECKING` → `PULLING` → `APPLYING` → `RESTARTING` → `SUCCEEDED` / `FAILED` / `BLOCKED`.
-  Inside isolated Docker containers without host updater privileges, the service safely reports restricted mode and renders copyable host `docker compose` commands in the UI.
+Mounting raw `/var/run/docker.sock` directly into a web application container exposes root-equivalent host privileges. Humite `v1.0.0` solves this via **`docker/compose.socket-proxy.yaml`**:
 
-## 2. Production Rolling Upgrade & Rollback Rules
+### Step 1: Enable the Restricted Socket Proxy Sidecar
 
-1. Snapshot PostgreSQL (`pg_dump -Fc`), `humite-data`, and `.env` prior to pulling new images.
-2. Pull and recreate `app` and `worker`:
-   ```bash
-   docker compose pull app worker
-   docker compose up -d app worker
-   ```
-3. On startup, `app` acquires a PostgreSQL Flyway advisory lock, applies pending `V*__*.sql` scripts, verifies historical checksums, and opens `/actuator/health/readiness`.
-4. **Rollback Boundary**: Because Flyway migrations are forward-only, rolling back across a release that applied new schema versions requires restoring the paired pre-upgrade `pg_dump` snapshot alongside `humite-data`.
+```bash
+bash docker/deploy.sh --self-update-proxy
+```
 
-## 3. Legacy `Silvae` Compatibility
+This launches an isolated `socket-proxy` sidecar on an internal Docker network that allowlists only image pulls and stack container lifecycle calls required to roll `app` and `worker`.
 
-- **Internal Managed Directories**: New writes target `.humite-trash`, `.humite-staging`, `.humite-versions`, `.humite-cache`, and `.humite-assets`, while `InternalPaths` keeps read compatibility and scan exclusions for legacy `.silvae-*` directories.
-- **Vault Envelope Migration (`POST /api/v1/vault/key/migrate`)**: Upgrades legacy KDF key envelopes seamlessly upon verified 2FA unlock without re-uploading encrypted `1 MiB` chunks.
-- **Google Books Removal (`V6`)**: Automatically cleans deprecated `GOOGLE_BOOKS` provider rows and cached lookups during migration, standardizing on `OPEN_LIBRARY` and `WIKIDATA`.
+### Step 2: Trigger Upgrades from `#system/updates`
+
+1. Sign in as `OWNER` or `ADMIN` and open **Settings → System & Updates → System Updates (`#system/updates`)**.
+2. Click **Check for Updates** (or rely on scheduled `1–168h` checks against `elexvx/Humite` GitHub Releases).
+3. After taking a routine [3-artifact hot backup](operations.md), click upgrade—Humite logs a `system_update_jobs` audit record, pre-pulls the new image (default `15m` timeout), and recreates `app` and `worker` cleanly.
+
+## 2. Standard CLI Rolling Upgrade
+
+For zero-socket deployments (`bash docker/deploy.sh`), upgrade from the terminal in three commands:
+
+```bash
+cd Humite
+
+# 1. Take a pre-upgrade PostgreSQL snapshot for instant rollback safety
+docker compose exec -T postgres sh -c 'pg_dump -U "${POSTGRES_USER:-humite}" -Fc "${POSTGRES_DB:-humite}"' > "./humite-pre-upgrade-$(date +%Y%m%d).dump"
+
+# 2. Pull latest orchestration scripts and container image (ghcr.io/elexvx/humite:latest)
+git pull --ff-only
+docker compose pull app worker
+
+# 3. Recreate containers and verify readiness probe
+bash docker/deploy.sh
+```
+
+To pin a deterministic release tag instead of floating on `latest`, set `HUMITE_IMAGE` in `.env`:
+
+```dotenv
+HUMITE_IMAGE=ghcr.io/elexvx/humite:1.0.0
+```
+
+## 3. Feiniu fnOS (`.fpk`) Package Upgrades
+
+On Feiniu fnOS, download the new `humite-v<version>.fpk` (or build via `bash scripts/build-fpk.sh <version>`) and upload it through **fnOS App Center → Manual Install**. Existing PostgreSQL data, book mounts, and `/var/lib/humite/keys` encryption keys are preserved intact across package upgrades.
+
+## 4. Flyway Migration Concurrency & Rollback Discipline
+
+1. **Advisory-Locked Startup Migrations**: Flyway `12.4.0` serializes schema checks against `flyway_schema_history`, so concurrent `app` and `worker` boots never race.
+2. **Forward-Only Schema Rule**: Never point an older Humite binary at a database already migrated to a newer Flyway version; if you ever need to downgrade binaries, restore the pre-upgrade `pg_dump` snapshot taken before upgrading.
+
+Next, set up a local full-stack development environment and run Humite's architectural and Checkstyle gates: [Local Build, Architecture Gates & Development Guide](development.md).

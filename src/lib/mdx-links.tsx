@@ -13,6 +13,11 @@ function normalizeDocHref(href: string): string {
   return href;
 }
 
+function isStaticFileHref(href: string): boolean {
+  const clean = href.split(/[?#]/)[0];
+  return /\.[a-z0-9]+$/i.test(clean) && !/\.html?$/i.test(clean);
+}
+
 export function DocLink(props: ComponentPropsWithoutRef<'a'>) {
   const { href, download, children, ...rest } = props;
   if (download != null && download !== false) {
@@ -36,6 +41,13 @@ export function DocLink(props: ComponentPropsWithoutRef<'a'>) {
   ) {
     return (
       <a href={href} target="_blank" rel="noreferrer" {...rest}>
+        {children}
+      </a>
+    );
+  }
+  if (isStaticFileHref(href)) {
+    return (
+      <a href={href} {...rest}>
         {children}
       </a>
     );

@@ -1,74 +1,82 @@
 ---
-title: Zero-to-One Install & First Book (User Guide)
-description: Beginner-friendly step-by-step guide to installing Humite with Docker, creating your Site Owner account, uploading your first EPUB or PDF, and adding Humite to your phone home screen.
+title: 5-Minute Install & First Book
+description: Launch Humite with the official one-command Docker script, initialize your Site Owner account, and upload your first ebook onto the shelf.
 ---
 
-You don't need any server administration background to set up Humite. Whether you're installing on a Windows PC, Mac, Linux mini PC, or a home NAS (Synology, UGREEN, fnOS, ZSpace, QNAP), follow these **5 straightforward steps** and you'll be turning pages in about ten minutes.
+This guide walks you from a fresh machine to a live **Humite** digital library in **under five minutes**—covering prerequisites, one-command Docker deployment, Site Owner initialization, and uploading your very first book.
 
-## Step 1: Install Docker
+## 1. Prerequisites
 
-Humite packages its web interface, background organizer, and database into standard **Docker** containers so you don't have to install Java or database software manually:
+Before running the installer, verify the following basics on your host:
 
-- **Windows 10/11 or Mac**: Download and install **Docker Desktop** from the official Docker website, launch it, and wait until the bottom-left status indicator turns green.
-- **Synology / UGREEN / fnOS / QNAP NAS**: Open your NAS App Center / Package Center and install **Docker** (called **Container Manager** on Synology DSM 7.2+).
-- **Linux Mini PC or Cloud Server**: Make sure Docker Engine and the Docker Compose plugin are installed and port `8080` is free (or pick any other port in Step 2).
+- **Hardware**: Any Windows, macOS, or Linux computer; a Docker-capable home NAS (Synology DSM, QNAP QTS, UGREEN UGOS Pro, ZSpace, or Feiniu fnOS); or a Linux cloud VM with at least 2 vCPUs and 2 GB RAM (`amd64` and `arm64` are both supported).
+- **Software**: **Docker** and **Docker Compose v2** (`docker compose version` should print v2.x+). If you run Feiniu fnOS, you can also install the native `.fpk` package (`com.elexvx.humite`) documented in the [Production Deployment Guide](deployment.md).
+- **Disk Space**: Around `1.5 GB` for containers and PostgreSQL 18, plus storage for your ebooks and archived article images.
 
-## Step 2: Launch Humite (Pick Option A or Option B)
+## 2. Launch Humite with One Command
 
-Choose whichever launch style fits your device best:
+Open a terminal (or SSH into your NAS) and run the official deployment script from the Humite repository root:
 
-### Option A: Zero-Prompt One-Click Script (Best for PC, Mac & Linux)
+```bash
+git clone https://github.com/elexvx/Humite.git
+cd Humite
+bash docker/deploy.sh
+```
 
-1. Download or clone the `johntao2004/Humite` repository from GitHub and open a terminal inside the `Humite` folder.
-2. Run the turnkey deployment script:
-   ```bash
-   bash docker/deploy.sh
-   ```
-3. The script handles everything automatically with **zero interactive prompts**:
-   - If `.env` does not exist yet, it copies `.env.example` (`chmod 600`) and generates strong random credentials for `POSTGRES_PASSWORD`, `HUMITE_AI_SETTINGS_ENCRYPTION_KEY`, and `HUMITE_TWO_FACTOR_ENCRYPTION_KEY`.
-   - Creates the default `./data/library` host books folder (`HUMITE_LIBRARY_MAIN`).
-   - Pulls `ghcr.io/johntao2004/humite:latest` (falling back automatically to a local multi-stage build if unreachable, or pass `--build` to force a local build), launches `postgres`, `app`, and `worker`, and waits until `/actuator/health/readiness` reports healthy (usually 30–90 seconds).
+`bash docker/deploy.sh` automates the entire bootstrap sequence with zero manual `.env` editing required:
+1. **Generates a locked-down `.env` (`chmod 600`)**: Creates a cryptographically random `POSTGRES_PASSWORD` alongside default port `HUMITE_HTTP_PORT=8080` and host library mount `HUMITE_LIBRARY_MAIN=./data/library`.
+2. **Persists dual 256-bit instance encryption keys**: On first boot, `docker/entrypoint.sh` generates `ai-settings-encryption-key` and `two-factor-encryption-key` inside the `/var/lib/humite/keys` volume so encrypted AI credentials and TOTP/Vault key envelopes survive container upgrades.
+3. **Starts `postgres`, `app`, and `worker` with health checks**: Applies all 14 Flyway schema migrations (`V1`–`V15`) automatically and waits until `/actuator/health/readiness` reports `UP`.
 
-### Option B: Folder + `compose.yaml` (Best for Home NAS GUI)
+To enable **one-click in-app container upgrades** from **Settings → System Updates**, pass `--self-update-proxy` so Humite deploys a least-privilege `docker-socket-proxy` sidecar:
 
-If you prefer clicking inside your NAS graphical interface:
+```bash
+bash docker/deploy.sh --self-update-proxy
+```
 
-1. Create a folder named `humite` in your NAS shared storage, and create a `books` subfolder inside it.
-2. Copy `compose.yaml` and `.env.example` from the repository into `humite`, then rename `.env.example` to `.env`.
-3. Edit `.env` to set a strong database password (`POSTGRES_PASSWORD=`), your web port (`HUMITE_HTTP_PORT=8080`), and your books folder (`HUMITE_LIBRARY_MAIN=./books` or an absolute NAS path such as `/volume1/docker/humite/books`). Encryption keys can stay blank—the container automatically generates and persists them inside the `humite-data` volume on first launch (see [Home NAS & Cloud Server Deployment](deployment.md)).
-4. Open Docker / Container Manager on your NAS → **Projects (Compose)** → **Create**, select the `humite` folder, and click **Start**. All three containers (`app`, `worker`, and `postgres`) will come online automatically.
+Once the script finishes, open `http://<your-server-ip>:8080` (or `http://localhost:8080` locally) in any modern browser.
 
-## Step 3: Create the Unique Site Owner Account
+## 3. Create Your Site Owner Account
 
-Open Chrome, Safari, Edge, or Firefox:
-- On the same computer, visit `localhost:8080`.
-- On another device on your home Wi-Fi, visit `<your-NAS-LAN-IP>:8080`.
+On a fresh database, Humite automatically redirects every route to the one-time **Create Site Owner** wizard (`/setup`). Only this initial account receives the permanent `OWNER` role; as soon as setup succeeds, `/setup` is sealed permanently.
 
-On first launch, Humite automatically opens the **Site Owner Setup** screen. Fill in the form fields below:
+![First-Time Setup Wizard: Creating the Unique Site Owner Account](/humite-assets/screenshots/humite-setup.png)
 
-1. **Display Name**: How your name appears on booklists and essays (for example, "Alex" or "Curator"). You can change this anytime in Profile.
-2. **Username**: Your login handle (`3–80` letters, numbers, dots, underscores, or hyphens).
-3. **Password & Confirm Password**: At least **8 characters** (up to 64 characters).
-4. **Click "Create Site Owner Account"**: You'll be signed right into your new library, and the `/setup` page permanently locks itself so nobody else can claim Owner access.
+Fill in the three fields on screen:
+1. **Username**: `3–80` characters using letters, digits, dots, underscores, or hyphens (for example, `johntao`).
+2. **Display Name**: Your friendly reader name shown on shared booklists and reading essays (for example, `书林主人`).
+3. **Password & Confirm Password**: Minimum 8 characters by default (configurable later under **Settings → Sign-in & Security**).
 
-## Step 4: Upload & Open Your Very First Book
+Click **Create Owner Account** to sign in straight to your library shelf. On subsequent visits after signing out, household members sign in through the clean Humite login screen:
 
-Let's put your first book onto the shelf right away:
+![Humite Sign-In Screen for Household Members](/humite-assets/screenshots/humite-login.png)
 
-1. In the top-right corner of **Library**, click the coral **Upload Books** button.
-2. **Drag & Drop Files**: Drop `.epub` or `.pdf` files into the dashed box (up to **20 books per batch**, up to **2 GB** per file).
-3. **Instant Duplicate Check**: Before uploading even starts, Humite checks each file's fingerprint so you never upload the same book twice.
-4. **Click "Start Upload"**: Once finished, click **Edit Metadata** next to the book, verify its extracted title, author, and cover, and click **Confirm & Add to Library** at the bottom right.
-5. Back on the bookshelf, click your book's cover and press **Start Reading**!
+## 4. Upload & Commit Your First Book
 
-## Step 5: Add Humite to Your Phone & Tablet Home Screen
+With your shelf open, adding your first book takes three quick steps:
 
-Any phone or tablet on your home Wi-Fi can open `<your-NAS-LAN-IP>:8080` and read with a thumb-friendly 5-tab bottom bar:
+### Step 1: Drag Ebooks into the Upload Dialog
 
-![Mobile 5-Tab Bottom Bar and Home Screen Shortcut](/humite-assets/screenshots/humite-library-mobile.png)
+Click the **Upload Books** button in the top-right toolbar and drop in any `EPUB`, `PDF`, `MOBI`, `AZW3`, `FB2`, `TXT`, or `CBZ` files (up to **20 files per batch** and **2048 MB per file** by default—both adjustable anytime under **Settings → Advanced Settings**).
 
-To make Humite open full-screen just like a native app:
-- **iPhone / iPad (Safari)**: Tap the **Share** button → **Add to Home Screen** → **Add**.
-- **Android (Chrome)**: Tap the **⋮** menu → **Add to Home screen** or **Install app**.
+![Upload Books Dialog Showing Available Disk Space and Instant Precheck](/humite-assets/screenshots/humite-upload-dialog.png)
 
-Next up, take a 3-minute tour of [Sign-In, Navigation, Themes & Global Search](user-guide.md), or jump straight to [Uploading, Auto-Metadata & Organizing Your Shelf](catalog-and-upload.md).
+### Step 2: Review & Enrich Draft Metadata
+
+Once uploaded, click **Edit Details** to inspect the staged draft. Humite automatically pre-fills embedded title, author, publisher, publication date, ISBN, word count, and cover art:
+
+![Metadata Review Form: Title, Author, ISBN, Language & AI Enrichment](/humite-assets/screenshots/humite-upload-review.png)
+
+- Query **Open Library** or **Wikidata** to pull missing bibliographic records, or click **AI** next to supported fields after configuring an AI provider to classify Thema subjects automatically.
+- Click **Replace Cover** below the cover preview if you want to upload and crop custom cover artwork.
+
+### Step 3: Commit to the Library & Start Reading
+
+Click **Confirm Import** at the bottom of the form. Humite atomically moves the staged file into your primary library root and indexes its metadata. Click your newly shelved book to view its full detail page—complete with personal star rating, Read/Archive toggles, Thema subject trail, and **Start Reading** button!
+
+![Book Detail Page: Cover, Star Rating, Thema Trail & Start Reading](/humite-assets/screenshots/humite-book-detail.png)
+
+## 5. What to Explore Next
+
+- Ready to invite family members or configure AI providers? Visit the [Administration Guide](administration.md).
+- Want a tour of desktop menus, mobile bottom tabs, Paper/Night themes, bilingual switching, and global search? Continue to [Sign-In, Navigation & Global Search](user-guide.md).

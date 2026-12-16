@@ -97,14 +97,14 @@ export const tier1Tests = [
     id: 'T1-R3',
     tier: 1,
     feature: 'F1 Toolchain & Build',
-    name: 'Decoupled content/humite/<lang>/ holds 24+24 docs with zero @rspress/core imports',
+    name: 'Decoupled content/humite/<lang>/ holds 21+21 docs with zero @rspress/core imports',
     fn: async () => {
       assert(!fs.existsSync(path.join(ROOT_DIR, 'content', 'site')), 'content/site must be removed');
       const zhDocs = listFilesRecursive(path.join(ROOT_DIR, 'content', 'humite', 'zh')).filter(f => /\.mdx?$/.test(f));
       const enDocs = listFilesRecursive(path.join(ROOT_DIR, 'content', 'humite', 'en')).filter(f => /\.mdx?$/.test(f));
 
-      assertEqual(zhDocs.length, 24, 'Chinese content doc count');
-      assertEqual(enDocs.length, 24, 'English content doc count');
+      assertEqual(zhDocs.length, 21, 'Chinese content doc count');
+      assertEqual(enDocs.length, 21, 'English content doc count');
       assert(fs.existsSync(path.join(ROOT_DIR, 'content', 'humite', 'zh', 'meta.json')), 'content/humite/zh/meta.json must exist');
       assert(fs.existsSync(path.join(ROOT_DIR, 'content', 'humite', 'en', 'meta.json')), 'content/humite/en/meta.json must exist');
 
@@ -508,7 +508,7 @@ export const tier1Tests = [
     id: 'T1-D1',
     tier: 1,
     feature: 'F4 Docs Layout & MDX',
-    name: 'All 48 doc routes return HTTP 200 with <h1>, description, canonical, hreflang, and official SEO tags',
+    name: 'All 42 doc routes return HTTP 200 with <h1>, description, canonical, hreflang, and official SEO tags',
     fn: async ({ getServerOrigin }) => {
       const origin = await getServerOrigin();
       const errors = [];
@@ -619,20 +619,29 @@ export const tier1Tests = [
         const groups = aside.querySelectorAll(
           '.sidebar-group, section, [data-sidebar-group], [data-radix-scroll-area-viewport] button[aria-expanded], p',
         );
-        const activeLinks = Array.from(aside.querySelectorAll('a[aria-current="page"]')).map(a =>
-          a.getAttribute('href'),
-        );
+        const activeLinks = Array.from(aside.querySelectorAll('a[aria-current="page"]')).map(a => ({
+          href: a.getAttribute('href'),
+          text: a.textContent?.trim() || '',
+        }));
+        const docTitle =
+          document.querySelector('#nd-page > .doc-page-title, main h1, h1')?.textContent?.trim() || '';
         return {
           groupCount: groups.length,
           activeLinks,
+          docTitle,
         };
       });
 
       assert(Boolean(sidebar), 'Sidebar must exist');
       assert(sidebar.groupCount >= 5, `Expected 5 Humite sidebar groups, got ${sidebar.groupCount}`);
       assert(
-        sidebar.activeLinks.some(href => href && href.includes('/humite/getting-started')),
+        sidebar.activeLinks.some(item => item.href && item.href.includes('/humite/getting-started')),
         `Expected active sidebar link for /humite/getting-started, got ${JSON.stringify(sidebar.activeLinks)}`,
+      );
+      assertEqual(
+        sidebar.activeLinks[0]?.text,
+        sidebar.docTitle,
+        'Sidebar active route label must match right-hand document <h1> title',
       );
     },
   }),

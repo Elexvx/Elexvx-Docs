@@ -1,67 +1,37 @@
 ---
-title: Humite 文档中心
-description: Humite（书林）私人与家庭数字藏书阁官方文档中心：包含零基础图文用户手册（从安装、传书、阅读批注到管理备份）与面向开发者的全量研发技术规范。
+title: Humite（书林）官方文档中心
+description: Humite（书林）自托管私人与家庭数字藏书阁官方文档中心：涵盖零门槛实机截图用户手册与面向工程团队的架构、数据表、OpenAPI 及 RBAC 技术规范。
 ---
 
-**Humite（中文名：书林）** 是一套可以装在家里 NAS、迷你主机、个人电脑或云服务器上的**私人与家庭数字藏书阁**。把你珍藏的 `EPUB`、`PDF` 电子书和公众号好文放进书林，全家人在电脑、平板和手机浏览器里打开网页就能读书、做彩色划线笔记、逛两层楼高的明代三维藏书阁 **「观文藏阁」**，还能把最私密的书锁进需要手机验证码才能打开的 **「加密书库」**。
+**Humite（书林）** 是一套由 Elexvx 打造、可部署在家庭 NAS、飞牛 fnOS、迷你主机、个人电脑或云服务器上的**自托管私人与家庭数字藏书阁**。它原生支持 **`EPUB`、`PDF`、`MOBI`、`AZW`、`AZW3`、`KFX`、`FB2`、`TXT`、`CBZ`、`DJVU` 共 10 种电子书与漫画格式**，内置多引擎纸感阅读器、五色荧光划线批注、微信公众号与网页长文离线剪藏、两层明代三维木构藏书楼 **「观文藏阁」**，以及基于 TOTP 动态码与浏览器端 `AES-256-GCM` 分块加密的 **「加密书库」**。
 
-![Humite 藏书楼桌面端书架实拍](/humite-assets/screenshots/humite-library-desktop.png)
+![Humite 藏书楼桌面端双排书架实机画面](/humite-assets/screenshots/humite-library-desktop.png)
 
-本套文档严格同步最新 **Humite `v1.0.0`（`9baa438`）** 代码，并彻底拆分为 **「用户文档（大白话图文指南）」** 与 **「研发文档（架构、类图、时序图与接口规范）」** 两套体系，按需阅读互不干扰：
+本套文档严格对齐 **Humite `v1.0.0`（仓库 `elexvx/Humite`，基线提交 `015539f`）** 真实运行代码。全站 **39 张界面与三维场景配图**均在独立沙盒环境中启动完整 PostgreSQL + API + Worker + Web 实例后实机采集，并划分为 **「用户文档」** 与 **「研发文档」** 两条阅读路径：
 
 <Cards>
-<Card title="用户文档（从安装到全功能实操）" description="零基础 · 图文一步一图" href="/humite/getting-started">
+<Card title="用户文档（从零部署到全功能图文实操）" description="零门槛 · 39 张实机截图逐步对照" href="/humite/getting-started">
 
-- 全程大白话讲解，不出现一行底层代码或数据库术语
-- 从第一次安装、创建主人账号到传书、裁剪封面、划线导出、剪藏文章、逛 3D 藏书楼，每个功能均提供详细文字步骤，并配以真实界面截图（所有配图均来自真实产品运行画面）
-- 覆盖全部 15 个后台管理面板、家庭 NAS 部署、三步备份恢复与常见小毛病自查
+- 全程采用直观清晰的界面语言，覆盖从一行脚本部署、初始化站点所有者账号，到上传 10 种格式电子书、Open Library / Wikidata 与 AI 自动补全书目的完整闭环
+- 详解三引擎在线阅读器、五色高亮与四种格式导出、阅读随笔、发现书单、跨书知识图谱、3D 观文藏阁漫游抽签、网页文章剪藏与端到端加密书库
+- 完整拆解后台 **7 大分组 17 个管理设置面板**、Docker / 群晖 / 威联通 / 飞牛 fnOS（`.fpk`）部署、整馆 ZIP 导入导出与日常排障
 
 </Card>
-<Card title="研发文档（类图、时序图与接口字典）" description="重技术 · 架构与源码契约" href="/humite/architecture">
+<Card title="研发文档（UML 架构、74 表字典与 221 接口规范）" description="源码级契约 · 10 张 UML 架构与状态机图" href="/humite/architecture">
 
-- 收录全部 10 张 UML 部署拓扑图、领域类图、时序图、泳道图、状态机与安全过滤链图
-- 详解 71 张 PostgreSQL 物理表、10 个 Flyway 迁移版本、全栈中英双语本地化解析链、受控文件锁租约与前端 43 条路由守卫
-- 完整列出 46 个业务 Controller（204 条 HTTP 接口）、62 项 RBAC 权限码、Maven + Checkstyle 源码构建测试与 Clean Code 审计
+- 收录全部 10 张 UML 2.5 部署拓扑图、用例图、74 表领域类图、Spring Security + `HumiteLocaleFilter` 安全过滤链图、流式上传与受控文件事务时序图、阅读器泳道图及生命周期状态机
+- 完整列出 PostgreSQL **74 张应用与框架表**（含 `flyway_schema_history` 共 75 表、14 个 Flyway 迁移版本 `V1`–`V15`）及前端 `App.tsx` **39 条显式路由规则**
+- 逐条收录 **42 个控制器组件（221 条 OpenAPI 3.1 接口 / 175 个路径）**、**64 项 RBAC 权限矩阵**、环境变量与 `#advanced` 数据库运行时配置对照及发布门禁规范
 
 </Card>
 </Cards>
 
-## 按你的身份快速挑起点
+## 按使用角色快速定位章节
 
-| 你是谁 | 你最想做什么 | 建议直接点这里 |
+| 你的角色 | 核心目标 | 推荐阅读路线 |
 | --- | --- | --- |
-| **第一次接触的新朋友** | 5 分钟看懂书林能干什么，从零把网站搭起来并传进第一本书 | [认识书林（功能总览）](overview.md) → [从零安装与第一次使用](getting-started.md) |
-| **家里的日常读者** | 登录改密码、在手机/电脑找书、调字体看书做笔记、逛 3D 藏书楼、存公众号文章 | [登录、菜单导航与找书](user-guide.md) → [在线看书、划线笔记与写随笔](reader-and-notes.md) → [书单、知识图谱与 3D 观文藏阁](discovery-and-ming-library.md) |
-| **负责整理书库的家人** | 批量上传新书、联网自动补封面简介、AI 自动贴标签、改文件名、从回收站救回误删书 | [传书、补资料与整理书架](catalog-and-upload.md) → [收藏网页文章与使用加密书库](articles-and-vault.md) |
-| **家里的“馆长”（站点所有者）** | 给家人开账号、设两步验证、配 AI 平台和邮箱、装到 NAS 并配域名、定期备份升级 | [后台管理设置全图解](administration.md) → [装在家里 NAS 或云服务器](deployment.md) → [日常备份、搬家恢复与升级](operations.md) → [常见问题手把手排查](troubleshooting.md) |
-| **前后端研发 / 运维工程师** | 研究系统架构、类图时序图、数据库字典、环境变量、OpenAPI 接口与自动化验收 | [系统架构、类图与时序图](architecture.md) → [数据库字典与前端路由矩阵](data-and-routes.md) → [HTTP 接口全量清单（204 条）](api-endpoints.md) → [RBAC 权限码目录（62 项）](permissions.md) |
-
-## 全站章节一览
-
-### 第一部分：用户文档（大白话图文手册）
-
-1. [认识书林：功能全景与家庭分工](overview.md)：用最直白的话讲清楚书林能帮你管什么、全家人怎么共用一个书库又互不窥探各自笔记。
-2. [从零安装与第一次使用](getting-started.md)：零基础安装 Docker、一键脚本启动、打开网页创建“站点所有者”账号、传进并读完第一本书。
-3. [登录、界面导航、换肤与全局搜索](user-guide.md)：登录与两步验证、找回密码、电脑顶部五大栏目、手机底部五格菜单、四种护眼主题、中英文切换、八合一全局搜索与个人中心。
-4. [传书、自动补齐资料与整理书架](catalog-and-upload.md)：按格式与学科筛书、一次拖拽上传 20 本书、自动防重、联网匹配封面简介、AI 智能生成简介与标签、写回原文件、安全改名与 30 天回收站。
-5. [在线看书、彩色划线笔记与写随笔](reader-and-notes.md)：阅读 EPUB 与 PDF、目录与书签、换字体调字号、五色高亮与下划线、AI 整理笔记、一键导出 Word/Excel/Markdown/CSV，以及撰写阅读随笔。
-6. [书单、知识图谱与 3D 明代藏书楼「观文藏阁」](discovery-and-ming-library.md)：新建与排序推荐书单、整理文章合集、生成跨书知识图谱，以及走进两层明式宫殿藏书楼散步挑书、抽每日书签卡片。
-7. [收藏网页文章与使用个人加密书库](articles-and-vault.md)：一键抓取微信公众号与网页好文（支持一次贴 20 个链接离线存图）、手动写图文，以及用手机验证器开启私密「加密书库」。
-8. [后台管理设置全图解（15 个面板逐一讲透）](administration.md)：书库空间检查、文件操作记录、回收站、给家人建账号、62 项角色权限开关、安全与登录两步验证、网站名称备案号、上传自定义字体、配 8 大 AI 平台、邮件服务与在线一键检查更新。
-9. [装在家里 NAS 或云服务器上](deployment.md)：群晖/飞牛/绿联/极空间 NAS 与云服务器挂载文件夹、设置读写权限、配置自己的专属域名与开启加密书库密钥。
-10. [日常备份、搬家恢复与版本升级](operations.md)：普通人也能看懂的“三份备份法”、换新电脑整站无损搬家、查看空间占用，以及在网页后台点按钮升级新版本。
-11. [常见问题手把手排查](troubleshooting.md)：忘了密码、换了新手机丢了验证码、网页反复跳回登录页、书库提示只读、AI 超时、微信图片抓不下来等问题的傻瓜式解决办法。
-
-### 第二部分：研发文档（架构、图表与工程规范）
-
-1. [系统架构、UML 类图与核心时序图](architecture.md)：收录部署拓扑图、总体用例图、领域模型类图、安全过滤链图、流式上传时序图、受控文件事务时序图、加密书库信封加解密时序图、阅读器泳道图与三大生命周期状态机。
-2. [数据库字典（71 表）、存储布局与前端路由（43 条）](data-and-routes.md)：PostgreSQL 18 全量物理表结构、PL/pgSQL 函数、10 个 Flyway 迁移演进、受管目录树及 React 路由守卫表。
-3. [环境变量与运行参数全表](configuration.md)：`.env`、Spring Boot `api`/`worker` Profile、JVM、数据库连接池与双 256-bit 密钥参数规范。
-4. [升级引擎原理与历史版本兼容](upgrading.md)：`SystemUpdateService` 在线检测与升级作业状态机、Flyway 自动迁移机制及旧版 `Silvae` 卷与密文兼容。
-5. [本地源码开发、构建与自动化测试](development.md)：Java 21 + Maven + Checkstyle + Node.js 22+ / pnpm 本地联调、单元与集成测试、前端类型检查与 OpenAPI 客户端生成流程。
-6. [HTTP API 协议规范](api.md)、[HTTP 接口全量清单（204 条）](api-endpoints.md) 与 [RBAC 权限码目录（62 项）](permissions.md)：同源会话、CSRF 防护、多语言请求解析、乐观锁 `revision`、NDJSON 流式传输、RFC 9457 本地化错误码及完整接口/权限矩阵。
-7. [QA 功能验收清单](qa-checklist.md)、[发布基线验证记录](release-verification.md)、[Clean Code 代码整洁度审计](clean-code-audit.md) 与 [截图与图表资产清单](screenshot-credits.md)。
-
-## 开源仓库与许可说明
-
-项目开源仓库为 GitHub 上的 `johntao2004/Humite`（点击页面右上角 GitHub 图标可直接前往），源代码基于 MIT License 开源发布。随附字体与三维场景第三方组件许可详见仓库内 `apps/web/public/fonts/FONT_SOURCES.md` 与 `apps/web/public/assets/ming-library/licenses/html2canvas-MIT.txt`。
+| **初次接触的新用户** | 5 分钟了解书林能解决什么痛点，在 NAS 或电脑上一键跑起来并传进第一本书 | [认识书林：核心能力与隐私边界](overview.md) → [五分钟快速安装与首书入库](getting-started.md) |
+| **家庭日常读者（`MEMBER`）** | 在电脑和手机浏览器找书、切换纸张/夜间主题、划线写随笔、逛 3D 藏书楼、收藏文章 | [登录、导航栏与全局搜索](user-guide.md) → [多格式阅读器、划线批注与随笔](reader-and-notes.md) → [发现书单、知识图谱与 3D 观文藏阁](discovery-and-ming-library.md) |
+| **书库管理员（`ADMIN`）** | 批量上传与校对书目、配置 AI 编目助手、扫描 NAS 既有目录、管理网页剪藏与加密书库 | [上传书籍、智能编目与书架整理](catalog-and-upload.md) → [网页文章剪藏与端到端加密书库](articles-and-vault.md) |
+| **站点所有者 / 运维（`OWNER`）** | 管理成员角色与 64 项权限开关、配置安全策略与高级设置、整馆备份恢复及一键升级 | [后台管理设置全解（7 组 17 面板）](administration.md) → [生产部署指南（Docker / NAS / 飞牛 fnOS）](deployment.md) → [备份恢复、批量迁移与日常运维](operations.md) |
+| **前后端研发与架构师** | 审阅模块化单体架构、数据库契约、OpenAPI 接口、RBAC 权限树与构建验证流水线 | [系统架构与 UML 全景](architecture.md) → [数据字典（74 表）与前端路由](data-and-routes.md) → [OpenAPI 全量端点字典（221 条）](api-endpoints.md) → [RBAC 权限矩阵（64 项）](permissions.md) |

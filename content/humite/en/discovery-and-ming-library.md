@@ -1,79 +1,73 @@
 ---
-title: Booklists, Knowledge Graph & 3D Ming Library (User Guide)
-description: Illustrated guide to building curated Booklists and Article Collections, mapping ideas in the Knowledge Graph, and roaming the two-story 3D Ming Library (观文藏阁).
+title: Discover, Booklists, Knowledge Graph & 3D Ming Library
+description: Explore Humite's curated recommendation shelves, private and household booklists, quote-verified Knowledge Graph, and the two-story WebGL 3D Ming-dynasty library pavilion.
 ---
 
-As your collection grows, Humite gives you three visual ways to curate and explore connections across your books: **Discover**, the **Knowledge Graph**, and the **3D Ming Library (`观文藏阁`)**.
+Beyond organizing files, Humite turns your collection into a living intellectual landscape. This chapter walks through **Discover shelves & Booklists**, the **Knowledge Graph**, and the interactive WebGL **3D Ming Library (观文藏阁)**.
 
-## 1. Creating & Reordering Booklists in "Discover"
+## 1. Discover Hub: Recommendations, Booklists & Collections
 
-Open **Discover** from the top bar and switch to the **Booklists** tab:
+Open **Discover (`/discover`)** in the top bar to browse three curated tabs:
 
-1. **Click "New Booklist"**: Enter a title and introduction. Each member has their own independent booklist naming space.
-2. **Choose Who Can See It**:
-   - **Only Me (Private)**: Your personal reading wishlist.
-   - **Household Members**: Shared with everyone signed into your library.
-   - **Anyone (Public)**: Visible even to unauthenticated visitors opening your link.
-3. **Add & Reorder Books**: Open your booklist, click **Add Books**, or click **Organize Booklist** to drag titles into your recommended reading order.
+### Curated Recommendation Shelves
 
-## 2. Organizing Article Collections
+The **Recommendations** tab highlights themed shelves, newly added holdings, and featured staff picks so household readers always have fresh starting points:
 
-Switch to **Discover → Article Collections** to group multi-part essays or research clippings into an ordered anthology:
+![Discover Recommendations View Showing Curated Shelves and Featured Holdings](/humite-assets/screenshots/humite-discover.png)
 
-- **Click "New Collection"** and pick **Only Me** or **Library Members**.
-- **Built-in privacy safeguard**: Shared **Library Members** collections automatically block private articles unless you explicitly enabled **"Allow library members to read"** on those articles first.
-- **Click "Manage Articles"** anytime to add, remove, or reorder entries.
+### Personal & Household Shared Booklists
 
-## 3. Mapping Ideas Across Books in the Knowledge Graph
+Switch to the **Booklists** (or **Article Collections**) tab and click **New Booklist** to assemble reading roadmaps with 4-cover collage cards and three visibility tiers:
 
-Open **Library → Knowledge Graph** to visualize how concepts connect across different books:
+![Discover Booklists Tab Displaying Personal "My Booklists" and Household Shared Collages](/humite-assets/screenshots/humite-booklists.png)
 
-![Library-Wide Cross-Book Knowledge Graph](/humite-assets/screenshots/humite-knowledge-graph.png)
+- **My Booklists (`PRIVATE`)**: Visible exclusively to you for personal reading queues.
+- **Shared with Household (`MEMBERS`)**: Visible to all signed-in household members for weekend or seasonal group reading.
+- **Official Public Shelves (`OFFICIAL` / `PUBLIC`)**: Curated by administrators and optionally exposed to unauthenticated visitors.
 
-Site Owners and Administrators can populate new book concepts in three clicks (requires AI Service enabled in Settings):
+## 2. Evidence-Backed Cross-Book Knowledge Graph
 
-1. **Click "Analyze Books"** to open the right drawer, pick any book, and click **Start Analysis**.
-2. **Zoom & Explore Cross-Book Bridges**: Use **`+ / − / Fit`** or **Reset View** to pan around. Whenever two or more books share a core concept, that concept node automatically bridges them together.
-3. **Read Verbatim Citations**: Click any concept or book node to inspect exact source sentences from each book and jump straight into the reader.
+Navigate to **Library → Knowledge Graph (`/knowledge-graph`)** to visualize how ideas connect across your shelves:
 
-## 4. Roaming the 3D Ming Library (`观文藏阁`)
+![Interactive Force-Directed Knowledge Graph Connecting Shared Concepts Across 12 Books](/humite-assets/screenshots/humite-knowledge-graph.png)
 
-Open **Library → 3D Library** to step into an interactive Classical Chinese garden and two-story Ming-dynasty timber hall housing **102 Ming bookcases and 3,672 shelf slots** mapped directly to your real books.
+Humite enforces a strict **zero-hallucination evidence rule**:
+1. **Explicit Book Analysis**: Click **Analyze Books** in the top-right corner and select titles to process. Your configured AI provider samples real chapters and extracts concept nodes paired with verbatim **source quotes (`quote`)** and **section locators (`locator`)**.
+2. **Cross-Book Concept Hubs**: Concepts shared by two or more books highlight in **terracotta orange** while single-book concepts appear in **teal**, with edges representing co-occurrence inside the same volume.
+3. **Interactive Filtering**: Pan, zoom, hover to highlight 1-hop neighbors, or click any concept node to filter the book list below to exact matching volumes.
 
-### Courtyard Golden Water Bridges & Two-Story Timber Hall
+## 3. Roaming the 3D Ming Library ("观文藏阁")
 
-Cross the five arched marble Golden Water Bridges and imperial stele courtyard toward the main hall:
+Select **Library → 3D Library (`/virtual-library`)** to step inside **Guanwen Pavilion (观文藏阁)**—a full three-dimensional Ming-dynasty architectural compound surrounded by mountains, streams, and classical gardens.
 
-![Ming Library Courtyard and Five Golden Water Bridges](/humite-assets/screenshots/ming-library-courtyard.png)
+### 1. Guanwen Gate, Five Golden Water Bridges & Five Atmospheres
 
-Inside the ground floor and upper gallery, your real catalog stands neatly arranged along carved nanmu bookcases:
+Your journey begins outside **Guanwen Gate**, looking straight down the ceremonial axis through open vermilion partition doors toward the double-eave main hall:
 
-![Ming Library Main Hall Ground Floor](/humite-assets/screenshots/ming-library-hall.png)
+![3D Ming Library Entrance Looking Through Open Vermilion Guanwen Gate Toward the Main Hall](/humite-assets/screenshots/ming-library-gate.png)
 
-![Ming Library Second-Floor Timber Gallery](/humite-assets/screenshots/ming-library-upper.png)
+Cross the five arched white-marble **Golden Water Bridges**, flanked by huabiao columns, Chongwen and Jigu side halls, corner pavilions, and an eastern scenic lake fed by a 22-meter waterfall. Use the atmosphere switcher in the top-right HUD to cycle live among **Clear Day, Dawn Mist, Autumn Woods, Winter Snow, and Dusk**:
 
-### Every 3D Control Explained
+![3D Ming Library Courtyard in Autumn Atmosphere with Five Marble Golden Water Bridges](/humite-assets/screenshots/ming-library-courtyard.png)
 
-![3D Ming Library Controls, 5 Weathers, Catalog Finder, and Subject Shortcuts](/humite-assets/screenshots/ming-library-gate.png)
+### 2. First-Floor Grand Hall & Second-Floor Coffered Gallery
 
-1. **Walking & Looking Around**:
-   - **Desktop**: Walk with **`W / A / S / D`** (or arrow keys), hold **`Shift`** to jog, move the mouse to look around, and press **`Esc`** to free the cursor.
-   - **Phone & Tablet**: Push the bottom-left virtual joystick to walk and swipe on screen to look around.
-2. **Top-Right Action Bar**:
-   - **5 Live Weathers**: Cycle through **Sunny Day**, **Morning Mist**, **Autumn Woods**, **Snowfall**, and **Dusk**.
-   - **Open / Close Palace Doors**: Swing the carved vermilion doors open or shut.
-   - **Catalog Directory & Book Access**: Search any book title and teleport right in front of its bookcase slot!
-   - **Fullscreen**: Toggle borderless immersion.
-3. **Six Subject Shortcuts**: Click **Literature / History / Tech / Art / Philosophy / Life** along the bottom bar to walk straight to that section.
+Inside the first-floor grand hall, gilded dragon pillars frame towering nanmu bookcases stocked with your real catalog holdings. Click any **Thema discipline pill** along the bottom bar (*Reference, Arts, Science, Lifestyle, History, Social Sciences, Fiction*, and more) to glide directly to that section's bookcase:
 
-### Pulling a Book Off the Shelf & Drawing a Daily Quote Card
+![3D Ming Library First-Floor Main Hall with Gilded Dragon Pillars and Thema Discipline Bar](/humite-assets/screenshots/ming-library-hall.png)
 
-Aim at any spine on a bookcase and click to pull out its interactive book card—then click **Read This Book** to open it immediately:
+Walk freely using `W / A / S / D` (hold `Shift` to sprint, drag to look around) or the on-screen directional pad, and climb the timber stairs to the **second-floor gallery** beneath an ornate octagonal **coffered dragon caisson ceiling (盘龙藻井)**:
 
-![Pulling a Real Book Card from a Ming Bookcase](/humite-assets/screenshots/ming-library-shelf.png)
+![3D Ming Library Second-Floor Timber Gallery Overlooking the Grand Hall and Dragon Ceiling](/humite-assets/screenshots/ming-library-upper.png)
 
-Step back outside to the courtyard **Quote Pavilion (`观文拾签亭`)** to draw a vertical literary quote card sampled from your library—click **Save Image** to keep it or **Draw Again** for another passage:
+### 3. 3D Book Pull-Out Inspection & Daily Reading Card
 
-![Drawing and Saving a Daily Quote Card in the Courtyard Pavilion](/humite-assets/screenshots/ming-library-reading-card.png)
+Click any spine on a nanmu shelf (or pick a title from the **Catalog** drawer) to pull out a rotating **3D Book Close-Up** card showing exact floor/bay coordinates (such as `1F · F1-04`), Thema hierarchy, and a **Start Reading** button that opens the book directly in the reader:
 
-Next, see how to clip web articles offline and lock sensitive books inside your personal Encrypted Vault: [Web Article Clipping & Personal Encrypted Vault](articles-and-vault.md).
+![3D Shelf Book Close-Up Inspecting "Mountains & Lamplight" Before Opening the Reader](/humite-assets/screenshots/ming-library-shelf.png)
+
+You can also draw an illustrated **Daily Reading Card** featuring an auspicious fortune header, cover art, a verbatim quote from your collection, and a one-click **Save Image** button for sharing:
+
+![Illustrated Daily Reading Card Drawn Inside the 3D Ming Library](/humite-assets/screenshots/ming-library-reading-card.png)
+
+Next, learn how to archive illustrated web articles offline and lock confidential books inside your browser-encrypted safe: [Web Article Clipping & Encrypted Vault](articles-and-vault.md).

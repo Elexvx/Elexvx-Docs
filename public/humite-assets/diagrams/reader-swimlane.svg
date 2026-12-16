@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 1500 960">
   <rect width="1500" height="960" fill="#ffffff"/>
-  <text x="750.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 5-7  Humite v1.0双引擎阅读器（EPUB / PDF / 文章）与个人隔离批注泳道活动图</text>
+  <text x="750.0" y="38" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="22" font-weight="700" fill="#0f172a">图 5-7  Humite v1.0三引擎阅读器（EPUB / PDF / 多格式文本 / 文章）与个人隔离批注泳道活动图</text>
   <text x="750.0" y="62" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="13.5" fill="#64748b">UML 2.5 Activity Diagram · 公开只读分流、CFI/PDF 双栏定位、本地容错草稿同步与严格账号隔离</text>
   <rect x="30" y="88" width="480" height="840" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
 <rect x="30" y="88" width="480" height="44" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
 <text x="270.0" y="116" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#2563eb">泳道 1：访客 / 登录读者交互层（ReaderPage / ArticleReaderPage）</text>
 <rect x="510" y="88" width="480" height="840" fill="#ffffff" stroke="#059669" stroke-width="2"/>
 <rect x="510" y="88" width="480" height="44" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-<text x="750.0" y="116" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#059669">泳道 2：双引擎排版与选区渲染层（EPUB.js / PDF.js / Markdown）</text>
+<text x="750.0" y="116" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#059669">泳道 2：三引擎排版与选区渲染层（EPUB.js / PDF.js / DocumentTextReader）</text>
 <rect x="990" y="88" width="480" height="840" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
 <rect x="990" y="88" width="480" height="44" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
 <text x="1230.0" y="116" text-anchor="middle" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14" font-weight="700" fill="#7c3aed">泳道 3：阅读状态、批注隔离与同步服务层（Spring Boot API）</text>

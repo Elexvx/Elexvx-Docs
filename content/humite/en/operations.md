@@ -1,71 +1,77 @@
 ---
-title: Routine Backups, Moving Machines & Version Upgrades (User Guide)
-description: Plain-language guide to backing up your books, notes, covers, and vault keys, migrating losslessly to a new NAS or PC, and upgrading Humite versions.
+title: Backups, Batch Transfer & Daily Operations
+description: Day-2 operations guide for Humite covering browser-based ZIP library export/import, 3-artifact full hot backups (PostgreSQL + library mounts + instance keys), disaster recovery, and health probes.
 ---
 
-Self-hosting means your books and years of reading notes belong completely to you. Follow this simple 4-item checklist to back up everything safely, move to a brand-new machine without losing a single bookmark, and keep Humite up to date.
+A personal digital library built to last decades must be trivially portable and 100% recoverable after hardware failure. Humite gives you two complementary backup and migration workflows.
 
-## 1. The Four Things to Back Up
+## 1. Option A: In-Browser ZIP Export & Import (Catalog Portability)
 
-A complete Humite backup consists of just **four items**:
-1. **Your `.env` file** (contains your database password and environment settings—**never lose this!**).
-2. **Database dump (`humite-db-backup.dump`)** (accounts, metadata, categories, reading positions, 5-color highlights, essays, and booklists).
-3. **`humite-data` volume archive (`humite-data-backup.tar.gz`)** (uploaded fonts, offline article images, Encrypted Vault chunks, and `/var/lib/humite/keys` master keys).
-4. **Your Books Folder** (`HUMITE_LIBRARY_MAIN`, including all `.epub` / `.pdf` originals and hidden `.humite-assets` covers).
+When moving your curated books and bibliographic records (titles, authors, identifiers, Thema subjects, and covers) to another machine without SSH:
+1. Open **Settings → Catalog & Files → Batch Import & Export (`#catalog/transfer`)**.
+2. Click **Export Library**. The background `worker` packages your committed books and structured `manifest.json` metadata into a single `.zip` archive ready to download in your browser.
+3. On the destination Humite instance, open the same panel and click **Upload ZIP Import** to restore all volumes and catalog records automatically.
 
-Follow the classic **3-2-1 backup habit**: keep **3 copies** across **2 different drives** (for example, NAS + external USB drive), with **1 copy stored offsite**.
+> Scope note: Browser ZIP export transfers **shared catalog books and metadata**. To clone **all user accounts, private reading progress, 5-color annotations, clipped articles, custom fonts, and Encrypted Vaults**, run Option B below.
 
-## 2. Three-Step Clean Backup
+## 2. Option B: Full 3-Artifact Lossless Backup
 
-Run these commands inside the folder containing `compose.yaml` when nobody is actively uploading books:
+Every piece of state in a Humite installation lives in exactly **three artifacts**—back up all three together:
 
-### Step 1: Export the Database
+1. **PostgreSQL Custom Dump (`humite.dump`)**: Users, RBAC policies, catalog metadata, reading positions, annotations, essays, and runtime settings.
+2. **Library Root Directories (`./data/library`)**: Physical ebook files and cover images.
+3. **`humite-data` Volume (`/var/lib/humite`, especially `keys/`!)**: Localized article images, uploaded fonts, Encrypted Vault ciphertext chunks, and the **two 256-bit instance encryption keys** (`ai-settings-encryption-key` and `two-factor-encryption-key`).
+
+> Critical warning: Losing `/var/lib/humite/keys/two-factor-encryption-key` makes existing Encrypted Vault master-key envelopes permanently undecryptable, even if database rows and vault chunks remain intact!
+
+### Online Hot Backup Script (Zero Downtime)
+
+Run from your Humite repository root while containers remain online:
+
 ```bash
-docker compose exec -T postgres pg_dump -U humite -d humite -Fc > humite-db-backup.dump
+BACKUP_DIR="./backups/$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$BACKUP_DIR"
+
+# 1. Consistent PostgreSQL snapshot
+docker compose exec -T postgres sh -c 'pg_dump -U "${POSTGRES_USER:-humite}" -Fc "${POSTGRES_DB:-humite}"' > "$BACKUP_DIR/humite.dump"
+
+# 2. Archive host library directory (include any secondary roots as well)
+tar -czf "$BACKUP_DIR/library-main.tar.gz" -C ./data library
+
+# 3. Archive humite-data volume (keys/, content/articles, content/vault, fonts/)
+docker compose exec -T app tar -czf - -C /var/lib/humite . > "$BACKUP_DIR/humite-var.tar.gz"
+
+# 4. Copy .env (store encrypted off-site)
+cp .env "$BACKUP_DIR/env.backup"
+chmod 600 "$BACKUP_DIR"/*
 ```
 
-### Step 2: Pause App & Worker Briefly to Archive `humite-data`
+## 3. Full Disaster Recovery on a New Host
+
 ```bash
-docker compose stop app worker
+# 1. Restore .env and library directory
+cp env.backup .env && chmod 600 .env
+mkdir -p ./data && tar -xzf library-main.tar.gz -C ./data
 
-docker run --rm \
-  -v humite_humite-data:/source:ro \
-  -v "$PWD":/backup \
-  alpine tar czf /backup/humite-data-backup.tar.gz -C /source .
+# 2. Start PostgreSQL and restore database dump
+docker compose up -d postgres
+cat humite.dump | docker compose exec -T postgres sh -c 'pg_restore -U "${POSTGRES_USER:-humite}" -d "${POSTGRES_DB:-humite}" --clean --if-exists'
 
-docker compose start app worker
+# 3. Restore humite-data volume contents (including keys/)
+docker compose run --rm --entrypoint sh app -c 'tar -xzf - -C /var/lib/humite' < humite-var.tar.gz
+
+# 4. Launch full stack and verify readiness
+bash docker/deploy.sh
 ```
 
-### Step 3: Copy Everything to Your Backup Drive
-Copy `humite-db-backup.dump`, `humite-data-backup.tar.gz`, `compose.yaml`, `.env`, and your **Books Folder** (including hidden subfolders) onto your backup disk.
+## 4. Health Probes, Logs & Automated Retention Housekeeping
 
-## 3. Moving to a New NAS or Computer (100% Lossless Restore)
+- **Actuator Health Endpoints**:
+  - Overall status: `curl -fsS http://127.0.0.1:8080/actuator/health` (`{"groups":["liveness","readiness"],"status":"UP"}`).
+  - Readiness probe (ideal for Uptime Kuma or reverse-proxy upstreams): `http://127.0.0.1:8080/actuator/health/readiness`.
+- **Container Logs**:
+  - Tail all services: `pnpm docker:logs` (`docker compose logs -f`).
+  - Inspect async parsing, transfer jobs, or file operations: `docker compose logs -f worker`.
+- **Automatic Housekeeping**: The `worker` service automatically purges expired uncommitted upload drafts (default 24h), expired `.humite-trash` Recycle Bin items (default 30d), and old `.humite-versions` backups (default 30d) according to your **Settings → Advanced Settings** retention thresholds.
 
-1. Place your original `compose.yaml`, **original `.env`**, and **Books Folder** onto the new machine.
-2. Restore the data volume and database, then launch all containers:
-   ```bash
-   docker compose up -d postgres
-   docker compose create app worker
-
-   docker run --rm \
-     -v humite_humite-data:/target \
-     -v "$PWD":/backup:ro \
-     alpine sh -c "rm -rf /target/* /target/.[!.]* 2>/dev/null || true; tar xzf /backup/humite-data-backup.tar.gz -C /target"
-
-   docker compose exec -T postgres pg_restore -U humite -d humite --clean --if-exists < humite-db-backup.dump
-
-   docker compose up -d
-   ```
-3. Sign in and click **Recheck** under **Settings → Library Roots**—every cover, highlight, reading percentage, clipped article, and vault item will be right where you left it.
-
-## 4. Upgrading to a Newer Humite Version
-
-1. Open **Settings → System Updates** to check for releases and read the full release notes.
-2. Click **In-App Upgrade** if supported by your runtime, or copy and run the two standard Docker Compose commands in your project folder (never run `docker compose down -v`):
-   ```bash
-   docker compose pull app worker
-   docker compose up -d app worker
-   ```
-   Humite automatically preserves your volumes and upgrades database tables on startup.
-
-Run into any snags? Check the step-by-step solutions in [Everyday Troubleshooting Guide](troubleshooting.md).
+Running into cookie login loops, Encrypted Vault HTTPS warnings, or large upload errors? Check [Troubleshooting & FAQ](troubleshooting.md).

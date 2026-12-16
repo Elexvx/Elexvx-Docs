@@ -46,7 +46,19 @@ const routes = getCatalogRoutes(catalog);
 const valid = new Set(routes.map(p => p.replace(/\/$/, '') || '/'));
 const issues = [];
 const routeIds = new Map();
+const routeH1Titles = new Map();
 const fragmentChecks = [];
+
+function decodeHtmlEntities(value) {
+  return value
+    .replaceAll('&amp;', '&')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&#x27;', "'")
+    .replaceAll('&nbsp;', ' ');
+}
 
 function stripCodeFences(markdown) {
   return markdown.replace(/```[\s\S]*?```/g, '');
@@ -151,8 +163,13 @@ for (const route of routes) {
     issues.push(route + ': expected exactly 1 <h1>, found ' + h1Matches.length);
   }
   const h1TextMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
-  if (h1TextMatch && !h1TextMatch[1].replace(/<[^>]+>/g, '').trim()) {
+  const h1Text = h1TextMatch
+    ? decodeHtmlEntities(h1TextMatch[1].replace(/<[^>]+>/g, '')).trim()
+    : '';
+  if (h1TextMatch && !h1Text) {
     issues.push(route + ': empty <h1> heading text');
+  } else if (h1Text) {
+    routeH1Titles.set(routeKey, h1Text);
   }
 
   const hasDescription =
@@ -320,6 +337,13 @@ for (const [label, records] of [
       const routeKey = record.route.replace(/\/$/, '') || '/';
       if (!valid.has(routeKey)) {
         issues.push(`${label}[${index}]: route "${record.route}" is not in valid routes`);
+      } else {
+        const renderedH1 = routeH1Titles.get(routeKey);
+        if (renderedH1 && record.title.trim() !== renderedH1) {
+          issues.push(
+            `${label}[${index}]: sidebar/catalog title "${record.title.trim()}" !== rendered <h1> "${renderedH1}" on ${routeKey}`,
+          );
+        }
       }
     }
   });

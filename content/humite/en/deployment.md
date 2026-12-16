@@ -1,63 +1,146 @@
 ---
-title: Home NAS & Cloud Server Deployment (User Guide)
-description: Plain-language guide to running Humite 24/7 on a Synology/UGREEN/fnOS/QNAP NAS or cloud server, setting writable folder permissions, managing dual 256-bit keys, and binding an HTTPS domain.
+title: "Production Deployment: Docker, Home NAS, Feiniu fnOS & HTTPS Proxy"
+description: Deploy Humite in production across Linux servers, Synology/QNAP/UGREEN NAS systems, native Feiniu fnOS (.fpk) packages, and Caddy/Nginx HTTPS reverse proxies.
 ---
 
-To keep your library available 24/7 for every phone, tablet, and laptop, running Humite on a **home NAS** (Synology, UGREEN, fnOS, QNAP) or a **private cloud server** is ideal. Here are the four practical setup details that keep everything running smoothly.
+Whether you host Humite on a quiet living-room NAS, a home mini PC, or a cloud VM behind a custom domain, this guide covers production-hardened deployment topologies.
 
-## 1. Where Humite Stores Your Data (Three Clean Locations)
+## 1. Standard Docker Compose Deployment (Recommended)
 
-Humite's three containers (`app` web server, `worker` background organizer, and `postgres` database) store everything in just three places:
+Official multi-arch images (`amd64` and `arm64`) are published to **`ghcr.io/elexvx/humite:latest`**. A standard stack runs **`app` (`api` profile) + `worker` (`worker` profile) + `postgres:18-alpine`** under non-root `UID:GID 1000:1000` with `no-new-privileges:true`.
 
-| Storage Area | What Lives Inside | Default Location |
+### Choose Your `deploy.sh` Launch Mode
+
+```bash
+git clone https://github.com/elexvx/Humite.git
+cd Humite
+
+# Mode A (Default least-privilege): Zero Docker socket access
+bash docker/deploy.sh
+
+# Mode B (Recommended for in-app upgrades): Restricted docker-socket-proxy sidecar
+bash docker/deploy.sh --self-update-proxy
+
+# Mode C (Build from local source): Multi-stage local Docker build + launch
+bash docker/deploy.sh --build
+```
+
+You can return to zero-socket isolation anytime by running `bash docker/deploy.sh --disable-self-update`.
+
+### Persistent Volumes & Storage Mapping
+
+| Container Path | Default Host / Volume | Stored Data |
 | --- | --- | --- |
-| **1. Books Folder** | All `.epub` and `.pdf` originals plus hidden cover cache, version backups, and 30-day `.humite-trash` | Your host folder `HUMITE_LIBRARY_MAIN` (mounted at `/library/main`) |
-| **2. App Data Volume** | Uploaded custom fonts, offline clipped-article images, Encrypted Vault chunks, and auto-generated master keys | Docker volume `humite-data` (`/var/lib/humite`) |
-| **3. Database Volume** | Accounts, catalog metadata, reading progress, 5-color highlights, essays, and booklists | Docker volume `humite-postgres` (`/var/lib/postgresql`) |
+| `/library/main` | `./data/library` (`HUMITE_LIBRARY_MAIN`) | Committed ebook files, `.humite-staging`, `.humite-versions`, and `.humite-trash` |
+| `/var/lib/humite` | Named volume `humite-data` | Uploaded reader fonts (`fonts/`), localized article images (`content/articles/`), Encrypted Vault ciphertext chunks (`content/vault/`), and auto-generated 256-bit instance keys (`keys/`) |
+| `/var/lib/postgresql` | Named volume `humite-postgres` | PostgreSQL 18 cluster housing all 74 application and session tables |
 
-:::warn[Golden Rule]
-Both `app` and `worker` **must mount the exact same Books Folder and `humite-data` volume** (already pre-wired in `compose.yaml`; for multiple NAS roots, see `docker/compose.multi-root.example.yaml`).
-:::
+> In addition, `compose.yaml` mounts a `512 MB` `tmpfs` RAM disk at `/tmp/humite` for upload stream verification without unnecessary SSD wear.
 
-## 2. NAS Folder Permissions (Avoiding "Read-Only" Warnings)
+## 2. Home NAS Deployment & Multi-Root Storage
 
-If **Settings → Library Roots** reports your Books Folder as **Read-Only**, Humite can still open and read books, but renaming and Recycle Bin actions will pause until write access is granted:
+### Synology DSM / QNAP QTS / UGREEN UGOS Pro Setup
 
-1. Create a dedicated folder on your NAS—for example `/volume1/docker/humite/books`.
-2. Configure `.env` with your password, port, path, and matching NAS user/group IDs:
-   ```ini
-   POSTGRES_PASSWORD=replace-with-a-strong-password
+1. **Match NAS Folder UID/GID**: Run `id <your-nas-user>` over SSH (for example, `1026:100` on Synology) and configure `.env`:
+   ```dotenv
+   POSTGRES_PASSWORD=replace-with-strong-random-secret
    HUMITE_HTTP_PORT=8080
-   HUMITE_LIBRARY_MAIN=/volume1/docker/humite/books
-   HUMITE_UID=1000
-   HUMITE_GID=1000
+   HUMITE_LIBRARY_MAIN=/volume1/books/humite-main
+   HUMITE_UID=1026
+   HUMITE_GID=100
+   TZ=Asia/Shanghai
    ```
-3. In your NAS File Manager (such as Synology File Station → right-click `books` → **Properties → Permission**), grant **Read & Write** access to the container UID/GID (or Everyone) and apply to subfolders.
-4. Open **Settings → Library Roots** in Humite and click **Recheck**—confirm it turns green (**Writable**).
+2. **Keep `HUMITE_COOKIE_SECURE=false` for Plain HTTP LAN Access**: When accessing Humite via `http://192.168.x.x:8080` without TLS, keep `HUMITE_COOKIE_SECURE=false` (the default) so browsers accept session cookies. Set it to `true` only after putting Humite behind `HTTPS`.
 
-## 3. Master Keys for Encrypted Vault & AI Settings
+### Mounting Multiple Physical Disks (Multi-Root Libraries)
 
-Humite uses two 256-bit keys to protect **2FA / Encrypted Vault envelopes** (`HUMITE_TWO_FACTOR_ENCRYPTION_KEY`) and **AI / SMTP credentials** (`HUMITE_AI_SETTINGS_ENCRYPTION_KEY`):
-- **Automatic Zero-Touch Default**: `bash docker/deploy.sh` writes random 64-hex keys directly into `.env`; if left blank in `.env`, the container automatically generates and persists them inside `/var/lib/humite/keys/` on the `humite-data` volume.
-- **Explicit `.env` Pinning (Optional)**: Run `openssl rand -hex 32` twice to generate 64-character hex keys, paste them into `.env`, and run `docker compose up -d`.
-  > **Keep your keys backed up!** Once books are stored inside Encrypted Vault, never run `docker compose down -v` or replace your master key—keep `.env` and `humite-data` backed up together.
+To split fast SSD shelves from bulk HDD scan archives, mount indexed roots (`HUMITE_STORAGE_ROOTS_0_*`, `HUMITE_STORAGE_ROOTS_1_*`, ...) identically on **both** `app` and `worker` (see `docker/compose.multi-root.example.yaml`):
 
-## 4. Custom Domain & HTTPS Setup (Required for Remote Access & Vault)
+```yaml
+services:
+  app:
+    environment:
+      HUMITE_STORAGE_ROOTS_0_NAME: Main Library
+      HUMITE_STORAGE_ROOTS_0_PATH: /library/main
+      HUMITE_STORAGE_ROOTS_1_NAME: Archival Scans
+      HUMITE_STORAGE_ROOTS_1_PATH: /library/archive
+    volumes:
+      - /volume1/ssd-books:/library/main
+      - /volume2/hdd-archive:/library/archive
+  worker:
+    environment:
+      HUMITE_STORAGE_ROOTS_0_NAME: Main Library
+      HUMITE_STORAGE_ROOTS_0_PATH: /library/main
+      HUMITE_STORAGE_ROOTS_1_NAME: Archival Scans
+      HUMITE_STORAGE_ROOTS_1_PATH: /library/archive
+    volumes:
+      - /volume1/ssd-books:/library/main
+      - /volume2/hdd-archive:/library/archive
+```
 
-- **Home Wi-Fi LAN HTTP only**: Keep `HUMITE_COOKIE_SECURE=false` in `.env` so browsers stay signed in over local IP addresses.
-- **Custom HTTPS Domain**: Modern browsers require `HTTPS` (or `localhost`) to run Web Crypto encryption for Encrypted Vault. Once your domain has HTTPS:
-  1. Update `.env` and restart `docker compose up -d app worker`:
-     ```ini
-     HUMITE_COOKIE_SECURE=true
-     HUMITE_PUBLIC_BASE_URL=https://books.example-domain.test
-     ```
-  2. Configure **Caddy** (automatic TLS certificates) or **Nginx**:
-     - With **Caddy**:
-       ```text
-       books.example-domain.test {
-           reverse_proxy 127.0.0.1:8080
-       }
-       ```
-     - With **Nginx / NAS Reverse Proxy**: Set `client_max_body_size 2048m;` (for 2 GB PDFs), disable proxy buffering (`proxy_buffering off;`), and raise read/send timeouts to `300s`.
+## 3. Native Feiniu fnOS Package (`.fpk`)
 
-Next, see how to back up your entire library in three commands and upgrade smoothly: [Routine Backups, Moving Machines & Version Upgrades](operations.md).
+Humite ships first-class packaging under `fnos/` for **Feiniu fnOS (`os_min_version=1.2.0`, package ID `com.elexvx.humite`)**:
+
+1. **Install via fnOS App Center**: Download `humite-v1.0.0.fpk` from GitHub Releases (or build locally), open **fnOS App Center → Manual Install**, select your target library folder and service port (`8080`), and launch **Humite · 书林** right from your fnOS desktop.
+2. **Build `.fpk` from Source**: Run the packaging script from the repository root (automatically fetches official `fnpack v1.3.4` for Linux/macOS `amd64`/`arm64` and outputs `dist-fpk/humite-v1.0.0.fpk`):
+   ```bash
+   bash scripts/build-fpk.sh
+   # or via pnpm:
+   pnpm fpk:build
+   ```
+
+## 4. HTTPS Reverse Proxy (Required for Non-Localhost Encrypted Vault)
+
+Modern browsers restrict `window.crypto.subtle` (WebCrypto API, required for client-side `AES-256-GCM` Vault encryption) to **Secure Contexts (`HTTPS` or `http://localhost` / `http://127.0.0.1`)**. Whenever you access Humite over a LAN IP or public domain and want to use the **Encrypted Vault**, terminate TLS in front of port `8080`.
+
+### 1. Enable Secure Cookies & Canonical URL in `.env`
+
+```dotenv
+HUMITE_COOKIE_SECURE=true
+HUMITE_PUBLIC_BASE_URL=https://library.example.com
+```
+
+Re-run `bash docker/deploy.sh` to apply.
+
+### 2. Caddy Reverse Proxy (Automatic Let's Encrypt TLS)
+
+```text
+library.example.com {
+    request_body {
+        max_size 10GB
+    }
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+### 3. Nginx Streaming Upload Configuration
+
+Disable proxy request buffering and raise `client_max_body_size` so multi-gigabyte PDF uploads stream directly:
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name library.example.com;
+
+    ssl_certificate     /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+
+    client_max_body_size 10G;
+    proxy_request_buffering off;
+    proxy_buffering off;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+}
+```
+
+Next, set up reliable 3-part backups, batch library migrations, and health monitoring: [Backups, Batch Transfer & Operations](operations.md).

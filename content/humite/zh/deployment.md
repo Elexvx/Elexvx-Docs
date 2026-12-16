@@ -1,89 +1,150 @@
 ---
-title: 装在家里 NAS 或云服务器上（用户文档）
-description: 用大白话教你把书林稳稳部署在群晖/飞牛/绿联/极空间等家用 NAS 或云服务器上，包含文件夹挂载、读写权限设置、加密主密钥保管与绑定 HTTPS 域名。
+title: 生产部署指南（Docker、群晖/威联通 NAS、飞牛 fnOS 与 HTTPS 反代）
+description: 在 Linux 服务器、家庭 NAS（群晖 DSM / 威联通 QTS / 绿联）、飞牛 fnOS 原生 .fpk 应用中心以及 Nginx / Caddy HTTPS 反向代理下生产部署 Humite（书林）。
 ---
 
-如果你已经在自己电脑上试玩过书林，想让它 **24 小时不关机**，随时随地掏出手机就能连回家看书，最好的办法就是把它装在 **家里的 NAS 存储盒子**（群晖、飞牛 fnOS、绿联、极空间、威联通等）或者一台 **轻量云服务器** 上。
+无论你是将书林部署在家里的全闪/机械 NAS、客厅静音迷你主机，还是带公网域名的云服务器上，本章提供经过验证的标准化生产部署方案。
 
-这篇指南不讲复杂的网络原理，只把正式长期运行最关键的 **四件事** 手把手交代清楚。
+## 一、标准 Docker Compose 生产部署（推荐）
 
-## 一、理清书林的“三个小房间”（数据都存在哪？）
+书林官方镜像托管于 GitHub Container Registry（**`ghcr.io/elexvx/humite:latest`**），采用 **单镜像双角色进程（`app` + `worker`）+ `postgres:18-alpine`** 架构，默认以非特权 `UID:GID 1000:1000` 与 `no-new-privileges:true` 安全运行。
 
-书林启动后有三个自动配合的服务组件（负责网页与阅读的主程序 `app`、负责后台扫描和整理文件的管家 `worker`、以及记录目录与笔记的数据库 `postgres`）。它们在硬盘上只用到三块地方，只要护好这三块地方，你的书和笔记就永远丢不了：
+### 1. 使用 `deploy.sh` 选择合适的运行模式
 
-| 存放区域 | 里面装的是什么 | 默认位置 |
-| --- | --- | --- |
-| **1. 电子书库文件夹** | 你所有的 `.epub`、`.pdf` 原书，以及隐藏的封面缓存、历史版本与 30 天回收站（`.humite-*`） | 你指定的宿主机文件夹 `HUMITE_LIBRARY_MAIN`（对应容器里的 `/library/main`） |
-| **2. 应用百宝箱数据卷** | 上传的自定义阅读字体、剪藏网页下载的离线插图、加密书库密文分块与自动生成的安全密钥文件 | Docker 命名卷 `humite-data`（对应容器里的 `/var/lib/humite`） |
-| **3. 数据库数据卷** | 所有账号信息、书目分类、阅读进度、彩色划线批注、随笔和书单 | Docker 命名卷 `humite-postgres`（对应容器里的 `/var/lib/postgresql`） |
+克隆仓库后，根据你是否需要「网页内一键容器升级」选择对应命令：
 
-:::warn[最重要的一条铁律]
-主程序 `app` 和后台管家 `worker` **必须挂载完全相同的电子书库文件夹和 `humite-data` 数据卷**，这样你在网页上传的书，后台管家才能立刻看见并帮你整理好！官方自带的 `compose.yaml` 已经帮你把这层对应关系写好了（如需挂载多个 NAS 书库文件夹，还可直接参考仓库里的 `docker/compose.multi-root.example.yaml`），直接照着用最稳妥。
-:::
+```bash
+git clone https://github.com/elexvx/Humite.git
+cd Humite
 
-## 二、在家里 NAS 上挂载电子书文件夹与权限设置
+# 模式 A（默认最小权限模式）：容器完全不接触 Docker Socket，安全性最高
+bash docker/deploy.sh
 
-在 NAS 上部署时，大家最常碰到的一个小坑就是：“网页能打开也能看书，但后台『书库目录』提示**只读**，没法改名或移入回收站”。这是因为 NAS 上的文件夹没有给容器进程开放写入权限。按下面三步做就能一次搞定：
+# 模式 B（推荐生产升级模式）：通过只放行白名单 API 的 docker-socket-proxy 边车开启网页内一键升级
+bash docker/deploy.sh --self-update-proxy
 
-1. **在 NAS 上建好专门的文件夹**：
-   例如在 NAS 的共享目录里新建 `/volume1/docker/humite/books` 用来放电子书，再把 `compose.yaml` 和 `.env` 放在 `/volume1/docker/humite/` 里。
-2. **在 `.env` 里指明密码、路径、端口与用户 ID**：
-   打开 `.env` 文件，把数据库密码和电子书路径改成你自己的设置：
-   ```ini
-   POSTGRES_PASSWORD=请换成你自己的强密码
-   HUMITE_HTTP_PORT=8080
-   HUMITE_LIBRARY_MAIN=/volume1/docker/humite/books
-   HUMITE_UID=1000
-   HUMITE_GID=1000
-   ```
-   > **小技巧**：如果你的群晖或 NAS 共享目录属于特定用户（例如群晖常见 UID `1026`、GID `100`），把 `HUMITE_UID` 和 `HUMITE_GID` 改成和文件夹主人一致的数字，读写权限最省心！
-3. **给电子书文件夹开好“读写权限”**：
-   - 在群晖 DSM 中：打开「File Station」→ 右键点击 `books` 文件夹 → **「属性」→「权限」** → 确认 Docker 运行对应的用户或用户组勾选了 **「读取」与「写入」**，并勾选下方的“应用到这个文件夹、子文件夹及文件”。
-   - 在飞牛 fnOS / 绿联 / 极空间中：同样在文件管理器的文件夹属性里确认容器服务对该目录拥有**读写**权限。
-   - 启动后进书林后台 **「管理设置 → 书库目录」** 看一眼，只要状态显示绿色的 **「可读可写」** 就说明完全配对了！
-
-## 三、「加密书库」与「AI 配置」安全主密钥的生成与保管
-
-书林用两把独立的 256 位主密钥分别保护 **两步验证 / 加密书库信封**（`HUMITE_TWO_FACTOR_ENCRYPTION_KEY`）和 **后台填写的 AI / 邮箱密码**（`HUMITE_AI_SETTINGS_ENCRYPTION_KEY`）：
-
-1. **全自动免操心模式（默认）**：
-   - 如果你用 `bash docker/deploy.sh` 启动，脚本会自动生成这两把随机密钥写进 `.env` 文件。
-   - 如果你在 NAS 上复制 `.env.example` 手动启动且把这两项留空，容器第一次启动时也会自动在 `humite-data` 数据卷（`/var/lib/humite/keys/`）里生成并永久复用它们，无需敲任何命令即可直接开启两步验证和加密书库！
-2. **手动固定写入 `.env`（方便随配置文件一起异地备份）**：
-   如果你想自己生成并显式保存在 `.env` 文件里，可在任意终端运行两次下面的命令生成两串 64 位随机十六进制密钥：
-   ```bash
-   openssl rand -hex 32
-   ```
-   分别填进 `.env` 的 `HUMITE_AI_SETTINGS_ENCRYPTION_KEY=` 与 `HUMITE_TWO_FACTOR_ENCRYPTION_KEY=` 后面保存，再执行 `docker compose up -d` 即可。
-   > **千万记住**：一旦大家开始往「加密书库」里存书了，主密钥（无论存在 `.env` 里还是存在 `humite-data` 数据卷里）就像保险柜的总钥匙一样，**请和备份包一起妥善留存，升级时千万不要加 `-v` 删除数据卷或随意更换密钥**，否则以前存进加密书库的密文就解不开锁了！
-
-## 四、绑定你自己的域名并开启 HTTPS 安全小绿锁（外网访问必看）
-
-如果你只在家里连局域网 IP 用（比如 `192.168.x.x:8080`），在 `.env` 里保持默认的 `HUMITE_COOKIE_SECURE=false` 就能顺畅登录看书。
-
-但如果你想在公司、咖啡馆用自己的域名访问家里的书林，或者想在非本机电脑上使用 **「加密书库」**，就一定要给域名配上带安全锁标志的 **HTTPS**（现代浏览器规定只有在 HTTPS 或本机 `localhost` 下才允许运行网页端高强度加密）：
-
-### 第 1 步：在 `.env` 里打开安全 Cookie 并填好外部网址
-启用 HTTPS 域名后，打开 `.env` 把 Cookie 安全锁改成 `true`，并把 `HUMITE_PUBLIC_BASE_URL` 改成你的完整 HTTPS 域名（用于生成邮件找回密码链接）：
-```ini
-HUMITE_COOKIE_SECURE=true
-HUMITE_PUBLIC_BASE_URL=https://books.example-domain.test
+# 模式 C（本地源码构建模式）：不拉取远程镜像，直接从当前源码多阶段编译构建并启动
+bash docker/deploy.sh --build
 ```
-修改后运行 `docker compose up -d app worker` 生效，同时可在书林后台 **「管理设置 → 网站设置」** 的「站点地址（域名）」里同步填好该域名。
 
-### 第 2 步：配置反向代理（Caddy 或 Nginx 二选一）
+若后续想从升级模式切回最小权限隔离模式，只需执行 `bash docker/deploy.sh --disable-self-update`。
 
-- **最省心方案：使用 Caddy（自动免费申请并续期证书）**
-  装好 Caddy 后，在 `Caddyfile` 里只需写短短几行（把 `books.example-domain.test` 换成你自己的域名），Caddy 就会自动配置好大文件上传与长连接流式传输：
-  ```text
-  books.example-domain.test {
-      reverse_proxy 127.0.0.1:8080
-  }
-  ```
+### 2. 存储卷与宿主机目录映射关系
 
-- **使用 Nginx / 宝塔面板 / 群晖自带反向代理时的两个关键钩子**
-  如果你用 Nginx 或 NAS 自带的反向代理面板转发到 `8080` 端口，请务必检查以下设置，否则传大部头 PDF 或抓公众号文章进度条可能会卡住：
-  1. **放开上传文件体积上限**：将最大请求体大小（`client_max_body_size`）调到 **`2048m`**（即 2 GB），保证大体积扫描版 PDF 能顺利上传。
-  2. **关闭代理缓冲以支持实时进度流**：对抓取文章与阅读流转发关闭缓冲（`proxy_buffering off;`），并把读写超时时间放宽到 `300s`。
+标准 `compose.yaml` 默认挂载以下三类持久化数据，重装容器绝不丢书：
 
-装好之后，平时怎么花两分钟给全部藏书和笔记做保险备份、换新 NAS 怎么一键搬家、怎么升级新版本？请继续阅读下一篇：[日常备份、搬家恢复与版本升级](operations.md)。
+| 容器内路径 | 默认宿主机 / 卷位置 | 存放的核心数据 |
+| --- | --- | --- |
+| `/library/main` | `./data/library`（由 `HUMITE_LIBRARY_MAIN` 指定） | 主书库电子书原文件、上传暂存区 `.humite-staging`、历史版本 `.humite-versions` 与回收站 `.humite-trash` |
+| `/var/lib/humite` | 命名卷 `humite-data` | 自定义阅读字体（`fonts/`）、剪藏文章离线插图（`content/articles/`）、加密书库密文分块（`content/vault/`）及自动生成的双 256-bit 实例密钥（`keys/`） |
+| `/var/lib/postgresql` | 命名卷 `humite-postgres` | PostgreSQL 18 全部 74 张业务与会话表数据 |
+
+> 另附 `tmpfs` 内存盘 `/tmp/humite`（`512 MB`），专供上传流式校验缓冲，减少机械硬盘与 SSD 碎片写入损耗。
+
+## 二、家庭 NAS 部署与多书库分馆挂载
+
+### 1. 群晖 DSM / 威联通 QTS / 绿联 UGOS Pro 部署要点
+
+1. **对齐 NAS 共享文件夹权限（`HUMITE_UID` / `HUMITE_GID`）**：在 NAS 上通过 SSH 执行 `id 你的NAS用户名` 查看实际 UID/GID（例如群晖常见 `1026:100`），写入项目根目录 `.env`：
+   ```dotenv
+   POSTGRES_PASSWORD=请替换为高强度随机密码
+   HUMITE_HTTP_PORT=8080
+   HUMITE_LIBRARY_MAIN=/volume1/books/humite-main
+   HUMITE_UID=1026
+   HUMITE_GID=100
+   TZ=Asia/Shanghai
+   ```
+2. **局域网 HTTP 访问保持 `HUMITE_COOKIE_SECURE=false`**：书林默认 `HUMITE_COOKIE_SECURE=false`，确保你在家里直接通过 `http://192.168.x.x:8080` 访问时浏览器能正常保存登录 Cookie。只有当你配置了全程 `HTTPS` 域名访问后，再将其改为 `true`。
+
+### 2. 挂载多个物理硬盘分馆（多书库根目录）
+
+如果你的小说放在 SSD 盘、几百 GB 的古籍扫描 PDF 放在大容量机械硬盘阵列上，可参考 `docker/compose.multi-root.example.yaml` 为 `app` 和 `worker` 同时挂载多个书库目录：
+
+```yaml
+services:
+  app:
+    environment:
+      HUMITE_STORAGE_ROOTS_0_NAME: 主书库
+      HUMITE_STORAGE_ROOTS_0_PATH: /library/main
+      HUMITE_STORAGE_ROOTS_1_NAME: 古籍与画册分馆
+      HUMITE_STORAGE_ROOTS_1_PATH: /library/archive
+    volumes:
+      - /volume1/ssd-books:/library/main
+      - /volume2/hdd-archive:/library/archive
+  worker:
+    environment:
+      HUMITE_STORAGE_ROOTS_0_NAME: 主书库
+      HUMITE_STORAGE_ROOTS_0_PATH: /library/main
+      HUMITE_STORAGE_ROOTS_1_NAME: 古籍与画册分馆
+      HUMITE_STORAGE_ROOTS_1_PATH: /library/archive
+    volumes:
+      - /volume1/ssd-books:/library/main
+      - /volume2/hdd-archive:/library/archive
+```
+
+## 三、飞牛 fnOS 原生应用包（`.fpk`）安装与构建
+
+书林针对国内广受欢迎的 **飞牛私有云 fnOS（最低系统要求 `os_min_version=1.2.0`，应用包 ID `com.elexvx.humite`）** 提供了完整的原生应用目录 `fnos/` 与打包脚本：
+
+1. **直接安装发行版 `.fpk`**：从 GitHub Releases 下载 `humite-v1.0.0.fpk`（或本地构建产物），打开飞牛 fnOS 桌面 **「应用中心 → 手动安装」** 上传 `.fpk`，按图形化安装向导选择书库存储文件夹与服务端口（默认 `8080`），即可在飞牛桌面生成 **「Humite · 书林」** 快捷图标一键启动。
+2. **从源码自行打包 `.fpk`**：在仓库根目录运行官方打包脚本（脚本会自动按当前系统架构下载官方 `fnpack v1.3.4` 工具并在 `dist-fpk/` 输出安装包）：
+   ```bash
+   bash scripts/build-fpk.sh
+   # 或使用 pnpm 脚本别名：
+   pnpm fpk:build
+   ```
+
+## 四、配置 HTTPS 反向代理（为什么加密书库强烈建议开启 HTTPS？）
+
+当你把书林映射到公网域名，或者希望在局域网非 `localhost` 地址下使用 **「加密书库」** 时，**必须配置 HTTPS**——因为现代浏览器安全规范规定，端到端加解密依赖的 `window.crypto.subtle`（Web Crypto API）仅在 **`HTTPS` 安全上下文** 或本机 `http://localhost` / `http://127.0.0.1` 下可用！
+
+### 1. 修改 `.env` 开启安全 Cookie 与公网基准地址
+
+```dotenv
+HUMITE_COOKIE_SECURE=true
+HUMITE_PUBLIC_BASE_URL=https://library.example.com
+```
+
+修改后执行 `bash docker/deploy.sh` 使环境变量生效。
+
+### 2. Caddy 一键自动签发证书反代示例（极简推荐）
+
+```text
+library.example.com {
+    request_body {
+        max_size 10GB
+    }
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+### 3. Nginx 反向代理大文件流式上传配置示例
+
+若使用 Nginx / 宝塔 / 群晖反向代理，请务必放开 `client_max_body_size` 并关闭请求体缓冲，以保证大体积 PDF 流式上传顺畅无阻：
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name library.example.com;
+
+    ssl_certificate     /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+
+    client_max_body_size 10G;
+    proxy_request_buffering off;
+    proxy_buffering off;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+    }
+}
+```
+
+部署上线后，如何做好万无一失的数据备份、整馆迁移与健康巡检？请继续阅读：[备份恢复、批量迁移与日常运维](operations.md)。

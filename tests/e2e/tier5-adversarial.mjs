@@ -357,7 +357,7 @@ export const tier5Tests = [
     id: 'T5-4',
     tier: 5,
     feature: 'F1/F4/G7 Static Search API, 404.html & Hash Fragments',
-    name: 'dist/api/search is valid JSON, dist/404.html valid, and all #hash fragment links across 54 routes resolve',
+    name: 'dist/api/search is valid JSON, dist/404.html valid, and all #hash fragment links across 46 routes resolve',
     fn: async () => {
       const apiSearchPath = path.join(ROOT_DIR, 'dist', 'api', 'search');
       assert(fs.existsSync(apiSearchPath), 'dist/api/search must exist');
@@ -377,7 +377,7 @@ export const tier5Tests = [
       assert(/<h1[\s>]/i.test(html404), 'dist/404.html must contain <h1>');
       assert(/noindex/i.test(html404), 'dist/404.html must contain noindex');
 
-      // Validate all #hash fragment targets and directive-leak absence across all 54 routes
+      // Validate all #hash fragment targets and directive-leak absence across all 46 routes
       const routeIds = new Map();
       const pendingChecks = [];
       const directiveLeaks = [];
@@ -603,9 +603,9 @@ export const tier5Tests = [
         { timeout: 5000 },
       );
 
-      // Sidebar independent scroll at 1280x500 on /humite/screenshot-credits
+      // Sidebar independent scroll at 1280x500 on /humite/qa-checklist
       await page.setViewport({ width: 1280, height: 500 });
-      await page.goto(`${origin}/humite/screenshot-credits`);
+      await page.goto(`${origin}/humite/qa-checklist`);
       await page.waitForFunction(
         () => (document.querySelector('#nd-sidebar [data-radix-scroll-area-viewport], .doc-sidebar')?.scrollTop || 0) > 0,
         { timeout: 6000 },
@@ -909,7 +909,7 @@ export const tier5Tests = [
     id: 'T5-10',
     tier: 5,
     feature: 'G19/G20 Full-Route Hydration, Images, Directive Integrity & Mobile Overflow',
-    name: 'All 54 routes hydrate with 0 errors/404s, all <article img> load, 1:1 & 2:3 prose intact, and all 50 docs pass 390x844 overflow check',
+    name: 'All 46 routes hydrate with 0 errors/404s, all <article img> load, sidebar titles match doc <h1>, and all 42 docs pass 390x844 overflow check',
     timeoutMs: 120000,
     fn: async ({ getServerOrigin, getPage }) => {
       const origin = await getServerOrigin();
@@ -941,16 +941,28 @@ export const tier5Tests = [
               const emptyDivs = Array.from(document.querySelectorAll('article div')).filter(
                 d => d.attributes.length === 0 && d.childNodes.length === 0,
               ).length;
+              const docTitle =
+                document.querySelector('#nd-page > .doc-page-title, main h1, h1')?.textContent?.trim() || '';
+              const activeSidebarLink = document.querySelector('#nd-sidebar a[aria-current="page"]');
+              const sidebarTitle = activeSidebarLink?.textContent?.trim() || '';
               return {
                 hasArticle: Boolean(article),
                 articleText: article?.textContent || '',
                 brokenImgs: imgs.filter(i => !i.complete || i.naturalWidth <= 0),
                 emptyDivs,
+                docTitle,
+                sidebarTitle,
               };
             });
             assert(audit.hasArticle, `${route}: missing <article> element`);
             assertEqual(audit.brokenImgs.length, 0, `${route}: broken <article img>: ${JSON.stringify(audit.brokenImgs)}`);
             assertEqual(audit.emptyDivs, 0, `${route}: found ${audit.emptyDivs} empty <div></div> inside <article>`);
+            assert(Boolean(audit.docTitle), `${route}: missing document <h1> title`);
+            assertEqual(
+              audit.sidebarTitle,
+              audit.docTitle,
+              `${route}: left sidebar route title "${audit.sidebarTitle}" !== right document title "${audit.docTitle}"`,
+            );
 
             if (route === '/en/humite/overview') {
               assertIncludes(audit.articleText, 'mapped 1:1 to the real books', `${route}: missing "1:1" prose`);
@@ -966,7 +978,7 @@ export const tier5Tests = [
         assertEqual(page.failedRequests().length, 0, `Desktop ${route} failedRequests: ${JSON.stringify(page.failedRequests())}`);
       }
 
-      // Mobile 390x844 horizontal overflow & hydration audit across all 50 doc routes
+      // Mobile 390x844 horizontal overflow & hydration audit across all 42 doc routes
       await page.setViewport(VIEWPORTS.mobile);
       for (const route of ALL_DOC_ROUTES) {
         page.clearDiagnostics();

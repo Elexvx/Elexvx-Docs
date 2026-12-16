@@ -1,53 +1,59 @@
 ---
-title: Web Article Clipping & Personal Encrypted Vault (User Guide)
-description: Step-by-step visual guide to clipping up to 20 WeChat/HTTPS web articles with offline images, importing manual articles, and securing private books in the 2FA Encrypted Vault.
+title: Web Article Clipping & Encrypted Vault
+description: Archive WeChat essays and web articles offline with localized illustrations, and protect confidential EPUB/PDF documents inside Humite's TOTP-gated AES-256-GCM Encrypted Vault.
 ---
 
-Beyond full-length books, Humite gives you **Articles** for saving long-form web essays permanently offline, and **Encrypted Vault** for books that require two-factor authentication and browser-side encryption.
+Alongside published books, serious readers rely on two more collections: **long-form web essays that might vanish from the internet tomorrow**, and **confidential documents or private books that must never appear on a shared household shelf**. Humite addresses these with **Articles** and the **Encrypted Vault**.
 
-## 1. Clipping Web & WeChat Articles Offline
+## 1. Permanent Offline Web & WeChat Article Clipping
 
-Open **Articles** from the top bar to browse your ad-free offline reading room:
+### Illustrated Article Gallery & Visibility Controls
 
-![Offline Clipped Articles Library](/humite-assets/screenshots/humite-articles.png)
+Open **Articles (`/articles`)** from the top bar to browse your offline essay archive. Every newly clipped article defaults to **Private**, and you can share selected pieces with **Library Members** or make them **Public** at any time:
 
-Unlike ordinary browser bookmarks that break when pages go offline or images block hotlinking, Humite downloads both the cleaned article text and **every embedded image** directly onto your server disk.
+![Articles Gallery Showing Locally Archived Covers, Authors & Visibility Badges](/humite-assets/screenshots/humite-articles.png)
 
-### Clipping Single or Batch URLs (Up to 20 at Once) & Manual Import
+### Queued Link Clipping & Manual Import
 
-Click **Add Article** in the top-right corner of Articles:
+Click **Add Article** in the top-right corner to slide open the web clipper drawer:
 
-1. **Paste 1 to 20 `HTTPS` Links**: Paste a single WeChat Official Account / blog URL—or up to **20 URLs (one per line)**—and watch live extraction and image-localization progress in the **Pending Queue**.
-2. **Manual Import for Paywalled Pages**: If an article sits behind a login screen, switch to **Manual Import**, paste the title and rich content, and paste or drag up to **40 images** (`<= 5 MB` each).
-3. **Member Sharing Toggle & Save**: Clipped articles are **private to you by default**. Flip on **Allow library members to read** if you want to share an article with your household, then click **Save**, **Save & Add Another**, or **Save All**.
+![Add Article Drawer Accepting Queued HTTPS & WeChat Article URLs](/humite-assets/screenshots/humite-article-clipper.png)
 
-When reading any saved article, you can highlight passages in 5 colors, write margin notes, export notes to Markdown/CSV, and extract AI concept summaries.
+- **Clean Prose Extraction & Local Image Archival**: Paste any public `HTTPS` blog post, essay, or WeChat Official Account link (paste multiple URLs one after another to queue a batch automatically). Humite strips tracking scripts and ad chrome while **downloading every inline image onto your local server storage**—keeping your copy intact even if the source site shuts down.
+- **Manual Import Fallback**: For paywalled intranet notes or local drafts, click **Manual Import** at the bottom-left of the drawer to paste content directly.
 
-## 2. Using the Personal Encrypted Vault
+### Distraction-Free Article Reader & Highlights
 
-Your **Encrypted Vault** is a private room for sensitive `EPUB` and `PDF` files that never appear on the shared bookshelf, in global search, or in AI prompts.
+Click any card to read inside the **Article Reader (`/articles/:articleId`)**:
 
-:::info[Before First Use (set up once by the Site Owner)]
-1. Your server has an active 2FA master key (automatically generated and persisted in `humite-data` `/var/lib/humite/keys/` or `.env` on first launch).
-2. **Enable Encrypted Vault** is turned on under **Settings → Security Policy**.
-3. You open Humite via `localhost` or an **`HTTPS`** address (required by modern browsers for hardware-backed Web Crypto encryption).
-:::
+![Article Reader Rendering Clean Paper-Toned Prose, Callout Blockquotes & Reader Toolbar](/humite-assets/screenshots/humite-article-reader.png)
 
-### First-Time Setup: Scan QR Code & Save Your 10 Backup Codes
+Clipped articles share the exact same reading superpowers as books: generated section outlines, Paper/Light/Night palettes, 5-color highlights and margin notes, linked reading essays, and curated **Article Collections** under Discover.
 
-1. **Confirm Your Password**: Enter your Humite account password and click **Get QR Code** (valid for **10 minutes**).
-2. **Scan with Your Phone Authenticator**: Scan the QR code using Microsoft Authenticator, Google Authenticator, Apple Passwords, or 1Password, enter the **6-digit code**, and click **Confirm Binding**.
-3. **Download `humite-2fa-backup-codes.txt`**: Download and safely store your **10 one-time backup codes**—they are your lifeline if you ever lose or replace your phone. Check the confirmation box and click **Saved, Continue**.
+## 2. Two-Factor Gated, Zero-Plaintext Encrypted Vault
 
-### Unlocking, Uploading Encrypted Books & Instant Auto-Lock
+On a shared home NAS, everyone deserves a private safe for personal journals, financial contracts, research manuscripts, or confidential books. Humite's **Encrypted Vault (`/vault`)** guarantees that **even someone with root SSH access or physical access to your hard drives sees only encrypted ciphertext chunks**.
 
-On future visits, enter your phone's 6-digit code (or a backup code) to unlock your vault:
+### Step 1: First-Time TOTP Authenticator Enrollment
 
-1. **Import Encrypted Books (`<= 100 MB`)**: Click **Import Encrypted Book** to pick an `.epub` or `.pdf`. Your browser slices the file into `1 MB` chunks and encrypts every chunk locally before uploading—so the server disk never touches plaintext.
-2. **Read Directly in Memory**: Click any book to decrypt and read inside browser memory with zero disk cache left behind.
-3. **Triple Auto-Lock Protection**:
-   - Click **Lock Vault** anytime to wipe in-memory keys immediately.
-   - Switching browser tabs, minimizing the window, or navigating away from **Encrypted Vault** **locks the vault instantaneously**.
-   - While actively reading inside the vault, your 5-minute unlock session renews silently every minute.
+With the vault policy enabled under **Settings → Sign-in & Security** (enabled by default), opening **Vault** for the first time asks you to confirm your account password and generates a 10-minute RFC 6238 TOTP QR code:
 
-Next, if you're a Site Owner or Administrator, let's walk through all 15 panels in Settings: [Complete Settings Walkthrough (All 15 Panels)](administration.md).
+![Encrypted Vault First-Time TOTP Enrollment Showing QR Code and 6-Digit Input](/humite-assets/screenshots/humite-vault-onboarding.png)
+
+1. Scan the QR code using any standard authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden, or Apple Passwords).
+2. Enter the **6-digit dynamic verification code** into the boxes and click **Confirm Binding**.
+3. **Download Your 10 One-Time Recovery Codes**: Humite displays ten 32-character hexadecimal recovery codes once (storing only salted SHA-256 hashes server-side). Click **Download Recovery Codes**, store them safely, and click **Saved, Continue to Vault**.
+
+### Step 2: Client-Side AES-256-GCM Encryption & Instant Auto-Lock
+
+Once unlocked, click **Upload Books** in the top-right corner of your vault to import `.epub` or `.pdf` files (up to `100 MB` per file):
+
+![Unlocked Encrypted Vault Shelf Displaying Three AES-256-GCM Protected Books](/humite-assets/screenshots/humite-vault-unlocked.png)
+
+Four security invariants protect every vault item:
+- **Browser-Side 1 MiB Chunk Encryption**: Inside browser WebCrypto memory, Humite derives per-file keys via `HKDF-SHA256` and encrypts every **`1 MiB` chunk—plus book titles and reading states—with `AES-256-GCM`** before a single byte leaves your browser.
+- **In-Memory Decryption Only**: Opening a vault book decrypts chunks transiently in browser memory without writing plaintext files to server disk.
+- **Zero-Fill Auto-Lock on Blur or Route Exit**: Clicking **Lock Vault**, navigating to another page, hiding or minimizing the browser tab (`visibilitychange`), or exceeding the **5-minute** unlock lease immediately overwrites in-memory key `Uint8Array` buffers with zeros and revokes the server unlock window.
+- **Per-Account Key Envelopes**: Every household member binds their own authenticator and owns an isolated cryptographic master-key envelope.
+
+With all everyday reader features covered, let's tour the complete back-office control center for Site Owners and Administrators: [Administration Guide (7 Groups, 17 Panels)](administration.md).

@@ -41,7 +41,7 @@
 <text x="764" y="113" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">RolePermissionFilter</text>
 <text x="764" y="134" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="14.5" font-weight="700" fill="#065f46">④ 路由级 RBAC 权限</text>
 <text x="764" y="168" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• ApiPermissionPolicy 映射路由</text>
-<text x="764" y="190" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• OWNER 恒拥有全部 62 项权限</text>
+<text x="764" y="190" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• OWNER 恒拥有全部 64 项权限</text>
 <text x="764" y="212" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• ADMIN / MEMBER 查实时策略表</text>
 <text x="764" y="234" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="11.5" fill="#1e293b">• 校验角色上限与前置页面依赖</text>
 <line x1="972" y1="190" x2="982" y2="190" stroke="#059669" stroke-width="2"/>

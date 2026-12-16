@@ -1,187 +1,86 @@
 ---
-title: RBAC 角色与 62 项权限矩阵（研发文档）
-description: 基于 role-permissions.json（v1.0.0 / 9baa438）生成的 OWNER / ADMIN / MEMBER 默认授权表、前置依赖关系与前后端双重强校验机制。
+title: RBAC 角色权限矩阵（64 项）
+description: Humite v1.0.0（015539f）完整 64 项细粒度 RBAC 权限编码字典：列出每项页面与操作权限码、前置依赖链（requires）、四级角色默认授权矩阵及站点所有者独占硬守卫。
 ---
 
-本页属于**研发文档**，完整收录 Humite `v1.0.0`（`apps/server/src/main/resources/role-permissions.json`）定义的全部 **`62` 项细粒度权限码**、默认角色分配与前置依赖约束。
+Humite 的鉴权体系由 **`apps/server/src/main/resources/role-permissions.json`** 权威定义，并在运行时与数据库 `role_permission_policy` 表合并计算。全站共包含 **64 项权限编码**，按页面访问（`page`）与功能操作（`action`）构建有向无环前置依赖树。
 
-## 权限模型与执行链路
+## 一、四级角色默认授权与硬边界规则
 
-1. **三层内置角色**：
-   - `OWNER`（站点所有者）：全站唯一最高权限角色，固定拥有全部 `62` 项权限，不可被降级或剥夺系统级专属权限（如角色权限编排 `roles.manage`、邮件配置 `settings.mail.manage`、网站设置 `settings.site.manage`、回收站永久物理清理 `settings.recycle.purge`）。
-   - `ADMIN`（管理员）：默认授予日常馆藏编目、文件受控操作、用户创建、会话与日志审计、AI 与书目源配置、系统版本检查等管理权限，可由 `OWNER` 在 `/settings#users/roles` 动态增减并通过乐观锁版本号 `revision` 持久化至 `role_permission_policy` 表。
-   - `MEMBER`（普通成员）：默认授予藏书浏览、在线阅读、批注划线、文章剪藏、书单/合集创作、知识图谱、3D 书库与个人加密书库权限。
-2. **前置依赖树（`requires`）**：操作级权限（`kind: "action"`）声明了页面级或读级前置权限（例如 `library.upload` 依赖 `library.view`）。当 `OWNER` 关闭某项父权限时，前后端同步剥夺所有依赖它的子权限。
-3. **前后端双重防越权**：
-   - **后端强拦截**：`ApiPermissionFilter` + `ApiPermissionPolicy` 在每次 HTTP 请求进入业务 Service 前实时计算生效权限集，并结合资源所有权（如个人批注、私密书单、加密书库对象 `user_id` 隔离）执行服务端强校验。
-   - **前端动态收敛**：`PermissionBoundary` 每 10 秒增量校对 `GET /api/v1/auth/permissions`，越权访问深链路由立即渲染拒绝页，未授权操作按钮自动隐藏。
+| 角色代码 | 名称 | 默认拥有权限数 | 硬边界与可定制范围 |
+| --- | --- | --- | --- |
+| `OWNER` | 站点所有者 | **64 / 64** | 恒拥有全部权限且不可被裁减；独占角色矩阵编辑（`#users/roles`）、角色升降级、网站设置（`#services/personalization`）、邮件服务（`#services/mail`）、回收站永久清理（`settings.recycle.purge`）及高级设置（`#advanced`） |
+| `ADMIN` | 管理员 | **64 / 64**（受上述 `OWNER` 独占接口硬守卫约束） | 可在 `#users/roles` 中按需裁剪日常馆藏与用户治理权限 |
+| `MEMBER` | 普通成员 | **29 / 64** | 默认拥有完整阅读、下载、批注、随笔、书单、文章剪藏与个人加密书库权限；禁止被授予后台 `/settings` 管理权限 |
+| `GUEST` | 未登录访客 | **8 / 64** | 仅允许勾选公开只读类页面与检索权限（且服务端自动将结果集限制在 `display_catalog_entries` 与 `PUBLIC` 资源内） |
 
-## 全量 62 项权限码分组字典
+## 二、全部 64 项 RBAC 权限编码与依赖矩阵
 
-### 藏书楼（11 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
+| # | 权限编码（`code`） | 所属分组与功能说明 | 前置依赖（`requires`） | 默认授予角色 |
 | --- | --- | --- | --- | --- |
-| `library.view` | 全部藏书与书籍详情 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `library.query` | 查询书籍目录 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `library.download` | 下载原书文件 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `library.overview` | 阅读概览 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `library.upload` | 上传书籍 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.edit` | 编辑书目、封面与公开状态 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.organize` | 管理书籍分类 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.files` | 重命名与写回文件 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.trash` | 删除书籍到回收站 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.details.view` | 访问书籍详情 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `library.search.view` | 搜索书籍目录 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
+| 1 | `library.view` | 藏书楼 · 全部藏书与书籍详情（页面访问） | — | `OWNER / ADMIN / MEMBER / GUEST` |
+| 2 | `library.query` | 藏书楼 · 查询书籍目录（功能操作） | `library.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 3 | `library.download` | 藏书楼 · 下载原书文件（功能操作） | `library.view` | `OWNER / ADMIN / MEMBER` |
+| 4 | `library.overview` | 藏书楼 · 阅读概览（页面访问） | `library.view` | `OWNER / ADMIN / MEMBER` |
+| 5 | `library.upload` | 藏书楼 · 上传书籍（功能操作） | `library.view` | `OWNER / ADMIN / MEMBER` |
+| 6 | `library.edit` | 藏书楼 · 编辑书目、封面与公开状态（功能操作） | `library.view` | `OWNER / ADMIN` |
+| 7 | `library.organize` | 藏书楼 · 管理书籍分类（功能操作） | `library.view` | `OWNER / ADMIN` |
+| 8 | `library.files` | 藏书楼 · 重命名与写回文件（功能操作） | `library.view` | `OWNER / ADMIN` |
+| 9 | `library.trash` | 藏书楼 · 删除书籍到回收站（功能操作） | `library.view` | `OWNER / ADMIN` |
+| 10 | `reader.read` | 阅读器 · 阅读书籍与保存个人进度（页面访问） | `library.details.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 11 | `reader.annotate` | 阅读器 · 创建、删除个人书籍批注与书签（功能操作） | `reader.read` | `OWNER / ADMIN / MEMBER` |
+| 12 | `knowledge.view` | 知识图谱 · 查看书籍知识图谱（页面访问） | `library.view` | `OWNER / ADMIN / MEMBER` |
+| 13 | `knowledge.generate` | 知识图谱 · 分析书籍正文（功能操作） | `knowledge.view` | `OWNER / ADMIN` |
+| 14 | `virtual.view` | 3D 书库 · 访问3D 书库（页面访问） | `library.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 15 | `articles.view` | 文章 · 查看和阅读文章（页面访问） | — | `OWNER / ADMIN / MEMBER` |
+| 16 | `articles.edit` | 文章 · 采集、创建、编辑和删除文章（功能操作） | `articles.view` | `OWNER / ADMIN` |
+| 17 | `articles.collections.edit` | 文章 · 管理自己的合集及其中的文章（功能操作） | `articles.collections.view` | `OWNER / ADMIN / MEMBER` |
+| 18 | `booklists.view` | 书单 · 查看书单（页面访问） | `library.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 19 | `booklists.edit` | 书单 · 管理自己的书单（功能操作） | `booklists.view` | `OWNER / ADMIN / MEMBER` |
+| 20 | `notes.view` | 阅读笔记 · 查看自己的批注、书评与随笔（页面访问） | — | `OWNER / ADMIN / MEMBER` |
+| 21 | `notes.edit` | 阅读笔记 · 撰写和编辑自己的书评、随笔（功能操作） | `notes.posts.view` | `OWNER / ADMIN / MEMBER` |
+| 22 | `vault.use` | 加密书库 · 访问自己的加密书库（页面访问） | — | `OWNER / ADMIN / MEMBER` |
+| 23 | `vault.read` | 加密书库 · 浏览和阅读自己的加密书籍（功能操作） | `vault.use` | `OWNER / ADMIN / MEMBER` |
+| 24 | `vault.upload` | 加密书库 · 上传加密书籍（功能操作） | `vault.use` | `OWNER / ADMIN / MEMBER` |
+| 25 | `vault.delete` | 加密书库 · 删除自己的加密书籍（功能操作） | `vault.use` | `OWNER / ADMIN / MEMBER` |
+| 26 | `settings.roots.view` | 书库目录 · 访问书库目录（页面访问） | — | `OWNER / ADMIN` |
+| 27 | `settings.roots.edit` | 书库目录 · 扫描与管理书库目录（功能操作） | `settings.roots.view` | `OWNER / ADMIN` |
+| 28 | `settings.operations.view` | 文件任务 · 查看文件操作记录（页面访问） | — | `OWNER / ADMIN` |
+| 29 | `settings.recycle.view` | 回收站 · 访问回收站（页面访问） | — | `OWNER / ADMIN` |
+| 30 | `settings.recycle.restore` | 回收站 · 恢复书籍（功能操作） | `settings.recycle.view` | `OWNER / ADMIN` |
+| 31 | `settings.recycle.purge` | 回收站 · 永久清理文件（功能操作） | `settings.recycle.view` | `OWNER / ADMIN` |
+| 32 | `settings.users.view` | 用户管理 · 访问用户列表（页面访问） | — | `OWNER / ADMIN` |
+| 33 | `settings.users.create` | 用户管理 · 创建成员账户（功能操作） | `settings.users.view` | `OWNER / ADMIN` |
+| 34 | `settings.users.manage` | 用户管理 · 管理成员状态、重置凭据、撤销会话与删除账户（功能操作） | `settings.users.view` | `OWNER / ADMIN` |
+| 35 | `settings.sessions.view` | 在线会话 · 查看登录会话（页面访问） | — | `OWNER / ADMIN` |
+| 36 | `settings.sessions.revoke` | 在线会话 · 让成员退出所有登录会话（功能操作） | `settings.sessions.view` | `OWNER / ADMIN` |
+| 37 | `settings.logs.view` | 登录日志 · 访问登录日志（页面访问） | — | `OWNER / ADMIN` |
+| 38 | `settings.security.view` | 安全设置 · 访问安全设置（页面访问） | — | `OWNER / ADMIN` |
+| 39 | `settings.security.edit` | 安全设置 · 修改注册、密码与会话策略（功能操作） | `settings.security.view` | `OWNER / ADMIN` |
+| 40 | `settings.fonts.view` | 阅读字体 · 访问阅读字体管理（页面访问） | — | `OWNER / ADMIN` |
+| 41 | `settings.fonts.edit` | 阅读字体 · 上传和管理阅读字体（功能操作） | `settings.fonts.view` | `OWNER / ADMIN` |
+| 42 | `settings.ai.view` | AI 服务 · 访问AI 服务配置（页面访问） | — | `OWNER / ADMIN` |
+| 43 | `settings.ai.edit` | AI 服务 · 修改 AI 服务配置（功能操作） | `settings.ai.view` | `OWNER / ADMIN` |
+| 44 | `settings.site.view` | 网站设置 · 访问网站设置（页面访问） | — | `OWNER / ADMIN` |
+| 45 | `settings.site.edit` | 网站设置 · 修改网站配置（功能操作） | `settings.site.view` | `OWNER / ADMIN` |
+| 46 | `settings.advanced.view` | 高级设置 · 访问高级设置（页面访问） | — | `OWNER / ADMIN` |
+| 47 | `settings.advanced.edit` | 高级设置 · 修改高级设置（功能操作） | `settings.advanced.view` | `OWNER / ADMIN` |
+| 48 | `settings.mail.view` | 邮件服务 · 访问邮件服务（页面访问） | — | `OWNER / ADMIN` |
+| 49 | `settings.mail.edit` | 邮件服务 · 修改 SMTP 与发送配置测试邮件（功能操作） | `settings.mail.view` | `OWNER / ADMIN` |
+| 50 | `roles.manage` | 角色权限 · 配置角色权限与调整用户角色（页面访问） | — | `OWNER / ADMIN` |
+| 51 | `library.details.view` | 藏书楼 · 访问书籍详情（页面访问） | `library.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 52 | `library.search.view` | 藏书楼 · 搜索书籍目录（页面访问） | — | `OWNER / ADMIN / MEMBER / GUEST` |
+| 53 | `booklists.details.view` | 书单 · 访问书单详情（页面访问） | `booklists.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 54 | `articles.read` | 文章 · 阅读文章（页面访问） | `articles.view` | `OWNER / ADMIN / MEMBER` |
+| 55 | `articles.annotate` | 文章 · 创建和删除个人文章批注与书签（功能操作） | `articles.read` | `OWNER / ADMIN / MEMBER` |
+| 56 | `articles.collections.view` | 文章 · 查看合集（页面访问） | — | `OWNER / ADMIN / MEMBER` |
+| 57 | `articles.collections.details.view` | 文章 · 查看合集详情（页面访问） | `articles.collections.view` | `OWNER / ADMIN / MEMBER` |
+| 58 | `notes.books.view` | 阅读笔记 · 查看书籍笔记（页面访问） | `notes.view` | `OWNER / ADMIN / MEMBER` |
+| 59 | `notes.articles.view` | 阅读笔记 · 查看文章笔记（页面访问） | `notes.view` | `OWNER / ADMIN / MEMBER` |
+| 60 | `notes.posts.view` | 阅读笔记 · 查看读书帖子（页面访问） | `notes.view` | `OWNER / ADMIN / MEMBER` |
+| 61 | `settings.metadata.view` | AI 服务 · 访问元数据来源设置（页面访问） | — | `OWNER / ADMIN` |
+| 62 | `settings.metadata.edit` | AI 服务 · 修改元数据来源设置（功能操作） | `settings.metadata.view` | `OWNER / ADMIN` |
+| 63 | `settings.updates.view` | 系统更新 · 访问系统更新（页面访问） | — | `OWNER / ADMIN` |
+| 64 | `settings.updates.manage` | 系统更新 · 管理系统更新（功能操作） | `settings.updates.view` | `OWNER / ADMIN` |
 
-### 阅读器（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `reader.read` | 阅读书籍与保存个人进度 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `reader.annotate` | 创建、删除个人书籍批注与书签 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `reader.read` |
-
-### 知识图谱（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `knowledge.view` | 查看书籍知识图谱 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `knowledge.generate` | 分析书籍正文 | `action` | ✓ OWNER / ✓ ADMIN / — | `knowledge.view` |
-
-### 3D 书库（1 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `virtual.view` | 访问3D 书库 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-
-### 文章（7 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `articles.view` | 查看和阅读文章 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `articles.edit` | 采集、创建、编辑和删除文章 | `action` | ✓ OWNER / ✓ ADMIN / — | `articles.view` |
-| `articles.collections.edit` | 管理自己的合集及其中的文章 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `articles.collections.view` |
-| `articles.read` | 阅读文章 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `articles.annotate` | 创建和删除个人文章批注与书签 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `articles.read` |
-| `articles.collections.view` | 查看合集 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `articles.collections.details.view` | 查看合集详情 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-
-### 书单（3 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `booklists.view` | 查看书单 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `booklists.edit` | 管理自己的书单 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `booklists.view` |
-| `booklists.details.view` | 访问书单详情 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-
-### 阅读笔记（5 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `notes.view` | 查看自己的批注、书评与随笔 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `notes.edit` | 撰写和编辑自己的书评、随笔 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `notes.posts.view` |
-| `notes.books.view` | 查看书籍笔记 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `notes.articles.view` | 查看文章笔记 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `notes.posts.view` | 查看读书帖子 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-
-### 加密书库（4 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `vault.use` | 访问自己的加密书库 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | 无 |
-| `vault.read` | 浏览和阅读自己的加密书籍 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `vault.use` |
-| `vault.upload` | 上传加密书籍 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `vault.use` |
-| `vault.delete` | 删除自己的加密书籍 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `vault.use` |
-
-### 书库目录（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.roots.view` | 访问书库目录 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.roots.edit` | 扫描与管理书库目录 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.roots.view` |
-
-### 文件任务（1 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.operations.view` | 查看文件操作记录 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-
-### 回收站（3 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.recycle.view` | 访问回收站 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.recycle.restore` | 恢复书籍 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.recycle.view` |
-| `settings.recycle.purge` | 永久清理文件 | `action` | ✓ OWNER / — / — | `settings.recycle.view` |
-
-### 用户管理（3 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.users.view` | 访问用户列表 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.users.create` | 创建成员账户 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.users.view` |
-| `settings.users.manage` | 停用成员、重置凭据和撤销会话 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.users.view` |
-
-### 在线会话（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.sessions.view` | 查看登录会话 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.sessions.revoke` | 让成员退出所有登录会话 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.sessions.view` |
-
-### 登录日志（1 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.logs.view` | 访问登录日志 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-
-### 安全设置（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.security.view` | 访问安全设置 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.security.edit` | 修改注册、密码与会话策略 | `action` | ✓ OWNER / — / — | `settings.security.view` |
-
-### 阅读字体（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.fonts.view` | 访问阅读字体管理 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.fonts.edit` | 上传和管理阅读字体 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.fonts.view` |
-
-### AI 服务（4 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.ai.view` | 访问AI 服务配置 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.ai.edit` | 修改 AI 服务配置 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.ai.view` |
-| `settings.metadata.view` | 访问元数据来源设置 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.metadata.edit` | 修改元数据来源设置 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.metadata.view` |
-
-### 网站设置（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.site.view` | 访问网站设置 | `page` | ✓ OWNER / — / — | 无 |
-| `settings.site.edit` | 修改网站配置 | `action` | ✓ OWNER / — / — | `settings.site.view` |
-
-### 邮件服务（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.mail.view` | 访问邮件服务 | `page` | ✓ OWNER / — / — | 无 |
-| `settings.mail.edit` | 修改 SMTP 与发送配置测试邮件 | `action` | ✓ OWNER / — / — | `settings.mail.view` |
-
-### 角色权限（1 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `roles.manage` | 配置角色权限与调整用户角色 | `page` | ✓ OWNER / — / — | 无 |
-
-### 系统更新（2 项）
-
-| 权限码 (`code`) | 名称 | 类型 | 默认角色 (`OWNER / ADMIN / MEMBER`) | 前置依赖 (`requires`) |
-| --- | --- | --- | --- | --- |
-| `settings.updates.view` | 访问系统更新 | `page` | ✓ OWNER / ✓ ADMIN / — | 无 |
-| `settings.updates.manage` | 管理系统更新 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.updates.view` |
-
+下一章查看全栈交付与发版前的功能、安全与多端响应式验收矩阵：[全量功能与安全 QA 验收清单](qa-checklist.md)。

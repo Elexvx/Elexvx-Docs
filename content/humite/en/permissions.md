@@ -1,185 +1,86 @@
 ---
-title: RBAC Roles & 62-Permission Matrix
-description: Complete source-generated reference of all 62 RBAC permission codes, default OWNER/ADMIN/MEMBER grants, and prerequisite rules in Humite v1.0.0.
+title: RBAC Permissions Matrix (64 Permission Codes)
+description: Authoritative reference for all 64 granular RBAC permission codes in Humite v1.0.0 (015539f), including page/action kinds, parent dependency chains (requires), default role grants, and Owner-only hard guards.
 ---
 
-This **Engineering Reference** documents all **`62` permission codes** defined in `apps/server/src/main/resources/role-permissions.json` (`Humite v1.0.0 / 9baa438`).
+Defined canonically in **`apps/server/src/main/resources/role-permissions.json`** and dynamically customizable in PostgreSQL (`role_permission_policy`), Humite enforces **64 granular permission codes** organized as a dependency-checked tree of `page` and `action` capabilities.
 
-## Enforcement Architecture
+## 1. Four-Role Default Grants & Hard Security Ceilings
 
-1. **Three Built-In Roles**:
-   - `OWNER`: Immutable full-access site owner holding all `62` permissions, including owner-exclusive controls (`roles.manage`, `settings.site.manage`, `settings.mail.manage`, `settings.recycle.purge`).
-   - `ADMIN`: Configurable curator/administrator role persisted in `role_permission_policy` with optimistic-lock `revision` checks.
-   - `MEMBER`: Standard household/team reader role with catalog browsing, reading, private annotations, essays, booklists, collections, 3D Ming Library, Knowledge Graph, and isolated personal Encrypted Vault access.
-2. **Prerequisite Graph (`requires`)**: Every `action` permission declares its parent `page` or read permission; revoking a prerequisite automatically invalidates dependent actions in both `ApiPermissionPolicy` and `PermissionBoundary`.
-3. **Dual Enforcement**: Server-side `ApiPermissionFilter` enforces every API call alongside row-level ownership checks, while React `PermissionBoundary` polls `GET /api/v1/auth/permissions` every 10 seconds.
+| Role | Display Name | Default Grants | Hard Guardrails |
+| --- | --- | --- | --- |
+| `OWNER` | Site Owner | **64 / 64** | Permanently holds all 64 permissions; exclusively guards Role Permissions (`#users/roles`), user role changes, Site Settings (`#services/personalization`), Mail (`#services/mail`), permanent Recycle Bin purge, and Advanced Settings (`#advanced`) |
+| `ADMIN` | Administrator | **64 / 64** (subject to `OWNER`-only endpoint guards) | Configurable by the Site Owner across catalog, user, security, font, AI, and update panels |
+| `MEMBER` | Member | **29 / 64** | Full reading, downloading, 5-color annotations, essays, booklists, web clipping, and personal Encrypted Vault; cannot be granted `/settings` administration codes |
+| `GUEST` | Unauthenticated Guest | **8 / 64** | Restricted strictly to public read-only catalog/reader/discover codes, scoped to `display_catalog_entries` and `PUBLIC` items |
 
-## Complete 62-Permission Catalog
+## 2. Complete 64-Permission Catalog & Dependency Matrix
 
-### 藏书楼 (11 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
+| # | Permission Code | Group & Capability | Prerequisite (`requires`) | Default Roles |
 | --- | --- | --- | --- | --- |
-| `library.view` | 全部藏书与书籍详情 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `library.query` | 查询书籍目录 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `library.download` | 下载原书文件 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `library.overview` | 阅读概览 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `library.upload` | 上传书籍 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.edit` | 编辑书目、封面与公开状态 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.organize` | 管理书籍分类 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.files` | 重命名与写回文件 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.trash` | 删除书籍到回收站 | `action` | ✓ OWNER / ✓ ADMIN / — | `library.view` |
-| `library.details.view` | 访问书籍详情 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `library.search.view` | 搜索书籍目录 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
+| 1 | `library.view` | Library · View All Books & Book Details (Page) | — | `OWNER / ADMIN / MEMBER / GUEST` |
+| 2 | `library.query` | Library · Query Book Catalog (Action) | `library.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 3 | `library.download` | Library · Download Original Book Files (Action) | `library.view` | `OWNER / ADMIN / MEMBER` |
+| 4 | `library.overview` | Library · Page: library.overview (Page) | `library.view` | `OWNER / ADMIN / MEMBER` |
+| 5 | `library.upload` | Library · Upload New Books (Action) | `library.view` | `OWNER / ADMIN / MEMBER` |
+| 6 | `library.edit` | Library · Action: library.edit (Action) | `library.view` | `OWNER / ADMIN` |
+| 7 | `library.organize` | Library · Action: library.organize (Action) | `library.view` | `OWNER / ADMIN` |
+| 8 | `library.files` | Library · Action: library.files (Action) | `library.view` | `OWNER / ADMIN` |
+| 9 | `library.trash` | Library · Action: library.trash (Action) | `library.view` | `OWNER / ADMIN` |
+| 10 | `reader.read` | Reader · Stream Book Content (Page) | `library.details.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 11 | `reader.annotate` | Reader · Create Book Highlights, Notes & Bookmarks (Action) | `reader.read` | `OWNER / ADMIN / MEMBER` |
+| 12 | `knowledge.view` | Knowledge Graph · Read Extracted Knowledge Points (Page) | `library.view` | `OWNER / ADMIN / MEMBER` |
+| 13 | `knowledge.generate` | Knowledge Graph · Trigger AI Knowledge Extraction (Action) | `knowledge.view` | `OWNER / ADMIN` |
+| 14 | `virtual.view` | Virtuallibrary · Page: virtual.view (Page) | `library.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 15 | `articles.view` | Articles · Browse Clipped Articles (Page) | — | `OWNER / ADMIN / MEMBER` |
+| 16 | `articles.edit` | Articles · Action: articles.edit (Action) | `articles.view` | `OWNER / ADMIN` |
+| 17 | `articles.collections.edit` | Articles · Action: articles.collections.edit (Action) | `articles.collections.view` | `OWNER / ADMIN / MEMBER` |
+| 18 | `booklists.view` | Booklists · Browse Booklists & Details (Page) | `library.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 19 | `booklists.edit` | Booklists · Create & Manage Booklists (Action) | `booklists.view` | `OWNER / ADMIN / MEMBER` |
+| 20 | `notes.view` | Reading Notes · View Reading Notes & Reviews (Page) | — | `OWNER / ADMIN / MEMBER` |
+| 21 | `notes.edit` | Reading Notes · Organize & Export Notes (Action) | `notes.posts.view` | `OWNER / ADMIN / MEMBER` |
+| 22 | `vault.use` | Encrypted Vault · Page: vault.use (Page) | — | `OWNER / ADMIN / MEMBER` |
+| 23 | `vault.read` | Encrypted Vault · Unlock & Read Encrypted Vault Books (Action) | `vault.use` | `OWNER / ADMIN / MEMBER` |
+| 24 | `vault.upload` | Encrypted Vault · Encrypt & Upload Books to Vault (Action) | `vault.use` | `OWNER / ADMIN / MEMBER` |
+| 25 | `vault.delete` | Encrypted Vault · Delete Encrypted Vault Objects (Action) | `vault.use` | `OWNER / ADMIN / MEMBER` |
+| 26 | `settings.roots.view` | Settingsroots · View Library Roots Health (Page) | — | `OWNER / ADMIN` |
+| 27 | `settings.roots.edit` | Settingsroots · Recheck & Manage Library Roots (Action) | `settings.roots.view` | `OWNER / ADMIN` |
+| 28 | `settings.operations.view` | Settingsoperations · View Controlled File Operations History (Page) | — | `OWNER / ADMIN` |
+| 29 | `settings.recycle.view` | Settingsrecycle · View Recycle Bin (Page) | — | `OWNER / ADMIN` |
+| 30 | `settings.recycle.restore` | Settingsrecycle · Restore Books from Recycle Bin (Action) | `settings.recycle.view` | `OWNER / ADMIN` |
+| 31 | `settings.recycle.purge` | Settingsrecycle · Permanently Purge Recycle Bin (Owner-guarded) (Action) | `settings.recycle.view` | `OWNER / ADMIN` |
+| 32 | `settings.users.view` | Settingsusers · View User Directory (Page) | — | `OWNER / ADMIN` |
+| 33 | `settings.users.create` | Settingsusers · Create User Accounts (Action) | `settings.users.view` | `OWNER / ADMIN` |
+| 34 | `settings.users.manage` | Settingsusers · Enable/Disable Users & Issue Temporary Passwords (Action) | `settings.users.view` | `OWNER / ADMIN` |
+| 35 | `settings.sessions.view` | Settingssessions · View Active User Sessions (Page) | — | `OWNER / ADMIN` |
+| 36 | `settings.sessions.revoke` | Settingssessions · Revoke User Sessions (Action) | `settings.sessions.view` | `OWNER / ADMIN` |
+| 37 | `settings.logs.view` | Settingslogs · Page: settings.logs.view (Page) | — | `OWNER / ADMIN` |
+| 38 | `settings.security.view` | Settingssecurity · View Sign-in & Security Policy (Page) | — | `OWNER / ADMIN` |
+| 39 | `settings.security.edit` | Settingssecurity · Update Sign-in & Password Security Policy (Action) | `settings.security.view` | `OWNER / ADMIN` |
+| 40 | `settings.fonts.view` | Settingsfonts · View Custom Reader Fonts (Page) | — | `OWNER / ADMIN` |
+| 41 | `settings.fonts.edit` | Settingsfonts · Upload & Manage Custom Reader Fonts (Action) | `settings.fonts.view` | `OWNER / ADMIN` |
+| 42 | `settings.ai.view` | Settingsai · View AI Service Configuration (Page) | — | `OWNER / ADMIN` |
+| 43 | `settings.ai.edit` | Settingsai · Configure AI Providers & API Keys (Action) | `settings.ai.view` | `OWNER / ADMIN` |
+| 44 | `settings.site.view` | Settingssite · View Site Branding & Indexing Settings (Owner-only) (Page) | — | `OWNER / ADMIN` |
+| 45 | `settings.site.edit` | Settingssite · Edit Site Branding & Indexing Settings (Owner-only) (Action) | `settings.site.view` | `OWNER / ADMIN` |
+| 46 | `settings.advanced.view` | Settings · Advanced Settings · View Runtime Advanced Settings (Owner-only) (Page) | — | `OWNER / ADMIN` |
+| 47 | `settings.advanced.edit` | Settings · Advanced Settings · Update Runtime Quotas & Feature Switches (Owner-only) (Action) | `settings.advanced.view` | `OWNER / ADMIN` |
+| 48 | `settings.mail.view` | Settingsmail · View SMTP Mail Settings (Owner-only) (Page) | — | `OWNER / ADMIN` |
+| 49 | `settings.mail.edit` | Settingsmail · Configure SMTP Mail Service (Owner-only) (Action) | `settings.mail.view` | `OWNER / ADMIN` |
+| 50 | `roles.manage` | Roles · Page: roles.manage (Page) | — | `OWNER / ADMIN` |
+| 51 | `library.details.view` | Library · Page: library.details.view (Page) | `library.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 52 | `library.search.view` | Library · Page: library.search.view (Page) | — | `OWNER / ADMIN / MEMBER / GUEST` |
+| 53 | `booklists.details.view` | Booklists · Page: booklists.details.view (Page) | `booklists.view` | `OWNER / ADMIN / MEMBER / GUEST` |
+| 54 | `articles.read` | Articles · Open Article Reader (Page) | `articles.view` | `OWNER / ADMIN / MEMBER` |
+| 55 | `articles.annotate` | Articles · Highlight & Annotate Articles (Action) | `articles.read` | `OWNER / ADMIN / MEMBER` |
+| 56 | `articles.collections.view` | Articles · Page: articles.collections.view (Page) | — | `OWNER / ADMIN / MEMBER` |
+| 57 | `articles.collections.details.view` | Articles · Page: articles.collections.details.view (Page) | `articles.collections.view` | `OWNER / ADMIN / MEMBER` |
+| 58 | `notes.books.view` | Reading Notes · Access Book Notes Hub (Page) | `notes.view` | `OWNER / ADMIN / MEMBER` |
+| 59 | `notes.articles.view` | Reading Notes · Access Article Notes Hub (Page) | `notes.view` | `OWNER / ADMIN / MEMBER` |
+| 60 | `notes.posts.view` | Reading Notes · Page: notes.posts.view (Page) | `notes.view` | `OWNER / ADMIN / MEMBER` |
+| 61 | `settings.metadata.view` | Settingsai · View Bibliographic Metadata Sources (Page) | — | `OWNER / ADMIN` |
+| 62 | `settings.metadata.edit` | Settingsai · Configure Metadata Sources (Action) | `settings.metadata.view` | `OWNER / ADMIN` |
+| 63 | `settings.updates.view` | Settings · System Updates · View System Updates Status (Page) | — | `OWNER / ADMIN` |
+| 64 | `settings.updates.manage` | Settings · System Updates · Check Updates & Trigger Container Self-Update (Action) | `settings.updates.view` | `OWNER / ADMIN` |
 
-### 阅读器 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `reader.read` | 阅读书籍与保存个人进度 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `reader.annotate` | 创建、删除个人书籍批注与书签 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `reader.read` |
-
-### 知识图谱 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `knowledge.view` | 查看书籍知识图谱 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `knowledge.generate` | 分析书籍正文 | `action` | ✓ OWNER / ✓ ADMIN / — | `knowledge.view` |
-
-### 3D 书库 (1 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `virtual.view` | 访问3D 书库 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-
-### 文章 (7 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `articles.view` | 查看和阅读文章 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `articles.edit` | 采集、创建、编辑和删除文章 | `action` | ✓ OWNER / ✓ ADMIN / — | `articles.view` |
-| `articles.collections.edit` | 管理自己的合集及其中的文章 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `articles.collections.view` |
-| `articles.read` | 阅读文章 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `articles.annotate` | 创建和删除个人文章批注与书签 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `articles.read` |
-| `articles.collections.view` | 查看合集 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `articles.collections.details.view` | 查看合集详情 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-
-### 书单 (3 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `booklists.view` | 查看书单 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `library.view` |
-| `booklists.edit` | 管理自己的书单 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `booklists.view` |
-| `booklists.details.view` | 访问书单详情 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-
-### 阅读笔记 (5 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `notes.view` | 查看自己的批注、书评与随笔 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `notes.edit` | 撰写和编辑自己的书评、随笔 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `notes.posts.view` |
-| `notes.books.view` | 查看书籍笔记 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `notes.articles.view` | 查看文章笔记 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `notes.posts.view` | 查看读书帖子 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-
-### 加密书库 (4 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `vault.use` | 访问自己的加密书库 | `page` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | None |
-| `vault.read` | 浏览和阅读自己的加密书籍 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `vault.use` |
-| `vault.upload` | 上传加密书籍 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `vault.use` |
-| `vault.delete` | 删除自己的加密书籍 | `action` | ✓ OWNER / ✓ ADMIN / ✓ MEMBER | `vault.use` |
-
-### 书库目录 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.roots.view` | 访问书库目录 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.roots.edit` | 扫描与管理书库目录 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.roots.view` |
-
-### 文件任务 (1 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.operations.view` | 查看文件操作记录 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-
-### 回收站 (3 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.recycle.view` | 访问回收站 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.recycle.restore` | 恢复书籍 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.recycle.view` |
-| `settings.recycle.purge` | 永久清理文件 | `action` | ✓ OWNER / — / — | `settings.recycle.view` |
-
-### 用户管理 (3 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.users.view` | 访问用户列表 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.users.create` | 创建成员账户 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.users.view` |
-| `settings.users.manage` | 停用成员、重置凭据和撤销会话 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.users.view` |
-
-### 在线会话 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.sessions.view` | 查看登录会话 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.sessions.revoke` | 让成员退出所有登录会话 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.sessions.view` |
-
-### 登录日志 (1 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.logs.view` | 访问登录日志 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-
-### 安全设置 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.security.view` | 访问安全设置 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.security.edit` | 修改注册、密码与会话策略 | `action` | ✓ OWNER / — / — | `settings.security.view` |
-
-### 阅读字体 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.fonts.view` | 访问阅读字体管理 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.fonts.edit` | 上传和管理阅读字体 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.fonts.view` |
-
-### AI 服务 (4 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.ai.view` | 访问AI 服务配置 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.ai.edit` | 修改 AI 服务配置 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.ai.view` |
-| `settings.metadata.view` | 访问元数据来源设置 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.metadata.edit` | 修改元数据来源设置 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.metadata.view` |
-
-### 网站设置 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.site.view` | 访问网站设置 | `page` | ✓ OWNER / — / — | None |
-| `settings.site.edit` | 修改网站配置 | `action` | ✓ OWNER / — / — | `settings.site.view` |
-
-### 邮件服务 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.mail.view` | 访问邮件服务 | `page` | ✓ OWNER / — / — | None |
-| `settings.mail.edit` | 修改 SMTP 与发送配置测试邮件 | `action` | ✓ OWNER / — / — | `settings.mail.view` |
-
-### 角色权限 (1 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `roles.manage` | 配置角色权限与调整用户角色 | `page` | ✓ OWNER / — / — | None |
-
-### 系统更新 (2 Permissions)
-
-| Code | Label (zh-CN) | Kind | Default Roles | Requires |
-| --- | --- | --- | --- | --- |
-| `settings.updates.view` | 访问系统更新 | `page` | ✓ OWNER / ✓ ADMIN / — | None |
-| `settings.updates.manage` | 管理系统更新 | `action` | ✓ OWNER / ✓ ADMIN / — | `settings.updates.view` |
-
+Next, review the full functional, security, and cross-viewport QA verification matrix: [QA Verification Checklist](qa-checklist.md).

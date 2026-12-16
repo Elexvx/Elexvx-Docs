@@ -52,7 +52,7 @@ export const tier2Tests = [
     id: 'T2-R2',
     tier: 2,
     feature: 'F1 Toolchain & Build',
-    name: 'All 48 raw markdown files /markdown/{zh,en}/...md return HTTP 200 with zero @rspress/core',
+    name: 'All 42 raw markdown files /markdown/{zh,en}/...md return HTTP 200 with zero @rspress/core',
     fn: async ({ getServerOrigin }) => {
       const origin = await getServerOrigin();
       const failures = [];
@@ -79,7 +79,7 @@ export const tier2Tests = [
     id: 'T2-R3',
     tier: 2,
     feature: 'F1 Toolchain & Build',
-    name: 'All internal <a href>, resolved relative links, and <img src> across all 52 routes return HTTP 200',
+    name: 'All internal <a href>, resolved relative links, and <img src> across all 46 routes return HTTP 200',
     timeoutMs: 60000,
     fn: async ({ getServerOrigin }) => {
       const origin = await getServerOrigin();
@@ -116,7 +116,7 @@ export const tier2Tests = [
         }
       }
 
-      assertGreaterThan(uniqueTargets.size, 40, 'Expected >40 unique internal link/asset targets across 52 routes');
+      assertGreaterThan(uniqueTargets.size, 40, 'Expected >40 unique internal link/asset targets across 46 routes');
       const broken = [];
       for (const [targetPath, sourceRoute] of uniqueTargets) {
         const res = await fetch(`${origin}${targetPath}`);
@@ -132,7 +132,7 @@ export const tier2Tests = [
     id: 'T2-R4',
     tier: 2,
     feature: 'F1 Toolchain & Build',
-    name: 'sitemap.xml contains exact 50 indexable routes with xhtml:link alternates and excludes /docs and /en/docs',
+    name: 'sitemap.xml contains exact 44 indexable routes with xhtml:link alternates and excludes /docs and /en/docs',
     fn: async ({ getServerOrigin }) => {
       const origin = await getServerOrigin();
       const res = await fetch(`${origin}/sitemap.xml`);
@@ -140,7 +140,7 @@ export const tier2Tests = [
       const xml = await res.text();
 
       const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map(m => m[1].trim());
-      assertEqual(locs.length, 50, `Expected 50 <loc> entries in sitemap.xml, got ${locs.length}`);
+      assertEqual(locs.length, 44, `Expected 44 <loc> entries in sitemap.xml, got ${locs.length}`);
       assertIncludes(xml, 'xmlns:xhtml="http://www.w3.org/1999/xhtml"', 'sitemap.xml must declare xhtml namespace');
       assertIncludes(xml, 'hreflang="zh-CN"', 'sitemap.xml must include zh-CN xhtml:link alternates');
       assertIncludes(xml, 'hreflang="en"', 'sitemap.xml must include en xhtml:link alternates');
@@ -1033,16 +1033,16 @@ export const tier2Tests = [
       assertIncludes(middle[0], '/humite/overview', 'getting-started prev -> overview');
       assertIncludes(middle[1], '/humite/user-guide', 'getting-started next -> user-guide');
 
-      // Last page (/humite/screenshot-credits)
-      await page.goto(`${origin}/humite/screenshot-credits`);
+      // Last page (/humite/qa-checklist)
+      await page.goto(`${origin}/humite/qa-checklist`);
       const last = await page.evaluate(() => {
         const nav = document.querySelector('#nd-page > div.\\@container, .prev-next, nav[aria-label*="前后"], nav[aria-label*="Previous"]');
         return Array.from(nav?.querySelectorAll('a') || []).map(a => a.getAttribute('href') || '');
       });
       assertEqual(last.length, 1, 'Last Humite page should only have a prev link');
-      assertIncludes(last[0], '/humite/clean-code-audit', 'screenshot-credits prev -> clean-code-audit');
+      assertIncludes(last[0], '/humite/permissions', 'qa-checklist prev -> permissions');
 
-      // English boundaries (/en/humite/, /en/humite/getting-started, /en/humite/screenshot-credits)
+      // English boundaries (/en/humite/, /en/humite/getting-started, /en/humite/qa-checklist)
       await page.goto(`${origin}/en/humite/`);
       const enFirst = await page.evaluate(() => {
         const nav = document.querySelector('#nd-page > div.\\@container, .prev-next, nav[aria-label*="Previous"], nav[aria-label*="前后"]');
@@ -1060,13 +1060,13 @@ export const tier2Tests = [
       assertIncludes(enMiddle[0], '/en/humite/overview', 'EN getting-started prev -> /en/humite/overview');
       assertIncludes(enMiddle[1], '/en/humite/user-guide', 'EN getting-started next -> /en/humite/user-guide');
 
-      await page.goto(`${origin}/en/humite/screenshot-credits`);
+      await page.goto(`${origin}/en/humite/qa-checklist`);
       const enLast = await page.evaluate(() => {
         const nav = document.querySelector('#nd-page > div.\\@container, .prev-next, nav[aria-label*="Previous"], nav[aria-label*="前后"]');
         return Array.from(nav?.querySelectorAll('a') || []).map(a => a.getAttribute('href') || '');
       });
       assertEqual(enLast.length, 1, 'Last EN Humite page should only have a prev link');
-      assertIncludes(enLast[0], '/en/humite/clean-code-audit', 'EN screenshot-credits prev -> /en/humite/clean-code-audit');
+      assertIncludes(enLast[0], '/en/humite/permissions', 'EN qa-checklist prev -> /en/humite/permissions');
     },
   }),
 ];
