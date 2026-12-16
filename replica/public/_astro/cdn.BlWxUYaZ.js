@@ -1,1 +1,0 @@
-function e(e){if(e)return e.startsWith(`http`)?e:`/vendor/cdn.openai.com/devhub/tracks/${e}`}function t(e,t){return`/vendor/cdn.openai.com/devhub/resources/${e}-${t}.png`}export{t as n,e as t};

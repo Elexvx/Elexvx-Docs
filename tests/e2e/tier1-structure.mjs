@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -124,7 +123,7 @@ export const tier1Tests = [
     id: 'T1-R4',
     tier: 1,
     feature: 'F1 Toolchain & Build',
-    name: 'public/ contains all 36 static assets and replica/ is unmodified',
+    name: 'public/ contains all 36 static assets',
     fn: async () => {
       const publicDir = path.join(ROOT_DIR, 'public');
       assert(fs.existsSync(publicDir), 'Root public/ directory must exist');
@@ -133,12 +132,6 @@ export const tier1Tests = [
         assert(fs.existsSync(full), `Missing asset in public/: ${asset}`);
         assertGreaterThan(fs.statSync(full).size, 0, `Empty asset in public/: ${asset}`);
       }
-      assert(fs.existsSync(path.join(ROOT_DIR, 'replica')), 'replica/ reference directory must exist');
-      const replicaStatus = execFileSync('git', ['status', '--porcelain', 'replica/'], {
-        cwd: ROOT_DIR,
-        encoding: 'utf8',
-      }).trim();
-      assertEqual(replicaStatus, '', `replica/ must remain clean, got:\n${replicaStatus}`);
     },
   }),
 

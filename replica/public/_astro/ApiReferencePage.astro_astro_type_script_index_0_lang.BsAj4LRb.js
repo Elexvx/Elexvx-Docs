@@ -1,1 +1,0 @@
-import{t as e}from"./analytics.DsFhhe54.js";document.addEventListener(`click`,t=>{t.target instanceof Element&&t.target.closest(`.api-reference-page button:is([data-api-reference-snippet-copy], .copy-btn)`)&&e(`code_sample_copy`,{pathname:window.location.pathname})},!0);
