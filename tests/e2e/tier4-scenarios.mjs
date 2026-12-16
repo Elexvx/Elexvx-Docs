@@ -454,7 +454,7 @@ export const tier4Tests = [
     id: 'T4-6',
     tier: 4,
     feature: 'F1/F4 Scenario 6: Static Export & Hosting Compliance Audit',
-    name: 'pnpm check exits 0, .openai/hosting.json aligns with dist/, sitemap has 44 URLs, robots.txt valid, no llms*.txt',
+    name: 'pnpm check exits 0, .openai/hosting.json aligns with dist/, sitemap has 46 URLs, robots.txt valid, no llms*.txt',
     timeoutMs: 60000,
     fn: async () => {
       const hosting = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, '.openai', 'hosting.json'), 'utf8'));
@@ -469,7 +469,7 @@ export const tier4Tests = [
 
       const sitemap = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'sitemap.xml'), 'utf8');
       const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).map(m => m[1].trim());
-      assertEqual(locs.length, SITEMAP_ROUTES.length, 'dist/sitemap.xml URL count must be 44');
+      assertEqual(locs.length, SITEMAP_ROUTES.length, 'dist/sitemap.xml URL count must match SITEMAP_ROUTES');
 
       const robots = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'robots.txt'), 'utf8');
       assertIncludes(robots, `${SITE_ORIGIN}/sitemap.xml`, 'dist/robots.txt must reference sitemap.xml');
@@ -477,6 +477,109 @@ export const tier4Tests = [
       for (const legacy of LEGACY_FORBIDDEN_FILES) {
         assert(!fs.existsSync(path.join(ROOT_DIR, 'dist', legacy)), `Legacy ${legacy} must not exist in dist/`);
       }
+    },
+  }),
+
+  defineTest({
+    id: 'T4-7',
+    tier: 4,
+    feature: 'Changelog Product Sync & Bilingual UI',
+    name: 'Changelog renders product tabs, syncs live releases from GitHub, falls back cleanly on errors, and has zero mobile overflow',
+    timeoutMs: 60000,
+    fn: async ({ getServerOrigin, getPage, newIsolatedPage }) => {
+      const origin = await getServerOrigin();
+      const livePage = await newIsolatedPage();
+      await livePage.setViewport(VIEWPORTS.desktop);
+
+      await livePage.evaluateOnNewDocument(() => {
+        const origFetch = window.fetch.bind(window);
+        window.fetch = (input, init) => {
+          const url = typeof input === 'string' ? input : input?.url || '';
+          if (url.includes('api.github.com/repos/elexvx/Humite/releases')) {
+            return Promise.resolve(
+              new Response(
+                JSON.stringify([
+                  {
+                    id: 999001,
+                    tag_name: 'v1.1.0-test',
+                    name: 'Humite v1.1.0 Test Release',
+                    body: '### Highlights\n- **GitHub Sync Verified**: Dynamically rendered from GitHub Releases API.',
+                    published_at: '2026-12-16T12:00:00Z',
+                    html_url: 'https://github.com/elexvx/Humite/releases/tag/v1.1.0-test',
+                    prerelease: false,
+                    draft: false,
+                    author: { login: 'elexvx-bot' },
+                    assets: [
+                      {
+                        name: 'humite-linux-amd64.tar.gz',
+                        browser_download_url: 'https://github.com/elexvx/Humite/releases/download/v1.1.0-test/humite-linux-amd64.tar.gz',
+                        size: 2048000,
+                        download_count: 1,
+                      },
+                    ],
+                  },
+                ]),
+                { status: 200, headers: { 'Content-Type': 'application/json' } },
+              ),
+            );
+          }
+          return origFetch(input, init);
+        };
+      });
+
+      const res = await livePage.goto(`${origin}/changelog/`);
+      assertEqual(res.status, 200, 'GET /changelog/');
+      await livePage.waitForFunction(
+        () => document.body.innerText.includes('v1.1.0-test') && document.body.innerText.includes('已从 GitHub 实时同步'),
+        { timeout: 10000 },
+      );
+
+      const zhState = await livePage.evaluate(() => ({
+        h1: document.querySelector('h1')?.textContent?.trim() || '',
+        activeNav: document.querySelector('header .desktop-nav a[aria-current="page"]')?.textContent?.trim() || '',
+        tabCount: document.querySelectorAll('[role="tab"]').length,
+        hasAssetChip: Boolean(document.querySelector('.changelog-asset-chip')),
+      }));
+      assertEqual(zhState.h1, '产品更新日志', 'ZH changelog <h1>');
+      assertEqual(zhState.activeNav, '更新日志', 'Header active nav on /changelog/');
+      assertGreaterThan(zhState.tabCount, 0, 'Product selector tabs must render');
+      assert(zhState.hasAssetChip, 'Release asset chip should render from GitHub API payload');
+
+      // Mobile 390x844 overflow check
+      await livePage.setViewport(VIEWPORTS.mobile);
+      const mobileOverflow = await livePage.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }));
+      assertLessThanOrEqual(
+        mobileOverflow.scrollWidth,
+        mobileOverflow.innerWidth,
+        `Mobile 390x844 overflow on /changelog/: ${mobileOverflow.scrollWidth} > ${mobileOverflow.innerWidth}`,
+      );
+
+      // Verify English route + graceful 403/500 fallback without uncaught errors
+      const fallbackPage = await getPage();
+      await fallbackPage.setViewport(VIEWPORTS.desktop);
+      await fallbackPage.evaluateOnNewDocument(() => {
+        const origFetch = window.fetch.bind(window);
+        window.fetch = (input, init) => {
+          const url = typeof input === 'string' ? input : input?.url || '';
+          if (url.includes('api.github.com') || url.includes('raw.githubusercontent.com')) {
+            return Promise.resolve(new Response('rate limited', { status: 403 }));
+          }
+          return origFetch(input, init);
+        };
+      });
+
+      const enRes = await fallbackPage.goto(`${origin}/en/changelog/`);
+      assertEqual(enRes.status, 200, 'GET /en/changelog/');
+      await fallbackPage.waitForFunction(
+        () => document.documentElement.getAttribute('lang') === 'en' && document.body.innerText.includes('Product Changelog'),
+        { timeout: 10000 },
+      );
+      const enHasSnapshot = await fallbackPage.evaluate(() => document.querySelectorAll('.changelog-entry').length > 0);
+      assert(enHasSnapshot, 'English changelog must preserve pre-rendered snapshot on GitHub 403 fallback');
+      assertEqual(fallbackPage.pageErrors().length, 0, `T4-7 fallback pageErrors: ${JSON.stringify(fallbackPage.pageErrors())}`);
     },
   }),
 ];

@@ -135,6 +135,41 @@ export function buildHomeSeoMetadata(locale: Locale): Metadata {
   };
 }
 
+export function buildChangelogSeoMetadata(locale: Locale): Metadata {
+  const title = translate('更新日志 · Elexvx 文档', locale);
+  const description = translate(
+    '按产品自动同步对应 GitHub 仓库的正式发布与版本演进记录。',
+    locale,
+  );
+  const zhUrl = `${siteOrigin}/changelog/`;
+  const enUrl = `${siteOrigin}/en/changelog/`;
+  const canonicalUrl = locale === 'en' ? enUrl : zhUrl;
+
+  return {
+    title: { absolute: title },
+    description,
+    keywords: [
+      ...getSiteKeywords(locale),
+      locale === 'en' ? 'changelog' : '更新日志',
+      locale === 'en' ? 'release notes' : '版本发布',
+    ],
+    authors: [{ name: PUBLISHER_NAME, url: PUBLISHER_URL }],
+    creator: PUBLISHER_NAME,
+    publisher: PUBLISHER_NAME,
+    category: 'Release Notes',
+    alternates: {
+      canonical: canonicalUrl,
+      languages: {
+        'zh-CN': zhUrl,
+        en: enUrl,
+        'x-default': zhUrl,
+      },
+    },
+    ...buildSocialMetadata(locale, 'home', 'website', title, description, canonicalUrl),
+    robots: DEFAULT_ROBOTS,
+  };
+}
+
 export function buildDocMetadata(entry: CatalogEntry, locale: Locale): Metadata {
   const fullTitle = `${entry.title}${translate(' · Elexvx 文档', locale)}`;
   const canonicalUrl = `${siteOrigin}${entry.route}`;
@@ -313,5 +348,31 @@ export function buildBreadcrumbJsonLd(
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items,
+  };
+}
+
+export function buildChangelogJsonLd(locale: Locale, modules: ModuleInfo[]) {
+  const pageUrl = `${siteOrigin}${localePath('/changelog/', locale)}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: translate('产品更新日志', locale),
+    description: translate(
+      '按产品自动同步对应 GitHub 仓库的正式发布与版本演进记录。',
+      locale,
+    ),
+    url: pageUrl,
+    inLanguage: locale === 'en' ? 'en' : 'zh-CN',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: translate('Elexvx 文档', locale),
+      url: siteOrigin,
+    },
+    about: modules.map(mod => ({
+      '@type': 'SoftwareApplication',
+      name: mod.name,
+      url: `${siteOrigin}${mod.route}`,
+      ...(mod.repo ? { sameAs: `https://github.com/${mod.repo}` } : {}),
+    })),
   };
 }

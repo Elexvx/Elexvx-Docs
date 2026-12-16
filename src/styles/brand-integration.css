@@ -17,7 +17,8 @@
 
 .reference-layout.is-landing,
 .reference-layout.is-doc,
-.reference-layout.is-missing {
+.reference-layout.is-missing,
+.reference-layout.is-changelog {
   padding-top: 64px;
 }
 

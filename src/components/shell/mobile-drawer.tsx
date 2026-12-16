@@ -54,6 +54,9 @@ export function MobileDrawer({
           <Link href={defaultDocsRoute} onClick={onClose}>
             {t('文档')}
           </Link>
+          <Link href={href('/changelog/')} onClick={onClose}>
+            {t('更新日志')}
+          </Link>
           <a href="https://www.elexvx.com/" target="_blank" rel="noreferrer" onClick={onClose}>
             {t('Elexvx 官网')}
           </a>

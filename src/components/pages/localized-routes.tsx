@@ -8,9 +8,17 @@ import { SiteShell } from '@/components/shell/site-shell';
 import { ErrorPage } from '@/components/shell/error-page';
 import { StaticRedirect } from '@/components/shell/static-redirect';
 import { AnimatedHome } from '@/components/landing/animated-home';
+import { ChangelogClient } from '@/components/changelog/changelog-client';
 import { FumadocsDocsLayout } from '@/components/docs/fumadocs-doc-shell';
 import { renderHumiteDocPage } from '@/components/docs/doc-page';
-import { buildDocMetadata, buildHomeJsonLd, buildHomeSeoMetadata } from '@/lib/seo';
+import { fetchAllProductChangelogs } from '@/lib/github-changelog';
+import {
+  buildChangelogJsonLd,
+  buildChangelogSeoMetadata,
+  buildDocMetadata,
+  buildHomeJsonLd,
+  buildHomeSeoMetadata,
+} from '@/lib/seo';
 import { getCatalogPages, getModules, humiteSource } from '@/lib/source';
 import { notFound } from 'next/navigation';
 import { siteOrigin } from '../../../site.config.mjs';
@@ -75,6 +83,30 @@ export function renderLocalizedHomePage(locale: Locale) {
       />
       <SiteShell variant="home">
         <AnimatedHome />
+      </SiteShell>
+    </>
+  );
+}
+
+export function buildChangelogMetadata(locale: Locale): Metadata {
+  return buildChangelogSeoMetadata(locale);
+}
+
+export async function renderLocalizedChangelogPage(locale: Locale) {
+  const modules = getModules(locale);
+  const snapshots = await fetchAllProductChangelogs(locale);
+  const jsonLd = buildChangelogJsonLd(locale, modules);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+      <SiteShell variant="changelog">
+        <ChangelogClient initialSnapshots={snapshots} />
       </SiteShell>
     </>
   );

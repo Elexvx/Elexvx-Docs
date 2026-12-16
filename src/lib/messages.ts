@@ -5,6 +5,7 @@ export const messages = {
   '语言': 'Language',
   '首页': 'Home',
   '文档': 'Docs',
+  '更新日志': 'Changelog',
   '文档导航': 'Docs navigation',
   '自托管数字藏书阁': 'Self-hosted digital library',
   'API 参考': 'API reference',
@@ -86,6 +87,28 @@ export const messages = {
   '我没偷懒，我在后台可爱。': 'Not idle. Running cute.exe in the background.',
   '正在缓存一个小小的梦…': 'Caching a tiny dream…',
   '休息一下，灵感马上上线。': 'Take a breather. Inspiration is loading.',
+  '产品更新日志': 'Product Changelog',
+  '按产品自动同步对应 GitHub 仓库的正式发布与版本演进记录。':
+    'Release notes automatically synced per product from each GitHub repository.',
+  '选择产品': 'Select product',
+  '全部版本': 'All releases',
+  '最新版本': 'Latest',
+  '预发布': 'Pre-release',
+  '刷新日志': 'Refresh',
+  '同步中…': 'Syncing…',
+  '已从 GitHub 实时同步': 'Live synced from GitHub',
+  '已加载构建快照': 'Snapshot loaded',
+  '未能连接 GitHub，正在展示最近一次快照': 'Could not reach GitHub; showing latest snapshot',
+  '在 GitHub 查看': 'View on GitHub',
+  '阅读文档': 'Read docs',
+  '暂无已发布版本': 'No published releases yet',
+  '当前仓库尚未检测到公开发布记录，你可以直接前往 GitHub 仓库查看最新提交或稍后重试。':
+    'No public releases were found for this repository yet. Visit GitHub directly or try refreshing.',
+  '重试同步': 'Retry sync',
+  '发行附件': 'Release assets',
+  '个版本': 'releases',
+  '版本演进': 'Release Notes',
+  '更新日志 · Elexvx 文档': 'Changelog · Elexvx Docs',
 } as const;
 
 type MessageKey = keyof typeof messages;

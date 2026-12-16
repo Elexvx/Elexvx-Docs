@@ -357,7 +357,7 @@ export const tier5Tests = [
     id: 'T5-4',
     tier: 5,
     feature: 'F1/F4/G7 Static Search API, 404.html & Hash Fragments',
-    name: 'dist/api/search is valid JSON, dist/404.html valid, and all #hash fragment links across 46 routes resolve',
+    name: 'dist/api/search is valid JSON, dist/404.html valid, and all #hash fragment links across 48 routes resolve',
     fn: async () => {
       const apiSearchPath = path.join(ROOT_DIR, 'dist', 'api', 'search');
       assert(fs.existsSync(apiSearchPath), 'dist/api/search must exist');
@@ -909,7 +909,7 @@ export const tier5Tests = [
     id: 'T5-10',
     tier: 5,
     feature: 'G19/G20 Full-Route Hydration, Images, Directive Integrity & Mobile Overflow',
-    name: 'All 46 routes hydrate with 0 errors/404s, all <article img> load, sidebar titles match doc <h1>, and all 42 docs pass 390x844 overflow check',
+    name: 'All 48 routes hydrate with 0 errors/404s, all <article img> load, sidebar titles match doc <h1>, and all 42 docs pass 390x844 overflow check',
     timeoutMs: 120000,
     fn: async ({ getServerOrigin, getPage }) => {
       const origin = await getServerOrigin();
@@ -975,7 +975,8 @@ export const tier5Tests = [
 
         assertEqual(page.pageErrors().length, 0, `Desktop ${route} pageErrors: ${JSON.stringify(page.pageErrors())}`);
         assertEqual(page.consoleErrors().length, 0, `Desktop ${route} consoleErrors: ${JSON.stringify(page.consoleErrors())}`);
-        assertEqual(page.failedRequests().length, 0, `Desktop ${route} failedRequests: ${JSON.stringify(page.failedRequests())}`);
+        const sameOriginFailures = page.failedRequests().filter(req => req.url.startsWith(origin));
+        assertEqual(sameOriginFailures.length, 0, `Desktop ${route} sameOriginFailures: ${JSON.stringify(sameOriginFailures)}`);
       }
 
       // Mobile 390x844 horizontal overflow & hydration audit across all 42 doc routes

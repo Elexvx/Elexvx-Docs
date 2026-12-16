@@ -79,7 +79,7 @@ export const tier2Tests = [
     id: 'T2-R3',
     tier: 2,
     feature: 'F1 Toolchain & Build',
-    name: 'All internal <a href>, resolved relative links, and <img src> across all 46 routes return HTTP 200',
+    name: 'All internal <a href>, resolved relative links, and <img src> across all 48 routes return HTTP 200',
     timeoutMs: 60000,
     fn: async ({ getServerOrigin }) => {
       const origin = await getServerOrigin();
@@ -116,7 +116,7 @@ export const tier2Tests = [
         }
       }
 
-      assertGreaterThan(uniqueTargets.size, 40, 'Expected >40 unique internal link/asset targets across 46 routes');
+      assertGreaterThan(uniqueTargets.size, 40, 'Expected >40 unique internal link/asset targets across 48 routes');
       const broken = [];
       for (const [targetPath, sourceRoute] of uniqueTargets) {
         const res = await fetch(`${origin}${targetPath}`);
@@ -132,7 +132,7 @@ export const tier2Tests = [
     id: 'T2-R4',
     tier: 2,
     feature: 'F1 Toolchain & Build',
-    name: 'sitemap.xml contains exact 44 indexable routes with xhtml:link alternates and excludes /docs and /en/docs',
+    name: 'sitemap.xml contains exact 46 indexable routes with xhtml:link alternates and excludes /docs and /en/docs',
     fn: async ({ getServerOrigin }) => {
       const origin = await getServerOrigin();
       const res = await fetch(`${origin}/sitemap.xml`);
@@ -140,7 +140,7 @@ export const tier2Tests = [
       const xml = await res.text();
 
       const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map(m => m[1].trim());
-      assertEqual(locs.length, 44, `Expected 44 <loc> entries in sitemap.xml, got ${locs.length}`);
+      assertEqual(locs.length, SITEMAP_ROUTES.length, `Expected ${SITEMAP_ROUTES.length} <loc> entries in sitemap.xml, got ${locs.length}`);
       assertIncludes(xml, 'xmlns:xhtml="http://www.w3.org/1999/xhtml"', 'sitemap.xml must declare xhtml namespace');
       assertIncludes(xml, 'hreflang="zh-CN"', 'sitemap.xml must include zh-CN xhtml:link alternates');
       assertIncludes(xml, 'hreflang="en"', 'sitemap.xml must include en xhtml:link alternates');
@@ -459,7 +459,7 @@ export const tier2Tests = [
         hasMarkdownLink: Boolean(document.querySelector('a[href*="/markdown"]')),
         footerSitemapHref: document.querySelector('#site-footer a[href="/sitemap.xml"]')?.getAttribute('href') || '',
       }));
-      assertEqual(navCheck.navLabels.length, 2, `Desktop nav must only have 首页 and 文档, got ${JSON.stringify(navCheck.navLabels)}`);
+      assertEqual(navCheck.navLabels.length, 3, `Desktop nav must only have 首页, 文档, and 更新日志, got ${JSON.stringify(navCheck.navLabels)}`);
       assert(!navCheck.hasMarkdownLink, 'Removed /markdown guide link must not appear on homepage');
       assertEqual(navCheck.footerSitemapHref, '/sitemap.xml', 'Footer must keep 站点地图 link');
 

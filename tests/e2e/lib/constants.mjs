@@ -106,12 +106,14 @@ export const ALL_DOC_ROUTES = Object.freeze([
 export const ZH_ROUTES = Object.freeze([
   '/',
   '/docs',
+  '/changelog/',
   ...ZH_DOC_ROUTES,
 ]);
 
 export const EN_ROUTES = Object.freeze([
   '/en/',
   '/en/docs',
+  '/en/changelog/',
   ...EN_DOC_ROUTES,
 ]);
 

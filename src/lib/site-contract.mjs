@@ -34,6 +34,7 @@ export function canonicalRoute(route) {
   if (clean === '/en/docs') return '/en/humite/';
   if (clean === '/en') return '/en/';
   if (clean === '/humite' || clean === '/en/humite') return `${clean}/`;
+  if (clean === '/changelog' || clean === '/en/changelog') return `${clean}/`;
   return route;
 }
 

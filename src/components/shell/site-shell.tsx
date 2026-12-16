@@ -12,7 +12,7 @@ export function SiteShell({
   variant,
   children,
 }: {
-  variant: 'home' | 'missing';
+  variant: 'home' | 'missing' | 'changelog';
   children: ReactNode;
 }) {
   const pathname = usePathname() || '/';
@@ -40,7 +40,7 @@ export function SiteShell({
 
   const home = variant === 'home';
   const missing = variant === 'missing';
-  const layoutClass = home ? 'is-landing' : 'is-missing';
+  const layoutClass = home ? 'is-landing' : missing ? 'is-missing' : 'is-changelog';
 
   return (
     <div id="top" className={`atlas-site reference-layout ${layoutClass}`}>

@@ -69,6 +69,9 @@ function MobileSidebarTopLinks() {
       <Link href={defaultDocsRoute} onClick={closeDrawer}>
         {t('文档')}
       </Link>
+      <Link href={href('/changelog/')} onClick={closeDrawer}>
+        {t('更新日志')}
+      </Link>
       <a href="https://www.elexvx.com/" target="_blank" rel="noreferrer" onClick={closeDrawer}>
         {t('Elexvx 官网')}
       </a>

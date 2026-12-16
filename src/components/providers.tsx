@@ -280,6 +280,7 @@ export function Providers({
         localePath('/humite/getting-started', locale),
       ],
       [translate('API 参考', locale), localePath('/humite/api', locale)],
+      [translate('更新日志', locale), localePath('/changelog/', locale)],
     ],
     [locale],
   );

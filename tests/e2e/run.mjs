@@ -94,8 +94,8 @@ Options:
 }
 
 function validateManifestInvariants() {
-  assertEqual(ALL_ROUTES.length, 46, 'Manifest ALL_ROUTES count');
-  assertEqual(SITEMAP_ROUTES.length, 44, 'Manifest SITEMAP_ROUTES count');
+  assertEqual(ALL_ROUTES.length, 48, 'Manifest ALL_ROUTES count');
+  assertEqual(SITEMAP_ROUTES.length, 46, 'Manifest SITEMAP_ROUTES count');
   assertEqual(STATIC_ASSETS.length, 64, 'Manifest STATIC_ASSETS count');
   assertEqual(RAW_MARKDOWN_PATHS.length, 42, 'Manifest RAW_MARKDOWN_PATHS count');
 
@@ -103,9 +103,9 @@ function validateManifestInvariants() {
   assertEqual(tier1Tests.length, 20, 'Tier 1 test count');
   assertEqual(tier2Tests.length, 20, 'Tier 2 test count');
   assertEqual(tier3Tests.length, 7, 'Tier 3 test count');
-  assertEqual(tier4Tests.length, 6, 'Tier 4 test count');
+  assertEqual(tier4Tests.length, 7, 'Tier 4 test count');
   assertEqual(tier5Tests.length, 11, 'Tier 5 test count');
-  assertEqual(allTests.length, 64, 'Total E2E test count');
+  assertEqual(allTests.length, 65, 'Total E2E test count');
 }
 
 async function runSelfCheck({ driver, json }) {

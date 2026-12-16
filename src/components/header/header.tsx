@@ -61,6 +61,10 @@ export function Header({
     !home &&
     !missing &&
     (normalizedBase === '/humite' || normalizedBase.startsWith('/humite/'));
+  const isChangelog =
+    !home &&
+    !missing &&
+    (normalizedBase === '/changelog' || normalizedBase.startsWith('/changelog/'));
 
   const navOrder: Array<
     | { kind: 'link'; id: string; label: string; to: string; active: boolean }
@@ -68,6 +72,7 @@ export function Header({
   > = [
     { kind: 'link', id: 'home', label: '首页', to: '/', active: home },
     { kind: 'group', group: groups[0], active: isDocs },
+    { kind: 'link', id: 'changelog', label: '更新日志', to: '/changelog/', active: isChangelog },
   ];
 
   return (

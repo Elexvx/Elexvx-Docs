@@ -339,7 +339,7 @@ export const tier1Tests = [
     id: 'T1-S1',
     tier: 1,
     feature: 'F3 Global Shell & Nav',
-    name: 'Fixed 64px Header renders logo, 2 nav entries, website link, search, theme toggle, language switcher',
+    name: 'Fixed 64px Header renders logo, 3 nav entries, website link, search, theme toggle, language switcher',
     fn: async ({ getServerOrigin, getPage }) => {
       const origin = await getServerOrigin();
       const page = await getPage();
@@ -367,9 +367,12 @@ export const tier1Tests = [
       assert(Boolean(header), 'Header must exist');
       assert(header.height >= 62 && header.height <= 66, `Header height expected ~64px, got ${header.height}`);
       assert(header.hasBrandLogo, 'Brand logo must render in header');
-      assertEqual(header.navLinks.length, 2, `Expected 2 nav links (首页, 文档), got ${JSON.stringify(header.navLinks)}`);
+      assertEqual(header.navLinks.length, 3, `Expected 3 nav links (首页, 文档, 更新日志), got ${JSON.stringify(header.navLinks)}`);
       assert(
-        header.navLinks.includes('首页') && header.navLinks.includes('文档') && !header.navLinks.includes('资源'),
+        header.navLinks.includes('首页') &&
+          header.navLinks.includes('文档') &&
+          header.navLinks.includes('更新日志') &&
+          !header.navLinks.includes('资源'),
         `Unexpected header nav links: ${JSON.stringify(header.navLinks)}`,
       );
       assert(header.hasWebsite, 'Header website link must exist');

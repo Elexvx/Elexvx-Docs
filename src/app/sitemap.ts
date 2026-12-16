@@ -34,6 +34,9 @@ function getRouteCrawlHints(baseRoute: string): {
   if (baseRoute === '/') {
     return { changeFrequency: 'weekly', priority: 1.0 };
   }
+  if (baseRoute === '/changelog/') {
+    return { changeFrequency: 'daily', priority: 0.85 };
+  }
   if (baseRoute === '/humite/') {
     return { changeFrequency: 'weekly', priority: 0.9 };
   }
@@ -57,11 +60,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     const latestLocaleMod = getLatestIsoDate(pages.map(page => page.lastModified));
     const homeRoute = localePath('/', locale);
+    const changelogRoute = localePath('/changelog/', locale);
     if (latestLocaleMod) {
       lastModByRoute.set(homeRoute, latestLocaleMod);
+      lastModByRoute.set(changelogRoute, latestLocaleMod);
     }
 
-    const routes = [homeRoute, ...pages.map(page => page.route)];
+    const routes = [homeRoute, changelogRoute, ...pages.map(page => page.route)];
 
     for (const route of routes) {
       const baseRoute = stripLocalePrefix(route);

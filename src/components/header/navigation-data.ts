@@ -48,10 +48,13 @@ export function getHeaderMenuGroups(
       columns: [
         {
           title: '项目文档',
-          links: modules.map(module => ({
-            label: module.name,
-            href: '/' + module.id + '/',
-          })),
+          links: [
+            ...modules.map(module => ({
+              label: module.name,
+              href: '/' + module.id + '/',
+            })),
+            { label: '更新日志', href: '/changelog/' },
+          ],
         },
       ],
     },
