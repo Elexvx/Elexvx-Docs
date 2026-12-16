@@ -30,11 +30,11 @@
 .landing-image-card > span > svg { transition: transform .5s ease; }
 .landing-image-card:focus-visible { outline-offset: -3px; }
 .landing-image-card:focus-visible::before { opacity: 1; }
-.landing-image-card:focus-visible, .landing-image-card:focus-visible p { color: #fff; }
+.landing-image-card:focus-visible, .landing-image-card:focus-visible p { color: #000; }
 .landing-image-card:focus-visible > span > svg { transform: translateX(3px); }
 @media (hover: hover) and (pointer: fine) {
   .landing-image-card:hover::before { opacity: 1; }
-  .landing-image-card:hover, .landing-image-card:hover p { color: #fff; }
+  .landing-image-card:hover, .landing-image-card:hover p { color: #000; }
   .landing-image-card:hover > span > svg { transform: translateX(3px); }
 }
 .landing-project > div { margin: 88px 0 20px; }
