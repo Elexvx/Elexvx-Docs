@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/docs",
+      "destination": "/humite/",
+      "permanent": false
+    },
+    {
+      "source": "/docs/",
+      "destination": "/humite/",
+      "permanent": false
+    },
+    {
+      "source": "/en/docs",
+      "destination": "/en/humite/",
+      "permanent": false
+    },
+    {
+      "source": "/en/docs/",
+      "destination": "/en/humite/",
+      "permanent": false
+    }
+  ]
+}

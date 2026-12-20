@@ -5,7 +5,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const E2E_DIR = path.resolve(__dirname, '..');
 export const ROOT_DIR = path.resolve(E2E_DIR, '../..');
 
-export const SITE_ORIGIN = 'https://project-atlas.elexvx-johntao.chatgpt.site';
+export const SITE_ORIGIN = 'https://docs.elexvx.com';
 export const DEV_HOST = '127.0.0.1';
 export const DEV_PORT = 4173;
 export const FORBIDDEN_REPLICA_PORT = 4175;

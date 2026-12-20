@@ -1,2 +1,2 @@
-export const siteOrigin = 'https://project-atlas.elexvx-johntao.chatgpt.site';
+export const siteOrigin = 'https://docs.elexvx.com';
 export const copyrightYear = 2026;
