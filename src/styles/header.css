@@ -541,9 +541,20 @@ html[data-theme='light'] .reference-layout .desktop-menu-panel {
     color: var(--ink);
   }
 
-  .reference-layout .header-search .header-search-label,
   .reference-layout .header-search .header-search-kbd {
     display: none;
+  }
+
+  .reference-layout .header-search .header-search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }
 
