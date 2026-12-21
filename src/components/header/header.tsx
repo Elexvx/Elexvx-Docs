@@ -144,7 +144,6 @@ export function Header({
               closeDesktopMenu();
               onSearch();
             }}
-            aria-label={t('搜索文档')}
           >
             <Icon name="search" size={16} />
             <span className="header-search-label">{t('搜索文档')}</span>

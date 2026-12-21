@@ -12,7 +12,6 @@ const config = {
   },
   experimental: {
     globalNotFound: true,
-    inlineCss: true,
   },
   webpack(webpackConfig, { webpack }) {
     webpackConfig.plugins.push(
