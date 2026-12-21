@@ -140,7 +140,7 @@ export function Footer() {
               >
                 <img
                   className="footer-registration-icon"
-                  src="/images/footer/public-security.png"
+                  src="/images/footer/public-security.webp"
                   width="20"
                   height="20"
                   alt=""

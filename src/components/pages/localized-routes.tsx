@@ -48,6 +48,13 @@ export function renderLocalizedRootLayout(locale: Locale, children: ReactNode) {
   return (
     <html lang={htmlLang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <link
+          rel="preload"
+          href="/fonts/source-han-sans.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

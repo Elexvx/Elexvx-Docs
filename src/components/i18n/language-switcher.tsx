@@ -20,7 +20,7 @@ export function LanguageSwitcher({
       <LanguageSelect
         variant="ghost"
         className={'language-trigger' + (isCompact ? ' is-compact' : '')}
-        aria-label={t('语言')}
+        aria-label={isCompact ? t('语言') : undefined}
       >
         <Icon name="language" size={isCompact ? 17 : 16} />
         {!isCompact && <LanguageSelectText className="language-current" />}
